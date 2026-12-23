@@ -14,14 +14,14 @@ const FloatingWhatsAppButton = () => {
       type="button"
       onClick={handleClick}
       aria-label="WhatsApp"
-      className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex items-center gap-2.5 rounded-full bg-[#161411]/92 border border-[#C8A252]/40 px-4 py-3 text-[#F4EFE6] shadow-[0_14px_34px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-all duration-300 hover:border-[#E2C686] hover:-translate-y-0.5"
+      className="group fixed bottom-20 lg:bottom-7 right-4 sm:right-7 z-40 flex items-center gap-2.5 rounded-full bg-[#1E352F] text-[#FBF9F5] border border-[#17211E]/15 px-4 py-3 shadow-[0_12px_30px_rgba(23,33,30,0.22)] transition-all duration-300 hover:bg-[#B85334] hover:-translate-y-0.5"
     >
       <span className="relative flex h-2.5 w-2.5">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
       </span>
-      <i className="fab fa-whatsapp text-xl text-[#E2C686] transition-transform duration-300 group-hover:scale-110" />
-      <span className="hidden sm:inline font-tech text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6]">
+      <i className="fab fa-whatsapp text-xl text-white transition-transform duration-300 group-hover:scale-110" />
+      <span className="hidden sm:inline font-tech text-[10px] uppercase tracking-[0.18em]">
         WhatsApp
       </span>
     </button>

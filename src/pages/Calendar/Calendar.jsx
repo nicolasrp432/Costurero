@@ -26,26 +26,26 @@ const CalendarPage = () => {
   }, [currentYear]);
 
   return (
-    <div className="bg-[#0E0D0B] text-[#F4EFE6] min-h-screen">
+    <div className="bg-[#FBF9F5] text-[#17211E] min-h-screen">
       <PageHero
         kicker="Horario & Festivos"
         title="Calendario"
         accent="del Taller"
-        subtitle="Consulta los días festivos anuales para planificar tus entregas, pruebas de vestuario y citas en nuestro atelier."
+        subtitle="Consulta los días festivos anuales para planificar tus entregas, arreglos urgentes y citas en Basauri."
         backgroundImage="/images/story/scene_01_chalk.jpg"
       />
 
       {loading ? (
-        <div className="py-24 text-center font-tech text-xs uppercase tracking-[0.24em] text-[#C8A252]">
+        <div className="py-24 text-center font-tech text-xs uppercase tracking-[0.22em] text-[#B85334]">
           Cargando calendario...
         </div>
       ) : error ? (
         <div className="py-24 text-center px-5">
-          <p className="text-red-400 text-sm mb-4">{error}</p>
+          <p className="text-red-600 text-sm mb-4">{error}</p>
           <button
             type="button"
             onClick={() => setCurrentYear((y) => y)}
-            className="rounded-full border border-[#C8A252] px-5 py-2 text-xs uppercase tracking-[0.16em] text-[#E2C686]"
+            className="rounded-xl border border-[#B85334] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#B85334]"
           >
             Reintentar
           </button>

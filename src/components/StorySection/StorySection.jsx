@@ -9,9 +9,8 @@ import { STORY_SCENES } from '../../data/atelierData';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Second GSAP ScrollTrigger Canvas Storyteller:
- * Scrubs through the 96 WebP frames decomposed from our generated atelier-story.mp4
- * while narrating the 6 stages of haute couture craftsmanship.
+ * Sunlit Light-Theme Second Scroll-Scrubbed Canvas Storyteller:
+ * Runs the rebuilt 96 WebP frames (authentic 6-stage tailoring & repairs — ZERO iron/plancha).
  */
 const StorySection = () => {
   const wrapperRef = useRef(null);
@@ -30,15 +29,13 @@ const StorySection = () => {
       ScrollTrigger.create({
         trigger: wrapperRef.current,
         start: 'top top',
-        end: '+=340%',
+        end: '+=300%',
         pin: true,
-        scrub: 0.6,
+        scrub: 0.55,
         anticipatePin: 1,
         onUpdate: (self) => {
           progressRef.current = self.progress;
-          const nextFrame = Math.min(96, Math.max(1, Math.round(self.progress * 95) + 1));
-          setFrameNum(nextFrame);
-
+          setFrameNum(Math.min(96, Math.max(1, Math.round(self.progress * 95) + 1)));
           const nextScene = Math.min(
             STORY_SCENES.length - 1,
             Math.floor(self.progress * STORY_SCENES.length)
@@ -56,38 +53,28 @@ const StorySection = () => {
   return (
     <section
       ref={wrapperRef}
-      className="relative min-h-screen w-full bg-[#0E0D0B] text-[#F4EFE6] flex items-center overflow-hidden py-16 sm:py-20"
+      className="relative min-h-screen w-full bg-[#FBF9F5] text-[#17211E] flex items-center overflow-hidden py-16 sm:py-20"
     >
-      {/* Subtle ambient warmth */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgba(200,162,82,0.11),transparent_58%)]"
-      />
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Eyebrow Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 sm:mb-12">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Row */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <span className="h-px w-10 bg-[#C8A252]" />
-            <span className="font-tech text-[11px] uppercase tracking-[0.28em] text-[#C8A252]">
-              La Historia de Cada Puntada
+            <span className="h-px w-8 bg-[#B85334]" />
+            <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
+              El Viaje de tu Prenda en Taller
             </span>
           </div>
-          <span className="font-tech text-[11px] tracking-[0.22em] text-[#A39A8B]">
-            FRAME {String(frameNum).padStart(3, '0')} / 096
+          <span className="font-tech text-[11px] tracking-[0.18em] text-[#58635E] bg-[#F3EFE6] px-3 py-1 rounded-full border border-[#17211E]/10">
+            ESCENA {scene.number} / {scene.total} · FRAME {String(frameNum).padStart(3, '0')}
           </span>
         </div>
 
-        {/* Split Cinema Stage + Editorial Narrative */}
+        {/* Light Sunlit Editorial Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Framed 16:9 Scroll-Scrubbed Canvas */}
+          {/* Left: Crisp Paper-Framed Canvas */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-2xl p-2 sm:p-3 bg-[#161411] border border-[#C8A252]/30 shadow-[0_30px_80px_rgba(0,0,0,0.65)]">
-              {/* Viewfinder corner brass accents */}
-              <span className="pointer-events-none absolute -top-px -left-px h-5 w-5 border-t-2 border-l-2 border-[#E2C686] rounded-tl-xl" />
-              <span className="pointer-events-none absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-[#E2C686] rounded-br-xl" />
-
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#0B0A08]">
+            <div className="rounded-3xl bg-white p-3 border border-[#17211E]/12 shadow-[0_24px_64px_rgba(23,33,30,0.1)]">
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#E8E1D3]">
                 <ScrollFrameCanvas
                   framePathPrefix="/frames/story"
                   frameCount={96}
@@ -95,13 +82,11 @@ const StorySection = () => {
                   fallbackSrc="/images/story/scene_01_chalk.jpg"
                 />
 
-                {/* Bottom subtle cinema tag overlay */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0E0D0B]/90 via-[#0E0D0B]/25 to-transparent" />
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
-                  <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#E2C686] bg-[#0E0D0B]/70 px-2.5 py-1 rounded border border-[#C8A252]/25 backdrop-blur-sm">
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                  <span className="font-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-[#17211E] bg-[#FBF9F5]/92 px-3 py-1 rounded-full shadow-sm">
                     {scene.tag}
                   </span>
-                  <span className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6]/85">
+                  <span className="font-tech text-[10px] uppercase tracking-[0.16em] text-white bg-[#1E352F]/90 px-3 py-1 rounded-full">
                     {scene.metric}
                   </span>
                 </div>
@@ -109,69 +94,42 @@ const StorySection = () => {
             </div>
           </div>
 
-          {/* Right: Synchronized Narrative & Stitched Stepper */}
-          <div className="lg:col-span-5 flex items-start gap-6">
-            <div className="flex-1 min-w-0">
-              <div className="font-tech text-xs tracking-[0.24em] text-[#C8A252] mb-3">
-                {scene.number} <span className="text-[#A39A8B]/60">/ {scene.total}</span>
-              </div>
-
+          {/* Right: Editorial Steps Panel */}
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl bg-[#F3EFE6] border border-[#17211E]/10 p-7 sm:p-9">
+              <span className="font-tech text-xs font-semibold text-[#B85334]">
+                {scene.number} / {scene.total}
+              </span>
               <h2
                 key={scene.number}
-                className="font-editorial text-4xl sm:text-5xl font-normal text-[#F4EFE6] leading-[1.06] mb-5"
+                className="font-editorial text-4xl sm:text-5xl font-normal text-[#17211E] leading-[1.04] mt-2 mb-4"
               >
                 {scene.title}
               </h2>
-
-              <p className="text-sm sm:text-base text-[#C9C1B4] leading-relaxed font-light mb-8">
+              <p className="text-sm sm:text-base text-[#58635E] leading-relaxed mb-7">
                 {scene.text}
               </p>
 
-              {/* Horizontal compact step indicators */}
-              <div className="grid grid-cols-6 gap-2 mb-8">
+              {/* Step progress chips */}
+              <div className="grid grid-cols-6 gap-1.5 mb-7">
                 {STORY_SCENES.map((s, idx) => (
                   <div
                     key={s.number}
-                    className={`h-1 rounded-full transition-all duration-300 ${
-                      idx <= sceneIdx ? 'bg-[#C8A252]' : 'bg-[#F4EFE6]/15'
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx <= sceneIdx ? 'bg-[#B85334]' : 'bg-[#17211E]/15'
                     }`}
                   />
                 ))}
               </div>
 
-              <MagneticButton to="/proceso" variant="outline" size="md">
-                <span>Descubrir el Proceso Completo</span>
+              <MagneticButton to="/proceso" variant="pine" size="md">
+                <span>Ver las 10 Fases del Taller</span>
                 <ArrowRight className="w-4 h-4" />
               </MagneticButton>
-            </div>
-
-            {/* Vertical stitched timeline accent */}
-            <div
-              aria-hidden="true"
-              className="hidden sm:flex flex-col items-center justify-between self-stretch py-2"
-            >
-              {STORY_SCENES.map((s, idx) => (
-                <div key={s.number} className="flex flex-col items-center">
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full border transition-all duration-300 ${
-                      idx === sceneIdx
-                        ? 'bg-[#E2C686] border-[#E2C686] scale-125 shadow-[0_0_12px_rgba(226,198,134,0.8)]'
-                        : idx < sceneIdx
-                        ? 'bg-[#C8A252]/70 border-[#C8A252]'
-                        : 'bg-transparent border-[#C8A252]/35'
-                    }`}
-                  />
-                  {idx < STORY_SCENES.length - 1 && (
-                    <span className="h-8 w-px border-r border-dashed border-[#C8A252]/35 my-1" />
-                  )}
-                </div>
-              ))}
             </div>
           </div>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 stitch-divider-dark" />
     </section>
   );
 };

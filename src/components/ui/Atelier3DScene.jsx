@@ -13,15 +13,10 @@ class WebGLErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="w-full h-full flex items-center justify-center bg-[#14120F] border border-[#C8A252]/20 rounded-2xl">
-          <div className="text-center px-6">
-            <span className="font-tech text-[10px] uppercase tracking-[0.28em] text-[#C8A252]">
-              Atelier · Geometría Textil
-            </span>
-            <p className="font-editorial italic text-2xl text-[#F4EFE6] mt-2">
-              Hilo de oro en movimiento
-            </p>
-          </div>
+        <div className="w-full h-full flex items-center justify-center bg-[#F3EFE6] rounded-2xl border border-[#17211E]/10">
+          <p className="font-editorial italic text-2xl text-[#17211E]">
+            Hilo y puntada en equilibrio
+          </p>
         </div>
       );
     }
@@ -29,29 +24,28 @@ class WebGLErrorBoundary extends Component {
   }
 }
 
-function SilkThreadSculpture() {
+function DaylightThreadSculpture() {
   const groupRef = useRef(null);
   const knotRef = useRef(null);
-  const outerRingRef = useRef(null);
-  const innerRingRef = useRef(null);
+  const hoopRef = useRef(null);
+  const bobbinRef = useRef(null);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     if (knotRef.current) {
-      knotRef.current.rotation.y += delta * 0.22;
-      knotRef.current.rotation.x = Math.sin(t * 0.45) * 0.28;
+      knotRef.current.rotation.y += delta * 0.25;
+      knotRef.current.rotation.x = Math.sin(t * 0.45) * 0.24;
     }
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.z -= delta * 0.14;
-      outerRingRef.current.rotation.x = Math.PI / 3 + Math.cos(t * 0.35) * 0.15;
+    if (hoopRef.current) {
+      hoopRef.current.rotation.z -= delta * 0.16;
+      hoopRef.current.rotation.x = Math.PI / 3 + Math.cos(t * 0.35) * 0.14;
     }
-    if (innerRingRef.current) {
-      innerRingRef.current.rotation.y -= delta * 0.3;
-      innerRingRef.current.rotation.z = Math.sin(t * 0.5) * 0.35;
+    if (bobbinRef.current) {
+      bobbinRef.current.rotation.y -= delta * 0.35;
     }
     if (groupRef.current) {
-      const targetX = state.pointer.y * 0.22;
-      const targetY = state.pointer.x * 0.32;
+      const targetX = state.pointer.y * 0.25;
+      const targetY = state.pointer.x * 0.35;
       groupRef.current.rotation.x += (targetX - groupRef.current.rotation.x) * 0.05;
       groupRef.current.rotation.y += (targetY - groupRef.current.rotation.y) * 0.05;
     }
@@ -59,55 +53,45 @@ function SilkThreadSculpture() {
 
   return (
     <group ref={groupRef}>
-      <Float speed={1.5} rotationIntensity={0.25} floatIntensity={0.65}>
-        {/* Woven golden silk ribbon */}
+      <Float speed={1.6} rotationIntensity={0.22} floatIntensity={0.55}>
+        {/* Terracotta spun silk ribbon */}
         <mesh ref={knotRef}>
-          <torusKnotGeometry args={[1.15, 0.22, 180, 28, 2, 3]} />
+          <torusKnotGeometry args={[1.1, 0.22, 180, 28, 2, 3]} />
           <meshPhysicalMaterial
-            color="#C8A252"
-            metalness={0.86}
-            roughness={0.22}
-            clearcoat={0.75}
-            clearcoatRoughness={0.18}
+            color="#B85334"
+            metalness={0.28}
+            roughness={0.32}
+            clearcoat={0.6}
+            clearcoatRoughness={0.25}
           />
         </mesh>
 
-        {/* Tailor brass orbital hoop */}
-        <mesh ref={outerRingRef}>
-          <torusGeometry args={[2.05, 0.018, 16, 120]} />
-          <meshStandardMaterial
-            color="#E2C686"
-            metalness={0.92}
-            roughness={0.16}
-            emissive="#C8A252"
-            emissiveIntensity={0.18}
-          />
+        {/* Deep Pine embroidery hoop ring */}
+        <mesh ref={hoopRef}>
+          <torusGeometry args={[2.0, 0.03, 18, 120]} />
+          <meshStandardMaterial color="#1E352F" metalness={0.45} roughness={0.35} />
         </mesh>
 
-        {/* Crimson accent couture ring */}
-        <mesh ref={innerRingRef}>
-          <torusGeometry args={[1.65, 0.014, 16, 100]} />
-          <meshStandardMaterial
-            color="#9B2C3C"
-            metalness={0.65}
-            roughness={0.35}
-          />
+        {/* Warm Brass accent hoop */}
+        <mesh ref={bobbinRef} rotation={[0.5, 0.4, 0]}>
+          <torusGeometry args={[1.62, 0.018, 16, 100]} />
+          <meshStandardMaterial color="#C79A3E" metalness={0.85} roughness={0.2} />
         </mesh>
 
-        {/* Fine steel sewing needle piercing diagonally */}
-        <mesh rotation={[0.4, 0.2, -0.85]}>
-          <cylinderGeometry args={[0.015, 0.002, 4.4, 16]} />
-          <meshStandardMaterial color="#F4EFE6" metalness={0.95} roughness={0.1} />
+        {/* Polished tailor's sewing needle */}
+        <mesh rotation={[0.35, 0.15, -0.8]}>
+          <cylinderGeometry args={[0.018, 0.003, 4.3, 16]} />
+          <meshStandardMaterial color="#4A5552" metalness={0.95} roughness={0.12} />
         </mesh>
       </Float>
 
       <Sparkles
-        count={48}
-        scale={5.5}
-        size={1.8}
-        speed={0.35}
-        opacity={0.55}
-        color="#E2C686"
+        count={36}
+        scale={5}
+        size={2.1}
+        speed={0.3}
+        opacity={0.45}
+        color="#B85334"
       />
     </group>
   );
@@ -119,14 +103,14 @@ const Atelier3DScene = ({ className = '' }) => {
       <div className={`relative w-full h-full ${className}`}>
         <Canvas
           dpr={[1, 1.75]}
-          camera={{ position: [0, 0, 5.4], fov: 42 }}
+          camera={{ position: [0, 0, 5.2], fov: 42 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
-          <ambientLight intensity={0.55} color="#FFF3DF" />
-          <directionalLight position={[5, 6, 5]} intensity={2.2} color="#F7DFA8" />
-          <directionalLight position={[-5, -4, 3]} intensity={1.1} color="#8E2B3A" />
-          <pointLight position={[0, 2.5, 3]} intensity={1.8} color="#E2C686" />
-          <SilkThreadSculpture />
+          <ambientLight intensity={0.95} color="#FFFDF8" />
+          <directionalLight position={[5, 7, 5]} intensity={2.1} color="#FFF3E0" />
+          <directionalLight position={[-5, -3, 4]} intensity={1.0} color="#E9C48B" />
+          <pointLight position={[0, 2, 4]} intensity={1.2} color="#FFFFFF" />
+          <DaylightThreadSculpture />
         </Canvas>
       </div>
     </WebGLErrorBoundary>

@@ -1,9 +1,6 @@
 import React from 'react';
 import MagneticButton from '../ui/MagneticButton';
 
-/**
- * Backwards-compatible Atelier Button wrapper mapped to MagneticButton.
- */
 const Button = ({
   children,
   to,
@@ -16,11 +13,11 @@ const Button = ({
   ...rest
 }) => {
   const variantMap = {
-    primary: 'cream',
-    secondary: 'brass',
+    primary: 'pine',
+    secondary: 'terracotta',
     outline: 'outline',
-    'white-outline': 'outline',
-    dark: 'obsidian',
+    'white-outline': 'outlineLight',
+    dark: 'pine',
     disabled: 'outline',
   };
 
@@ -35,7 +32,7 @@ const Button = ({
       to={to}
       href={href}
       onClick={onClick}
-      variant={variantMap[type] || 'cream'}
+      variant={variantMap[type] || 'pine'}
       size={sizeMap[size] || 'md'}
       disabled={disabled || type === 'disabled'}
       className={className}

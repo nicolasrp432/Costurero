@@ -10,30 +10,30 @@ import { ATELIER_INFO } from '../../data/atelierData';
 const VALUES = [
   {
     id: 1,
-    title: 'Excelencia Artesanal',
+    title: 'Oficio Artesanal',
     description:
-      'Buscamos la perfección en cada detalle, desde la selección de materiales hasta los acabados finales, garantizando resultados excepcionales en cada proyecto.',
+      'Cuidamos cada puntada, hilo y remate interior para que cualquier arreglo o confección resulte limpio, resistente e imperceptible.',
     icon: Award,
   },
   {
     id: 2,
-    title: 'Atención Personalizada',
+    title: 'Trato Cercano',
     description:
-      'Cada cliente es único, por eso dedicamos el tiempo necesario para entender tus necesidades y crear soluciones que reflejen tu estilo personal.',
+      'Te atendemos directamente en taller, te probamos la prenda con calma y buscamos siempre la mejor solución para tu cuerpo.',
     icon: Heart,
   },
   {
     id: 3,
-    title: 'Compromiso Sostenible',
+    title: 'Moda Sostenible',
     description:
-      'Fomentamos la reutilización y transformación de prendas, alargando la vida de los tejidos nobles para contribuir a una moda más consciente.',
+      'Dar nueva vida a prendas buenas, heredadas o favoritas es la forma más real de cuidar el planeta y tu armario.',
     icon: Leaf,
   },
   {
     id: 4,
-    title: 'Tradición e Innovación',
+    title: 'Tradición Actual',
     description:
-      'Combinamos la sabiduría de las técnicas tradicionales de alta costura con enfoques modernos para crear piezas que perduran en el tiempo.',
+      'Unimos la costura tradicional de siempre con patrones y transformaciones adaptadas a la forma de vestir de hoy.',
     icon: Gem,
   },
 ];
@@ -43,46 +43,44 @@ const RECOGNITIONS = [
     year: '2022',
     title: 'Premio a la Excelencia Artesanal',
     description:
-      'Reconocimiento al compromiso con la preservación de técnicas tradicionales de alta costura y patronaje a medida.',
+      'Reconocimiento al compromiso con la preservación del oficio tradicional de la costura y los arreglos de precisión.',
   },
   {
     year: '2019',
     title: 'Certificación de Sostenibilidad Textil',
     description:
-      'Reconocimiento a nuestras prácticas sostenibles y fomento de la transformación responsable de prendas.',
+      'Reconocimiento a nuestra labor en reutilización, reparación y transformación responsable de prendas.',
   },
   {
     year: '2015',
     title: 'Premio a la Innovación en Diseño',
     description:
-      'Por nuestra capacidad de combinar técnicas tradicionales con propuestas contemporáneas en piezas irrepetibles.',
+      'Por nuestra capacidad de actualizar prendas clásicas y crear piezas a medida que perduran en el tiempo.',
   },
 ];
 
 const About = () => {
   return (
-    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+    <div className="bg-[#FBF9F5] text-[#17211E]">
       <PageHero
         kicker="El Alma del Taller"
         title="Sobre"
         accent="Nosotros"
-        subtitle="Descubre la historia detrás de El Costurero, donde la pasión por la costura artesanal se une a más de 15 años de experiencia."
+        subtitle="Conoce la historia de El Costurero y la dedicación artesanal de Lida Rodríguez detrás de cada arreglo y confección."
         backgroundImage="/images/story/scene_04_handstitch.jpg"
       />
 
-      {/* Story + Owner Split */}
-      <section className="py-24 sm:py-28 bg-[#0E0D0B]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
               className="lg:col-span-5"
             >
-              <div className="relative rounded-2xl p-3 bg-[#161411] border border-[#C8A252]/30">
-                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-black">
+              <div className="rounded-3xl bg-white p-3 border border-[#17211E]/10 shadow-[0_20px_50px_rgba(23,33,30,0.08)]">
+                <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-[#F3EFE6]">
                   <img
                     src="/images/editorial/maestra-atelier.jpg"
                     alt={ATELIER_INFO.owner}
@@ -92,70 +90,62 @@ const About = () => {
                     }}
                   />
                 </div>
-                <div className="mt-4 px-2 pb-1 flex items-center justify-between">
-                  <div>
-                    <h3 className="font-editorial text-2xl text-[#F4EFE6] m-0">
-                      {ATELIER_INFO.owner}
-                    </h3>
-                    <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] m-0 mt-0.5">
-                      {ATELIER_INFO.ownerRole}
-                    </p>
-                  </div>
+                <div className="px-3 pt-4 pb-2">
+                  <h3 className="font-editorial text-2xl text-[#17211E] m-0">
+                    {ATELIER_INFO.owner}
+                  </h3>
+                  <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#B85334] m-0 mt-0.5">
+                    {ATELIER_INFO.ownerRole}
+                  </p>
                 </div>
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
               className="lg:col-span-7"
             >
-              <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+              <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
                 Nuestra Historia
               </span>
-              <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-3 mb-6 leading-[1.08]">
-                Una vida dedicada al <span className="italic text-[#E2C686]">oficio de la aguja</span>
+              <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mt-2 mb-6 leading-[1.06]">
+                Una vida dedicada al <span className="italic text-[#B85334]">oficio de la aguja</span>
               </h2>
 
-              <div className="space-y-4 text-sm sm:text-base text-[#C9C1B4] leading-relaxed font-light">
+              <div className="space-y-4 text-sm sm:text-base text-[#58635E] leading-relaxed">
                 <p>
-                  El Costurero nació de la pasión por la costura y el deseo de brindar
-                  servicios de alta calidad en confección y arreglos. Como propietaria,{' '}
-                  <strong className="text-[#F4EFE6] font-medium">Lida Rodríguez</strong> ha
-                  dedicado su vida a perfeccionar el arte de la costura, convirtiendo cada
-                  proyecto en una obra única que refleja la personalidad y necesidades de
-                  cada cliente.
+                  El Costurero nació de la pasión por la costura y el deseo de ofrecer un
+                  taller cercano y exigente en arreglos y confección. Como propietaria,{' '}
+                  <strong className="text-[#17211E] font-semibold">Lida Rodríguez</strong> ha
+                  dedicado su vida a perfeccionar el oficio, tratando cada prenda —desde un
+                  vaquero diario hasta un vestido de novia— con el mismo mimo.
                 </p>
                 <p>
-                  Con más de 15 años de trayectoria en el sector, El Costurero se ha
-                  consolidado como un referente en servicios de costura personalizados,
-                  donde cada prenda recibe atención individual y soluciones hechas a medida.
-                </p>
-                <p>
-                  Hoy es un espacio donde la tradición, la calma y la excelencia conviven en
-                  cada prueba, directamente de las manos expertas de su maestra costurera.
+                  Con más de 15 años de trayectoria en Basauri, nos hemos convertido en un
+                  taller de confianza donde cada cliente recibe trato directo y soluciones
+                  reales adaptadas a su silueta.
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-5 mt-10 pt-8 border-t border-[#C8A252]/18">
-                <div>
-                  <div className="font-editorial text-4xl sm:text-5xl text-[#E2C686]">15+</div>
-                  <div className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#A39A8B] mt-1">
-                    Años de experiencia
+              <div className="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-[#17211E]/10">
+                <div className="rounded-2xl bg-white border border-[#17211E]/8 p-4">
+                  <div className="font-editorial text-4xl text-[#B85334]">15+</div>
+                  <div className="font-tech text-[10px] uppercase tracking-[0.14em] text-[#58635E] mt-1">
+                    Años de oficio
                   </div>
                 </div>
-                <div>
-                  <div className="font-editorial text-4xl sm:text-5xl text-[#E2C686]">3.000+</div>
-                  <div className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#A39A8B] mt-1">
-                    Clientes satisfechos
+                <div className="rounded-2xl bg-white border border-[#17211E]/8 p-4">
+                  <div className="font-editorial text-4xl text-[#1E352F]">3.000+</div>
+                  <div className="font-tech text-[10px] uppercase tracking-[0.14em] text-[#58635E] mt-1">
+                    Clientes
                   </div>
                 </div>
-                <div>
-                  <div className="font-editorial text-4xl sm:text-5xl text-[#E2C686]">100%</div>
-                  <div className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#A39A8B] mt-1">
-                    Atención personalizada
+                <div className="rounded-2xl bg-white border border-[#17211E]/8 p-4">
+                  <div className="font-editorial text-4xl text-[#1E352F]">100%</div>
+                  <div className="font-tech text-[10px] uppercase tracking-[0.14em] text-[#58635E] mt-1">
+                    Artesanal
                   </div>
                 </div>
               </div>
@@ -164,29 +154,27 @@ const About = () => {
         </div>
       </section>
 
-      {/* Values Section (Warm Linen) */}
-      <section className="relative py-24 bg-[#F4EFE6] text-[#171411]">
-        <div className="stitch-divider-light absolute top-0 left-0 right-0" />
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#8C6A24]">
+      <section className="py-20 bg-[#F3EFE6] border-y border-[#17211E]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
               Principios del Taller
             </span>
-            <h2 className="font-editorial text-4xl sm:text-5xl text-[#171411] mt-2">
-              Nuestros <span className="italic text-[#7A1E2C]">Valores</span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mt-2">
+              Nuestros <span className="italic text-[#B85334]">Valores</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {VALUES.map((val) => (
-              <SpotlightCard key={val.id} variant="light" className="p-7">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#171411] text-[#E2C686] mb-5">
+              <SpotlightCard key={val.id} className="p-7">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7EAE4] text-[#B85334] mb-5">
                   <val.icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-editorial text-2xl text-[#171411] mb-2">
+                <h3 className="font-editorial text-2xl text-[#17211E] mb-2">
                   {val.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5C5549] leading-relaxed m-0">
+                <p className="text-xs sm:text-sm text-[#58635E] leading-relaxed m-0">
                   {val.description}
                 </p>
               </SpotlightCard>
@@ -195,48 +183,44 @@ const About = () => {
         </div>
       </section>
 
-      {/* Recognitions */}
-      <section className="py-24 bg-[#0E0D0B]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <section className="py-20 bg-[#FBF9F5]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
-              <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+              <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
                 Trayectoria
               </span>
-              <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-2 mb-8">
+              <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mt-2 mb-8">
                 Reconocimientos
               </h2>
               <div className="space-y-6">
                 {RECOGNITIONS.map((rec) => (
-                  <div
-                    key={rec.year}
-                    className="pl-6 border-l border-[#C8A252]/40"
-                  >
-                    <span className="font-tech text-xs text-[#C8A252]">
+                  <div key={rec.year} className="pl-5 border-l-2 border-[#B85334]/45">
+                    <span className="font-tech text-xs font-semibold text-[#B85334]">
                       {rec.year}
                     </span>
-                    <h3 className="font-editorial text-2xl text-[#F4EFE6] mt-1 mb-1">
+                    <h3 className="font-editorial text-2xl text-[#17211E] mt-0.5 mb-1">
                       {rec.title}
                     </h3>
-                    <p className="text-sm text-[#A39A8B] m-0">{rec.description}</p>
+                    <p className="text-sm text-[#58635E] m-0">{rec.description}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="rounded-2xl overflow-hidden border border-[#C8A252]/25 aspect-[4/5]">
+              <div className="rounded-3xl overflow-hidden bg-white p-2 border border-[#17211E]/10 shadow-sm aspect-[4/5]">
                 <img
                   src="/images/story/scene_02_shears.jpg"
-                  alt="Artesanía textil"
-                  className="w-full h-full object-cover"
+                  alt="Corte artesanal"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
               </div>
-              <div className="rounded-2xl overflow-hidden border border-[#C8A252]/25 aspect-[4/5] mt-8">
+              <div className="rounded-3xl overflow-hidden bg-white p-2 border border-[#17211E]/10 shadow-sm aspect-[4/5] mt-8">
                 <img
                   src="/images/story/scene_06_masterpiece.jpg"
-                  alt="Atelier El Costurero"
-                  className="w-full h-full object-cover"
+                  alt="Taller El Costurero"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
               </div>
             </div>
@@ -246,16 +230,16 @@ const About = () => {
 
       <Testimonials />
 
-      <section className="py-24 bg-[#0E0D0B] text-center border-t border-[#C8A252]/15">
+      <section className="py-20 bg-[#FBF9F5] text-center">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mb-5">
-            ¿Quieres conocernos <span className="italic text-[#E2C686]">en persona?</span>
+          <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mb-4">
+            ¿Quieres conocernos <span className="italic text-[#B85334]">en persona?</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#A39A8B] mb-9">
-            Visítanos en nuestro taller en Basauri y conversa directamente con nosotros sobre tu próximo proyecto.
+          <p className="text-sm sm:text-base text-[#58635E] mb-8">
+            Visítanos en Basauri y cuéntanos qué prenda te gustaría arreglar o crear.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <MagneticButton to="/contacto" variant="cream" size="lg">
+          <div className="flex flex-wrap justify-center gap-3.5">
+            <MagneticButton to="/contacto" variant="pine" size="lg">
               <span>Contactar Ahora</span>
               <ArrowRight className="w-4 h-4" />
             </MagneticButton>

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Clock, Phone, Mail, Navigation } from 'lucide-react';
 import { googleConfig, getGoogleMapsUrl } from '../../config/googleConfig';
 import { ATELIER_INFO } from '../../data/atelierData';
-import SpotlightCard from '../ui/SpotlightCard';
 
 let googleMapsLoaded = false;
 let googleMapsLoading = false;
@@ -31,10 +30,7 @@ const GoogleMap = () => {
             zoomControl: true,
           });
 
-          if (
-            window.google.maps.marker &&
-            window.google.maps.marker.AdvancedMarkerElement
-          ) {
+          if (window.google.maps.marker?.AdvancedMarkerElement) {
             new window.google.maps.marker.AdvancedMarkerElement({
               position: {
                 lat: googleConfig.DEFAULT_LOCATION.lat,
@@ -54,18 +50,16 @@ const GoogleMap = () => {
             });
           }
         }
-      } catch (err) {
-        console.warn('Error al inicializar Google Maps:', err);
+      } catch {
         setMapError(true);
       }
     };
 
     const init = async () => {
-      if (googleMapsLoaded && window.google && window.google.maps) {
+      if (googleMapsLoaded && window.google?.maps) {
         loadGoogleMap();
         return;
       }
-
       if (googleMapsLoading && loadPromise) {
         try {
           await loadPromise;
@@ -103,7 +97,7 @@ const GoogleMap = () => {
         } catch {
           setMapError(true);
         }
-      } else if (window.google && window.google.maps) {
+      } else if (window.google?.maps) {
         googleMapsLoaded = true;
         loadGoogleMap();
       }
@@ -123,20 +117,15 @@ const GoogleMap = () => {
   }&destination=${encodeURIComponent(googleConfig.DEFAULT_LOCATION.address)}`;
 
   return (
-    <section className="relative py-24 sm:py-28 bg-[#0E0D0B] text-[#F4EFE6]">
-      <div className="stitch-divider-dark absolute top-0 left-0 right-0" />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <section className="py-20 sm:py-24 bg-[#FBF9F5] text-[#17211E]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-[#C8A252]" />
-              <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
-                Ubicación del Taller
-              </span>
-            </div>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-[#F4EFE6] leading-tight">
-              Encuéntranos en <span className="italic text-[#E2C686]">Basauri</span>
+            <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
+              Visítanos en el Taller
+            </span>
+            <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-[#17211E] mt-2 mb-0">
+              Encuéntranos en <span className="italic text-[#B85334]">Basauri</span>
             </h2>
           </div>
 
@@ -144,86 +133,82 @@ const GoogleMap = () => {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 self-start md:self-auto rounded-full border border-[#C8A252]/40 bg-[#161411] px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#E2C686] hover:bg-[#C8A252] hover:text-[#0E0D0B] transition-all"
+            className="inline-flex items-center gap-2 self-start md:self-auto rounded-xl border border-[#17211E]/18 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#17211E] hover:border-[#B85334] hover:text-[#B85334] transition-colors"
           >
-            <Navigation className="w-3.5 h-3.5" />
+            <Navigation className="w-4 h-4 text-[#B85334]" />
             <span>Cómo llegar</span>
           </a>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Interactive Map Canvas */}
-          <div className="lg:col-span-8 rounded-2xl overflow-hidden border border-[#C8A252]/25 bg-[#161411] min-h-[360px] sm:min-h-[420px] relative">
-            <div ref={mapRef} className="w-full h-full min-h-[360px] sm:min-h-[420px]" />
-            {mapError && (
-              <iframe
-                title="Mapa de El Costurero en Basauri"
-                src={`https://maps.google.com/maps?q=${googleConfig.DEFAULT_LOCATION.lat},${googleConfig.DEFAULT_LOCATION.lng}&z=16&output=embed`}
-                className="absolute inset-0 w-full h-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            )}
+          <div className="lg:col-span-8 rounded-3xl overflow-hidden bg-white p-2.5 border border-[#17211E]/10 shadow-[0_16px_44px_rgba(23,33,30,0.06)]">
+            <div className="relative rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[400px] h-full bg-[#F3EFE6]">
+              <div ref={mapRef} className="w-full h-full min-h-[340px] sm:min-h-[400px]" />
+              {mapError && (
+                <iframe
+                  title="Mapa de El Costurero en Basauri"
+                  src={`https://maps.google.com/maps?q=${googleConfig.DEFAULT_LOCATION.lat},${googleConfig.DEFAULT_LOCATION.lng}&z=16&output=embed`}
+                  className="absolute inset-0 w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              )}
+            </div>
           </div>
 
-          {/* Atelier Details Panel */}
-          <div className="lg:col-span-4">
-            <SpotlightCard className="p-7 sm:p-8 h-full flex flex-col justify-between gap-6">
-              <div>
-                <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#C8A252]">
-                  Atelier El Costurero
-                </span>
-                <h3 className="font-editorial text-3xl text-[#F4EFE6] mt-2 mb-6">
-                  Te esperamos en nuestro taller
-                </h3>
+          <div className="lg:col-span-4 rounded-3xl bg-white border border-[#17211E]/10 p-7 sm:p-8 shadow-[0_16px_44px_rgba(23,33,30,0.05)] flex flex-col justify-between gap-6">
+            <div>
+              <span className="font-tech text-[10px] uppercase tracking-[0.22em] text-[#B85334]">
+                Atelier El Costurero
+              </span>
+              <h3 className="font-editorial text-3xl text-[#17211E] mt-1.5 mb-6">
+                Trae tu prenda sin compromiso
+              </h3>
 
-                <div className="space-y-5 text-sm">
-                  <div className="flex items-start gap-3.5">
-                    <MapPin className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
-                    <div>
-                      <p className="text-[#F4EFE6] font-medium m-0">Dirección</p>
-                      <p className="text-[#A39A8B] m-0 mt-0.5">
-                        {googleConfig.DEFAULT_LOCATION.address}
-                      </p>
-                    </div>
+              <div className="space-y-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#B85334] shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold text-[#17211E] m-0">Dirección</p>
+                    <p className="text-[#58635E] m-0 mt-0.5">
+                      {googleConfig.DEFAULT_LOCATION.address}
+                    </p>
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <Clock className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
-                    <div>
-                      <p className="text-[#F4EFE6] font-medium m-0">Horario</p>
-                      <p className="text-[#A39A8B] m-0 mt-0.5">
-                        {ATELIER_INFO.scheduleWeek}
-                        <br />
-                        {ATELIER_INFO.scheduleSat}
-                      </p>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 text-[#B85334] shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold text-[#17211E] m-0">Horario</p>
+                    <p className="text-[#58635E] m-0 mt-0.5">
+                      {ATELIER_INFO.scheduleWeek}
+                      <br />
+                      {ATELIER_INFO.scheduleSat}
+                    </p>
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <Phone className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
-                    <div>
-                      <p className="text-[#F4EFE6] font-medium m-0">Teléfono</p>
-                      <p className="text-[#A39A8B] m-0 mt-0.5">
-                        {ATELIER_INFO.phonePrimary}
-                      </p>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-[#B85334] shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold text-[#17211E] m-0">Teléfono</p>
+                    <p className="text-[#58635E] m-0 mt-0.5">{ATELIER_INFO.phonePrimary}</p>
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <Mail className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
-                    <div>
-                      <p className="text-[#F4EFE6] font-medium m-0">Email</p>
-                      <p className="text-[#A39A8B] m-0 mt-0.5">{ATELIER_INFO.email}</p>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 text-[#B85334] shrink-0 mt-1" />
+                  <div>
+                    <p className="font-semibold text-[#17211E] m-0">Email</p>
+                    <p className="text-[#58635E] m-0 mt-0.5">{ATELIER_INFO.email}</p>
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div className="pt-5 border-t border-[#C8A252]/15 text-xs text-[#A39A8B]">
-                Zona centro de Basauri · Fácil acceso en transporte público.
-              </div>
-            </SpotlightCard>
+            <div className="pt-4 border-t border-[#17211E]/10 text-xs text-[#58635E]">
+              Zona centro de Basauri · Fácil acceso a pie o en metro.
+            </div>
           </div>
         </div>
       </div>

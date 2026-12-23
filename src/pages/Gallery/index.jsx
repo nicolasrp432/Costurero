@@ -6,31 +6,31 @@ import MagneticButton from '../../components/ui/MagneticButton';
 
 const GalleryPage = () => {
   return (
-    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+    <div className="bg-[#FBF9F5] text-[#17211E]">
       <PageHero
-        kicker="Archivo del Atelier"
-        title="Galería de"
-        accent="Trabajos"
-        subtitle="Descubre nuestra selección de piezas realizadas, desde transformaciones minuciosas y sastrería a medida hasta vestidos de novia y textil hogar."
+        kicker="Archivo de Trabajos"
+        title="Galería del"
+        accent="Atelier"
+        subtitle="Explora arreglos reales, transformaciones, vestidos de novia, abrigos restaurados y textil hogar realizados en nuestro taller."
         backgroundImage="/images/story/scene_03_draping.jpg"
       />
 
-      <section className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <section className="py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Gallery initialCategory="all" />
         </div>
       </section>
 
-      <section className="py-24 bg-[#12100D] border-t border-[#C8A252]/15 text-center">
+      <section className="py-20 bg-[#F3EFE6] border-t border-[#17211E]/10 text-center">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mb-5">
-            ¿Te gustaría crear una <span className="italic text-[#E2C686]">pieza similar?</span>
+          <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mb-4">
+            ¿Quieres un acabado <span className="italic text-[#B85334]">así en tu prenda?</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#A39A8B] mb-9">
-            En El Costurero materializamos tu visión con la máxima atención a los tejidos y a tu silueta.
+          <p className="text-sm sm:text-base text-[#58635E] mb-8">
+            Consúltanos sin compromiso o ven directamente al taller para valorarlo juntos.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <MagneticButton to="/contacto" variant="cream" size="lg">
+          <div className="flex flex-wrap justify-center gap-3.5">
+            <MagneticButton to="/contacto" variant="pine" size="lg">
               <span>Contactar Ahora</span>
               <ArrowRight className="w-4 h-4" />
             </MagneticButton>

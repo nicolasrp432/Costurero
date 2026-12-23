@@ -10,77 +10,77 @@
     "id": 2,
     "category": "confeccion",
     "title": "Traje a Medida",
-    "description": "Traje de chaqueta confeccionado a medida en lana 100% virgen con solapas moldeadas al vapor.",
+    "description": "Traje de chaqueta confeccionado a medida en lana 100% virgen con entallado milimétrico.",
     "image": "/images/confeccion_a_medida.webp"
   },
   {
     "id": 3,
     "category": "novia",
     "title": "Vestido de Novia",
-    "description": "Diseño exclusivo de vestido de novia en seda natural con bordados artesanales y caída fluida.",
+    "description": "Diseño exclusivo y ajuste artesanal de vestido de novia en seda natural con caída fluida.",
     "image": "/images/novivas.webp"
   },
   {
     "id": 4,
     "category": "abrigos",
     "title": "Restauración de Abrigo",
-    "description": "Restauración integral y modernización de patrón en abrigo de piel vintage.",
+    "description": "Restauración integral, cambio de forro y modernización de corte en abrigo de piel vintage.",
     "image": "/images/abrigodecuero.webp"
   },
   {
     "id": 5,
     "category": "uniformes",
     "title": "Uniformes Corporativos",
-    "description": "Conjunto de uniformes corporativos confeccionados a medida con tejidos técnicos de alta resistencia.",
+    "description": "Conjunto de uniformes corporativos confeccionados y ajustados a medida en tejidos técnicos.",
     "image": "/images/uniforme.webp"
   },
   {
     "id": 6,
     "category": "fiesta",
     "title": "Vestido de Gala",
-    "description": "Diseño y confección de vestido de gala en seda natural con drapeado sobre maniquí.",
+    "description": "Confección y entallado de vestido de gala en seda natural con drapeado sobre maniquí.",
     "image": "/images/fiesta.webp"
   },
   {
     "id": 7,
     "category": "hogar",
     "title": "Cortinas a Medida",
-    "description": "Cortinas de lino natural confeccionadas a medida con caída arquitectónica para salón.",
+    "description": "Cortinas de lino natural confeccionadas a medida con caída limpia para salón.",
     "image": "/images/textilhogar.webp"
   },
   {
     "id": 8,
     "category": "arreglos",
-    "title": "Ajuste de Solapa y Sastrería",
-    "description": "Ajuste milimétrico y planchado artesanal de un traje heredado de alta sastrería.",
-    "image": "/images/story/scene_05_pressing.jpg"
+    "title": "Costura de Precisión en Máquina",
+    "description": "Pespunte limpio, ajuste de bajos y remates calibrados para tejidos delicados y de diario.",
+    "image": "/images/story/scene_05_machine.jpg"
   },
   {
     "id": 9,
     "category": "confeccion",
-    "title": "Patronaje en Lana Virgen",
+    "title": "Patronaje y Marcado a Tiza",
     "description": "Trazado anatómico a mano con tiza de sastre para chaqueta estructurada a medida.",
     "image": "/images/story/scene_01_chalk.jpg"
   },
   {
     "id": 10,
     "category": "novia",
-    "title": "Modelado Nupcial sobre Maniquí",
-    "description": "Esculpido en seda marfil directamente sobre maniquí de lino para novia de alta costura.",
+    "title": "Modelado Nupcial en Maniquí",
+    "description": "Esculpido en seda marfil fijado con alfileres directamente sobre maniquí de lino.",
     "image": "/images/story/scene_03_draping.jpg"
   },
   {
     "id": 11,
     "category": "fiesta",
-    "title": "Corte en Seda Champagne",
+    "title": "Corte Artesanal en Seda",
     "description": "Corte manual con tijeras de latón sobre seda natural para conjunto de invitada.",
     "image": "/images/story/scene_02_shears.jpg"
   },
   {
     "id": 12,
     "category": "hogar",
-    "title": "Colección Editorial del Atelier",
-    "description": "Detalles de acabado, textiles nobles y confección artesanal creada en nuestro taller.",
+    "title": "Detalles de Taller Artesanal",
+    "description": "Remates a mano, tejidos nobles y confección cuidada puntada a puntada en nuestro taller.",
     "image": "/images/story/scene_06_masterpiece.jpg"
   }
 ]

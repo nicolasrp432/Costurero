@@ -1,6 +1,6 @@
 export const ATELIER_INFO = {
   brand: 'El Costurero',
-  tagline: 'Atelier de Costura & Confección a Medida',
+  tagline: 'Taller Artesanal de Arreglos y Confección a Medida',
   owner: 'Lida Rodríguez',
   ownerRole: 'Propietaria y Maestra Costurera',
   address: 'Iparragirre Kalea, 1, 2º izquierda, 48970 Basauri, Bizkaia',
@@ -26,30 +26,30 @@ export const ATELIER_INFO = {
 export const HERO_CHAPTERS = [
   {
     id: '01',
-    label: '01 · La Puntada',
-    kicker: 'ATELIER DE ALTA COSTURA · BASAURI',
-    titleLine1: 'Transformamos tus ideas',
-    titleAccent: 'en piezas únicas',
+    label: '01 · El Arreglo Exacto',
+    kicker: 'TALLER DE COSTURA & ARREGLOS · BASAURI',
+    titleLine1: 'Cosemos el ajuste que',
+    titleAccent: 'tu prenda merece',
     description:
-      'Taller de costura y confección profesional con más de 15 años de dedicación a la artesanía textil de alta calidad.',
+      'Especialistas en arreglos de precisión, transformaciones y confección a medida con más de 15 años cuidando cada puntada.',
   },
   {
     id: '02',
-    label: '02 · El Patrón',
-    kicker: 'PRECISIÓN MILIMÉTRICA · MEDIDAS EXACTAS',
-    titleLine1: 'Cada prenda nace',
-    titleAccent: 'de tu silueta',
+    label: '02 · A tu Silueta',
+    kicker: 'ALFILERES, TIZA Y PATRONAJE ARTESANAL',
+    titleLine1: 'Transformamos ropa',
+    titleAccent: 'en piezas únicas',
     description:
-      'Patronaje a medida, transformaciones minuciosas y acabados de alta costura ejecutados puntada a puntada.',
+      'Desde un bajo invisible en 24h hasta la transformación completa de vestidos de fiesta, novia, abrigos de piel y prendas heredadas.',
   },
   {
     id: '03',
-    label: '03 · La Transformación',
+    label: '03 · Segunda Vida',
     kicker: 'OFICIO TRADICIONAL · MODA SOSTENIBLE',
-    titleLine1: 'Damos nueva vida',
-    titleAccent: 'a cada tejido',
+    titleLine1: 'Alargamos la historia',
+    titleAccent: 'de tus tejidos',
     description:
-      'Desde vestidos de novia y trajes a medida hasta restauración de abrigos, textil hogar y academia de patronaje.',
+      'Artesanía textil honesta, atención directa de Lida Rodríguez y academia de costura en vídeo organizada por módulos.',
   },
 ];
 
@@ -57,54 +57,54 @@ export const STORY_SCENES = [
   {
     number: '01',
     total: '06',
-    tag: 'FASE I · ESTUDIO',
-    title: 'El Trazo & El Patrón',
-    text: 'Cada pieza comienza sobre la mesa de corte: estudiamos proporciones, caídas y líneas anatómicas con tiza de sastre antes del primer corte.',
-    metric: '±1 mm precisión',
+    tag: 'PASO I · MEDICIÓN',
+    title: 'Tiza, Regla y Medidas Reales',
+    text: 'Escuchamos cómo quieres que te siente tu prenda y marcamos con tiza de sastre cada ajuste milimétrico sobre el tejido antes de tocar la tijera.',
+    metric: 'Ajuste al milímetro',
     image: '/images/story/scene_01_chalk.jpg',
   },
   {
     number: '02',
     total: '06',
-    tag: 'FASE II · MATERIA',
-    title: 'Corte en Seda & Paño',
-    text: 'Seleccionamos tejidos nobles —lanas vírgenes, sedas naturales y linos— respetando el hilo y la dirección exacta de cada fibra.',
+    tag: 'PASO II · CORTE',
+    title: 'Corte Limpio y Respeto al Tejido',
+    text: 'Abrimos costuras originales sin dañar las fibras y cortamos respetando el hilo del tejido para que el arreglo sea completamente imperceptible.',
     metric: '100% corte manual',
     image: '/images/story/scene_02_shears.jpg',
   },
   {
     number: '03',
     total: '06',
-    tag: 'FASE III · VOLUMEN',
-    title: 'Modelado sobre Maniquí',
-    text: 'Esculpimos el tejido en tres dimensiones directamente sobre el maniquí para equilibrar el vuelo, los hombros y la caída natural.',
-    metric: 'Pruebas personalizadas',
+    tag: 'PASO III · ALFILERES',
+    title: 'Prueba y Entallado en Maniquí',
+    text: 'Fijamos pinzas, largos, escotes y caídas directamente sobre el maniquí y en prueba contigo hasta equilibrar la silueta exacta.',
+    metric: 'Prueba personalizada',
     image: '/images/story/scene_03_draping.jpg',
   },
   {
     number: '04',
     total: '06',
-    tag: 'FASE IV · OFICIO',
-    title: 'Hilván y Puntada Invisible',
-    text: 'Las costuras interiores, ojales y dobladillos se rematan a mano para lograr la suavidad y durabilidad propias de la alta costura.',
-    metric: '15+ años de oficio',
+    tag: 'PASO IV · PUNTADA A MANO',
+    title: 'Hilván y Remates Invisibles',
+    text: 'Los dobladillos invisibles, bajos de vestidos delicados, botones y cierres se cosen a mano con hilo del tono exacto de tu prenda.',
+    metric: 'Hilo al tono exacto',
     image: '/images/story/scene_04_handstitch.jpg',
   },
   {
     number: '05',
     total: '06',
-    tag: 'FASE V · ESTRUCTURA',
-    title: 'Planchado Artesanal',
-    text: 'El vapor y las hormas de sastrería fijan la arquitectura de solapas, costuras y pliegues para que la prenda conserve su porte años después.',
-    metric: 'Control de calidad',
-    image: '/images/story/scene_05_pressing.jpg',
+    tag: 'PASO V · MÁQUINA',
+    title: 'Costura Firme de Taller',
+    text: 'Calibramos aguja y tensión para cada tela —desde gasa y seda hasta vaquero, cuero o piel— asegurando puntadas regulares y duraderas.',
+    metric: 'Tensión calibrada',
+    image: '/images/story/scene_05_machine.jpg',
   },
   {
     number: '06',
     total: '06',
-    tag: 'FASE VI · ENTREGA',
-    title: 'Una Pieza Irrepetible',
-    text: 'El resultado final no solo viste: cuenta tu historia, se adapta a cada movimiento y perdura como una inversión atemporal.',
+    tag: 'PASO VI · ENTREGA',
+    title: 'Lista para Estrenar de Nuevo',
+    text: 'Recoges tu prenda impecable, ajustada exactamente a tu cuerpo y con la satisfacción de darle una nueva vida artesanal.',
     metric: '3.000+ clientes',
     image: '/images/story/scene_06_masterpiece.jpg',
   },
@@ -113,31 +113,31 @@ export const STORY_SCENES = [
 export const PILLARS = [
   {
     index: '01',
-    title: 'Calidad Artesanal',
+    title: 'Arreglos que No se Notan',
     description:
-      'Cada pieza que confeccionamos y cada arreglo que realizamos lleva la dedicación y el cuidado de un equipo con años de experiencia en la alta costura.',
-    metric: 'Acabados de Atelier',
+      'Respetamos costuras originales, pespuntes y bajos de fábrica para que nadie note que la prenda ha pasado por el taller.',
+    metric: 'Acabado invisible',
   },
   {
     index: '02',
-    title: 'Personalización Total',
+    title: 'Adaptado a tu Cuerpo',
     description:
-      'Adaptamos cada prenda a tus medidas exactas y preferencias personales, garantizando que cada pieza sea única y perfecta para ti.',
-    metric: 'Patrón Exclusivo',
+      'No existe una talla estándar perfecta: ajustamos cinturas, hombros, mangas y largos a tus medidas reales.',
+    metric: 'Medidas exactas',
   },
   {
     index: '03',
-    title: 'Más de 15 Años',
+    title: '15+ Años de Taller',
     description:
-      'Más de 15 años en el sector nos avalan, aplicando técnicas tradicionales combinadas con las últimas tendencias en moda y confección.',
-    metric: '3.000+ Proyectos',
+      'Más de quince años resolviendo desde urgencias del día a día hasta transformaciones complejas de vestidos y abrigos.',
+    metric: '3.000+ prendas',
   },
   {
     index: '04',
-    title: 'Moda Sostenible',
+    title: 'Moda más Sostenible',
     description:
-      'Comprometidos con el medio ambiente, fomentamos la reutilización y transformación de prendas, reduciendo el impacto ambiental de la moda.',
-    metric: 'Segunda Vida Textil',
+      'Reparar, entallar y transformar tus prendas favoritas alarga su vida útil y evita el desperdicio textil.',
+    metric: 'Segunda vida',
   },
 ];
 
@@ -145,20 +145,22 @@ export const SERVICES_DATA = [
   {
     id: 'arreglos',
     index: '01',
-    category: 'Precisión & Renovación',
+    category: 'Nuestro Oficio Diario',
+    turnaround: '24h – 5 días',
+    priceFrom: 'Desde 10 €',
     title: 'Arreglos y Transformaciones',
     shortDesc:
-      'Adaptamos tus prendas favoritas, dándoles una nueva vida y ajustándolas perfectamente a ti.',
+      'Dobladillos, cinturas, cremalleras, mangas y transformaciones completas para que tu ropa te siente perfecta.',
     description:
-      'Adaptamos tus prendas favoritas para que luzcan como nuevas y se ajusten perfectamente a ti. Desde simples dobladillos hasta complejas transformaciones, nuestro equipo de profesionales garantiza un acabado impecable en cada trabajo.',
+      'Adaptamos tus prendas favoritas para que luzcan como nuevas y se ajusten perfectamente a ti. Desde simples dobladillos y cambios de cremallera hasta complejas transformaciones, garantizamos un acabado impecable en cada trabajo.',
     image: '/images/arreglo_transformacion.webp',
     fallbackImage: '/images/story/scene_04_handstitch.jpg',
     features: [
       'Ajustes de talla en todo tipo de prendas',
-      'Arreglos de largos y dobladillos',
-      'Cambios de cremalleras y botones',
+      'Arreglos de largos y dobladillos (incl. original vaquero)',
+      'Cambios de cremalleras, botones y forros',
       'Transformaciones completas de prendas',
-      'Restauración de prendas vintage y antiguas',
+      'Restauración de prendas vintage y heredadas',
     ],
     buttonText: 'Solicitar Presupuesto',
     buttonLink: '/contacto',
@@ -166,10 +168,12 @@ export const SERVICES_DATA = [
   {
     id: 'confeccion',
     index: '02',
-    category: 'Sastrería Exclusiva',
+    category: 'A Medida',
+    turnaround: '2 – 3 semanas',
+    priceFrom: 'Desde 80 €',
     title: 'Confección a Medida',
     shortDesc:
-      'Creamos prendas únicas diseñadas y confeccionadas específicamente para tu silueta.',
+      'Diseñamos y confeccionamos prendas únicas partiendo de tu patrón y tus tejidos favoritos.',
     description:
       'Diseñamos y confeccionamos piezas únicas adaptadas a tus gustos, necesidades y medidas exactas. Utilizamos tejidos de alta calidad y técnicas de costura tradicionales para crear prendas que te encajarán a la perfección.',
     image: '/images/confeccion_a_medida.webp',
@@ -187,20 +191,22 @@ export const SERVICES_DATA = [
   {
     id: 'novia',
     index: '03',
-    category: 'Alta Costura Nupcial',
+    category: 'Nupcial & Ceremonia',
+    turnaround: 'Con cita previa',
+    priceFrom: 'Arreglos desde 150 €',
     title: 'Novia e Invitada',
     shortDesc:
-      'Vestidos espectaculares para los momentos más especiales, con un acabado impecable.',
+      'Ajustes de precisión en vestidos de novia, transformación de vestidos heredados y confección a medida.',
     description:
-      'Creamos vestidos de ensueño para el día más especial. Desde diseños elegantes y clásicos hasta propuestas más modernas y originales, trabajamos mano a mano contigo para materializar el vestido perfecto que siempre has imaginado.',
+      'Trabajamos con la máxima delicadeza en vestidos de novia, madrina e invitada. Tanto si buscas un vestido confeccionado desde cero como adaptar un diseño existente o heredado a tu silueta exacta.',
     image: '/images/novivas.webp',
     fallbackImage: '/images/story/scene_06_masterpiece.jpg',
     features: [
       'Vestidos de novia a medida',
-      'Arreglos y modificaciones de vestidos existentes',
+      'Arreglos y entallado preciso de vestidos existentes',
       'Complementos: velos, tocados, cubrehombros',
       'Vestidos para madrinas e invitadas',
-      'Trajes para novios y padrinos',
+      'Ajuste de trajes para novios y padrinos',
     ],
     buttonText: 'Reservar Consulta',
     buttonLink: '/contacto#cita',
@@ -208,19 +214,21 @@ export const SERVICES_DATA = [
   {
     id: 'abrigos',
     index: '04',
-    category: 'Peletería & Cuidado',
+    category: 'Cuero & Piel',
+    turnaround: '1 – 2 semanas',
+    priceFrom: 'Según valoración',
     title: 'Abrigos de Piel',
     shortDesc:
-      'Restauración, transformación y modernización de prendas de piel con máxima delicadeza.',
+      'Restauración, modernización de patrones, cambio de forros y ajustes en prendas de cuero y piel.',
     description:
-      'Especialistas en la restauración, transformación y cuidado de prendas de piel. Damos nueva vida a abrigos antiguos adaptándolos a las tendencias actuales, manteniendo la calidad y el valor de la prenda original.',
+      'Especialistas en la restauración, transformación y cuidado de prendas de piel y cuero. Damos nueva vida a abrigos antiguos adaptándolos a las siluetas actuales y conservando su valor original.',
     image: '/images/abrigodecuero.webp',
-    fallbackImage: '/images/story/scene_05_pressing.jpg',
+    fallbackImage: '/images/story/scene_05_machine.jpg',
     features: [
       'Restauración de abrigos de piel antiguos',
-      'Transformación y modernización de diseños',
-      'Arreglos y ajustes para un ajuste perfecto',
-      'Limpieza y mantenimiento especializado',
+      'Transformación y modernización de cortes y cuellos',
+      'Arreglos de mangas, largos y cambio de forros',
+      'Costura especializada en cuero y ante',
       'Asesoramiento experto en conservación',
     ],
     buttonText: 'Solicitar Información',
@@ -229,20 +237,22 @@ export const SERVICES_DATA = [
   {
     id: 'uniformes',
     index: '05',
-    category: 'Imagen Corporativa',
+    category: 'Empresas & Colegios',
+    turnaround: '1 – 2 semanas',
+    priceFrom: 'Presupuesto lote',
     title: 'Uniformes y Batas',
     shortDesc:
-      'Uniformes corporativos, escolares y sanitarios confeccionados a medida con tejidos técnicos.',
+      'Confección, ajuste de tallas y personalización de uniformes corporativos, escolares y sanitarios.',
     description:
-      'Confeccionamos uniformes corporativos y escolares a medida, adaptados a las necesidades específicas de cada cliente. Ofrecemos servicios para empresas, colegios y profesionales que buscan transmitir una imagen coherente y profesional.',
+      'Confeccionamos y ajustamos uniformes corporativos y escolares a medida, adaptados a las necesidades específicas de empresas, hostelería, colegios y profesionales sanitarios.',
     image: '/images/uniforme.webp',
     fallbackImage: '/images/story/scene_02_shears.jpg',
     features: [
       'Uniformes corporativos personalizados',
       'Batas para colegios, laboratorios y sanitarios',
-      'Posibilidad de añadir logotipos y detalles corporativos',
-      'Diferentes opciones de tejidos técnicos y resistentes',
-      'Servicio de mantenimiento y reposición',
+      'Ajustes de talla y reposición para equipos',
+      'Tejidos técnicos y de alta resistencia',
+      'Servicio continuado para empresas locales',
     ],
     buttonText: 'Solicitar Presupuesto',
     buttonLink: '/contacto',
@@ -250,20 +260,22 @@ export const SERVICES_DATA = [
   {
     id: 'fiesta',
     index: '06',
-    category: 'Gala & Ceremonia',
+    category: 'Eventos & Gala',
+    turnaround: '1 – 3 semanas',
+    priceFrom: 'Desde 180 €',
     title: 'Trajes de Fiesta',
     shortDesc:
-      'Diseños exclusivos para eventos y celebraciones con caída y acabados de alta costura.',
+      'Vestidos y conjuntos exclusivos para eventos especiales, además de ajustes delicados en seda y pedrería.',
     description:
-      'Creamos trajes de fiesta exclusivos para eventos especiales, diseñados según tus preferencias y confeccionados con acabados de alta costura. Nuestro objetivo es que luzcas espectacular y única en cada ocasión.',
+      'Creamos y ajustamos trajes de fiesta exclusivos para eventos especiales, trabajando tejidos delicados como gasa, crepé, seda y pedrería con acabados invisibles.',
     image: '/images/fiesta.webp',
     fallbackImage: '/images/story/scene_03_draping.jpg',
     features: [
       'Vestidos de fiesta a medida',
-      'Trajes de ceremonia para hombre',
-      'Vestidos para eventos formales',
-      'Opciones para todas las tallas y siluetas',
-      'Asesoramiento en elección de tejidos y diseños',
+      'Ajustes complejos en gasa, tul y pedrería',
+      'Trajes de ceremonia y etiqueta',
+      'Opciones adaptadas a todas las tallas y siluetas',
+      'Asesoramiento en caída y tejidos',
     ],
     buttonText: 'Ver Galería',
     buttonLink: '/galeria',
@@ -271,20 +283,22 @@ export const SERVICES_DATA = [
   {
     id: 'hogar',
     index: '07',
-    category: 'Interiorismo Textil',
+    category: 'Textil Hogar',
+    turnaround: '1 – 2 semanas',
+    priceFrom: 'Desde 15 €',
     title: 'Textil Hogar',
     shortDesc:
-      'Cortinas, cojines, estores y complementos textiles a medida para vestir tu espacio.',
+      'Cortinas a medida, bajos de visillos, cojines, fundas de sofá y mantelerías artesanales.',
     description:
-      'Transformamos tu hogar con textiles personalizados de la más alta calidad. Desde cortinas elegantes hasta cojines decorativos, creamos piezas que se adaptan perfectamente a tu espacio y estilo de decoración.',
+      'Transformamos tu hogar con textiles confeccionados a medida. Desde cortinas y estores hasta cojines decorativos y fundas, adaptados exactamente a tus ventanas y muebles.',
     image: '/images/textilhogar.webp',
     fallbackImage: '/images/story/scene_06_masterpiece.jpg',
     features: [
-      'Cortinas a medida para cualquier ventana',
-      'Cojines decorativos personalizados',
+      'Cortinas y bajos a medida para cualquier ventana',
+      'Cojines decorativos con cremallera oculta',
       'Fundas para sofás y sillones',
       'Mantelerías y complementos de mesa',
-      'Ropa de cama exclusiva',
+      'Estores y ropa de cama a medida',
     ],
     buttonText: 'Solicitar Presupuesto',
     buttonLink: '/contacto',
@@ -292,22 +306,24 @@ export const SERVICES_DATA = [
   {
     id: 'clases',
     index: '08',
-    category: 'Academia Online & Taller',
-    title: 'Clases de Patronaje',
+    category: 'Academia por Módulos',
+    turnaround: 'A tu ritmo',
+    priceFrom: 'Vídeos en línea',
+    title: 'Clases de Costura y Patronaje',
     shortDesc:
-      'Aprende costura y patronaje profesional a tu ritmo con nuestros módulos en vídeo y taller.',
+      'Aprende costura, arreglos y patronaje paso a paso con nuestras clases organizadas en módulos en vídeo.',
     description:
-      'Compartimos nuestra experiencia y conocimientos a través de clases de patronaje y costura para todos los niveles. Aprende técnicas profesionales paso a paso mediante nuestra plataforma de clases por módulos y sesiones en taller.',
+      'Compartimos nuestra experiencia real de taller a través de clases organizadas en módulos. Accede directamente a nuestro reproductor de vídeo y domina desde el manejo de la máquina hasta arreglos y patronaje.',
     image: '/images/clases.webp',
     fallbackImage: '/images/story/scene_01_chalk.jpg',
     features: [
-      'Clases para principiantes y niveles avanzados',
-      'Módulos en vídeo paso a paso',
-      'Aprendizaje de técnicas de costura tradicionales',
-      'Desarrollo de patrones a medida',
-      'Proyectos prácticos adaptados a cada alumno',
+      'Clases organizadas por módulos progresivos',
+      'Reproductor limpio con capítulos y control de velocidad',
+      'Técnicas reales de taller de arreglos y confección',
+      'Desarrollo de patrones base a medida',
+      'Aprende desde casa o combínalo con el taller',
     ],
-    buttonText: 'Ir a las Clases',
+    buttonText: 'Abrir Reproductor',
     buttonLink: '/clases',
   },
 ];
@@ -318,80 +334,80 @@ export const PROCESS_STEPS = [
     number: '01',
     title: 'Consulta Inicial',
     description:
-      'Todo comienza con una conversación donde entendemos exactamente lo que necesitas. Puedes venir a nuestro taller o realizar una consulta online inicial.',
+      'Todo comienza con una conversación donde entendemos exactamente qué necesitas arreglar, transformar o confeccionar.',
     timeframe: 'Día 1',
   },
   {
     id: 2,
     number: '02',
-    title: 'Análisis y Asesoramiento',
+    title: 'Análisis del Tejido',
     description:
-      'Evaluamos tu proyecto, te asesoramos sobre tejidos, diseños y posibilidades técnicas. Te presentamos opciones y alternativas basadas en nuestra experiencia.',
+      'Evaluamos tu prenda o proyecto, revisamos costuras y te proponemos la solución técnica más limpia y duradera.',
     timeframe: 'Día 1–2',
   },
   {
     id: 3,
     number: '03',
-    title: 'Presupuesto Detallado',
+    title: 'Presupuesto Claro',
     description:
-      'Te proporcionamos un presupuesto claro y detallado, sin sorpresas ni costes ocultos. Incluimos plazos estimados de entrega basados en la complejidad del trabajo.',
-    timeframe: 'Día 2–3',
+      'Te entregamos un presupuesto detallado sin costes ocultos y la fecha exacta de recogida o prueba.',
+    timeframe: 'Día 2',
   },
   {
     id: 4,
     number: '04',
-    title: 'Toma de Medidas',
+    title: 'Toma de Medidas y Alfileres',
     description:
-      'Realizamos una toma de medidas minuciosa y precisa. Este paso es fundamental para garantizar un ajuste perfecto en cada prenda o proyecto.',
-    timeframe: 'Día 3–4',
+      'Tomamos tus medidas exactas o marcamos directamente sobre la prenda puesta con alfileres para asegurar la caída ideal.',
+    timeframe: 'Día 2–3',
   },
   {
     id: 5,
     number: '05',
-    title: 'Selección de Materiales',
+    title: 'Selección de Hilos y Materiales',
     description:
-      'Elegimos juntos los mejores materiales para tu proyecto. Trabajamos con proveedores de primera calidad para garantizar resultados excepcionales.',
-    timeframe: 'Día 4–5',
+      'Buscamos el tono exacto de hilo, cremallera, entretela o tejido de máxima calidad para que el resultado sea impecable.',
+    timeframe: 'Día 3–4',
   },
   {
     id: 6,
     number: '06',
     title: 'Patronaje y Corte',
     description:
-      'Creamos patrones personalizados o adaptamos los existentes según tus medidas. Cortamos con precisión los materiales seleccionados para tu proyecto.',
-    timeframe: 'Día 5–7',
+      'Trazamos patrones a medida o descosidos controlados y cortamos con precisión manual respetando cada fibra.',
+    timeframe: 'Día 4–6',
   },
   {
     id: 7,
     number: '07',
-    title: 'Primera Prueba',
+    title: 'Prueba Intermedia',
     description:
-      'En proyectos de confección, realizamos una primera prueba para asegurar el ajuste correcto y hacer los ajustes necesarios antes de la costura final.',
-    timeframe: 'Día 8–10',
+      'En confecciones y transformaciones importantes realizamos una prueba hilvanada para afinar cualquier milímetro antes del cosido final.',
+    timeframe: 'Día 7–9',
   },
   {
     id: 8,
     number: '08',
-    title: 'Confección y Detalles',
+    title: 'Costura y Acabados a Mano',
     description:
-      'Nuestro equipo trabaja minuciosamente en la confección, prestando especial atención a los acabados y detalles que marcan la diferencia en cada pieza.',
-    timeframe: 'Día 10–14',
+      'Cosemos con la tensión calibrada a tu tela y rematamos a mano bajos invisibles, forros y detalles interiores.',
+    timeframe: 'Día 9–13',
   },
   {
     id: 9,
     number: '09',
     title: 'Control de Calidad',
     description:
-      'Cada proyecto pasa por un riguroso control de calidad para garantizar que cumple con nuestros estándares de excelencia y tus expectativas.',
-    timeframe: 'Día 14–15',
+      'Revisamos cada costura por derecho y revés, comprobamos cierres, simetría y remates finales.',
+    timeframe: 'Día 14',
   },
   {
     id: 10,
     number: '10',
     title: 'Entrega Final',
     description:
-      'Te entregamos tu proyecto finalizado, listo para disfrutar. Siempre incluimos consejos de cuidado y mantenimiento para prolongar la vida de tus prendas.',
-    timeframe: 'Día 15–16',
+      'Te entregamos tu prenda lista para lucir, con 15 días de garantía de pequeños reajustes incluidos.',
+    timeframe: 'Entrega',
   },
 ];
 
@@ -399,9 +415,9 @@ export const DELIVERY_TIERS = [
   {
     id: 'estandar',
     name: 'Servicio Estándar',
-    badge: 'Ritmo Atelier',
+    badge: 'Ritmo de Taller',
     description:
-      'Nuestro servicio habitual con tiempos de entrega entre 1 y 3 semanas, dependiendo de la complejidad del proyecto. Ideal cuando no hay urgencia.',
+      'Nuestro servicio habitual para arreglos semanales y confecciones donde podemos trabajar con la calma que merece cada prenda.',
     features: [
       'Arreglos simples: 2–5 días',
       'Transformaciones: 1–2 semanas',
@@ -414,7 +430,7 @@ export const DELIVERY_TIERS = [
     badge: 'Más solicitado',
     featured: true,
     description:
-      'Para cuando necesitas tu proyecto en tiempo récord. Priorizamos tu trabajo para entregarlo en el menor tiempo posible, manteniendo nuestra calidad.',
+      'Para imprevistos, viajes o eventos de última hora. Priorizamos tu prenda en el taller manteniendo el mismo nivel de acabado.',
     features: [
       'Arreglos simples: 24 horas',
       'Transformaciones básicas: 2–3 días',
@@ -423,38 +439,38 @@ export const DELIVERY_TIERS = [
   },
   {
     id: 'premium',
-    name: 'Servicio Premium',
-    badge: 'Alta Costura',
+    name: 'Servicio Especial Evento',
+    badge: 'Novia & Ceremonia',
     description:
-      'Para proyectos especiales que requieren atención excepcional. Incluye consultas adicionales, pruebas extra y selección de materiales exclusivos.',
+      'Dedicación exclusiva para vestidos de novia, madrina e invitada con varias pruebas privadas y máxima precisión.',
     features: [
-      'Atención personalizada exclusiva',
-      'Múltiples pruebas y ajustes',
-      'Materiales y acabados premium',
+      'Citas privadas sin esperas',
+      'Múltiples pruebas y reajustes',
+      'Tejidos delicados y pedrería',
     ],
   },
 ];
 
 export const PROCESS_FAQS = [
   {
-    question: '¿Es necesario pedir cita previa?',
+    question: '¿Es necesario pedir cita previa para traer un arreglo?',
     answer:
-      'Aunque atendemos sin cita previa para consultas rápidas y entregas, recomendamos concertar una cita para tomas de medidas, pruebas y asesoramiento personalizado, asegurando así que podamos dedicarte el tiempo necesario.',
+      'Para arreglos sencillos y recogidas puedes venir directamente en horario de taller. Para pruebas de vestidos de novia, transformaciones complejas o confección a medida recomendamos concertar cita previa.',
   },
   {
-    question: '¿Cómo puedo hacer seguimiento de mi pedido?',
+    question: '¿Cuánto tarda un arreglo habitual como un bajo de pantalón?',
     answer:
-      'Todos nuestros clientes reciben actualizaciones periódicas sobre el estado de su proyecto. Además, pueden consultar el estado a través de nuestro formulario de seguimiento o contactarnos directamente por teléfono o email.',
+      'El plazo habitual para arreglos sencillos es de 2 a 5 días laborables. Si lo necesitas urgente, disponemos de Servicio Express en 24 horas.',
   },
   {
-    question: '¿Qué ocurre si necesito modificaciones tras la entrega?',
+    question: '¿Qué ocurre si necesito un pequeño reajuste tras recoger la prenda?',
     answer:
-      'Ofrecemos un periodo de ajustes gratuitos durante los 15 días posteriores a la entrega para asegurar tu completa satisfacción. Pasado este periodo, aplicarán tarifas estándar según la modificación requerida.',
+      'Ofrecemos un periodo de reajustes gratuitos durante los 15 días posteriores a la entrega para garantizar que la prenda te quede absolutamente perfecta.',
   },
   {
-    question: '¿Puedo aportar mis propios materiales?',
+    question: '¿Puedo traer mi propia tela o una prenda heredada para transformarla?',
     answer:
-      'Sí, trabajamos tanto con nuestros materiales como con materiales aportados por el cliente. Asesoramos sobre la idoneidad del material para el proyecto y, en caso necesario, sugerimos alternativas para garantizar el mejor resultado.',
+      'Sí, trabajamos tanto con telas del cliente como con prendas antiguas que quieras actualizar. Te asesoramos en taller sobre qué opciones funcionan mejor según el tejido.',
   },
 ];
 
@@ -510,12 +526,13 @@ export const PRICING_DATA = {
 };
 
 export const MARQUEE_ITEMS = [
-  'Alta Costura Artesanal',
+  'Arreglos de Precisión',
+  'Dobladillos en 24h',
+  'Transformación de Prendas',
   'Confección a Medida',
   'Novia e Invitada',
-  'Patronaje Tradicional',
-  'Arreglos de Precisión',
-  'Restauración de Pieles',
+  'Cremalleras y Forros',
+  'Abrigos de Piel',
   'Textil Hogar',
-  'Academia por Módulos',
+  'Clases por Módulos',
 ];

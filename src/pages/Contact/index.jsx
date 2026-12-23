@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock, Calendar, Search, MessageSquare, GraduationCap } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Calendar,
+  Search,
+  MessageSquare,
+  GraduationCap,
+} from 'lucide-react';
 import PageHero from '../../components/ui/PageHero';
 import SpotlightCard from '../../components/ui/SpotlightCard';
 import ContactForm from '../../components/ContactForm/ContactForm';
@@ -26,25 +35,25 @@ const Contact = () => {
         setActiveTab(hash === 'cita' ? 'appointment' : hash);
       }
       setTimeout(() => {
-        const el = document.getElementById('contact-tabs');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document
+          .getElementById('contact-tabs')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 150);
     }
   }, [location.hash]);
 
   return (
-    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+    <div className="bg-[#FBF9F5] text-[#17211E]">
       <PageHero
-        kicker="Hablemos de tu Proyecto"
+        kicker="Hablemos de tu Prenda"
         title="Contacto &"
         accent="Citas"
-        subtitle="Estamos aquí para asesorarte. Escríbenos para solicitar un presupuesto, concertar una prueba en nuestro taller o resolver cualquier consulta."
+        subtitle="Escríbenos para pedir presupuesto, reservar prueba en nuestro taller de Basauri o consultar el estado de tu arreglo."
         backgroundImage="/images/story/scene_06_masterpiece.jpg"
       />
 
-      {/* Info Cards */}
-      <section className="py-16 bg-[#0E0D0B]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <section className="py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
               icon: MapPin,
@@ -75,27 +84,27 @@ const Contact = () => {
               cta: 'Reservar cita',
               onClick: () => {
                 setActiveTab('appointment');
-                document.getElementById('contact-tabs')?.scrollIntoView({ behavior: 'smooth' });
+                document
+                  .getElementById('contact-tabs')
+                  ?.scrollIntoView({ behavior: 'smooth' });
               },
             },
           ].map((card) => (
             <SpotlightCard key={card.title} className="p-6 flex flex-col justify-between">
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C8A252]/15 border border-[#C8A252]/30 text-[#E2C686] mb-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7EAE4] text-[#B85334] mb-4">
                   <card.icon className="w-4 h-4" />
                 </div>
-                <h3 className="font-editorial text-2xl text-[#F4EFE6] mb-2">
+                <h3 className="font-editorial text-2xl text-[#17211E] mb-2">
                   {card.title}
                 </h3>
-                <p className="text-xs text-[#A39A8B] leading-relaxed mb-4">
-                  {card.line1}
-                </p>
+                <p className="text-xs text-[#58635E] leading-relaxed mb-4">{card.line1}</p>
               </div>
               {card.onClick ? (
                 <button
                   type="button"
                   onClick={card.onClick}
-                  className="text-left font-tech text-[10px] uppercase tracking-[0.2em] text-[#E2C686] hover:underline"
+                  className="text-left font-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B85334] hover:underline"
                 >
                   {card.cta} →
                 </button>
@@ -104,7 +113,7 @@ const Contact = () => {
                   href={card.href}
                   target={card.external ? '_blank' : undefined}
                   rel={card.external ? 'noopener noreferrer' : undefined}
-                  className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#E2C686] hover:underline"
+                  className="font-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B85334] hover:underline"
                 >
                   {card.cta} →
                 </a>
@@ -114,15 +123,14 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Tabbed Form Studio */}
-      <section id="contact-tabs" className="py-16 sm:py-24 scroll-mt-24">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+      <section id="contact-tabs" className="py-12 sm:py-20 bg-[#F3EFE6] border-y border-[#17211E]/10 scroll-mt-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+            <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
               Atención Directa
             </span>
-            <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-2">
-              Envíanos un <span className="italic text-[#E2C686]">mensaje</span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mt-2">
+              Envíanos un <span className="italic text-[#B85334]">mensaje</span>
             </h2>
           </div>
 
@@ -134,16 +142,16 @@ const Contact = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-tech text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  className={`relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-tech text-[11px] uppercase tracking-[0.12em] transition-colors ${
                     isActive
-                      ? 'text-[#0E0D0B] font-semibold'
-                      : 'text-[#A39A8B] border border-[#C8A252]/20 hover:text-[#F4EFE6]'
+                      ? 'text-[#FBF9F5] font-semibold'
+                      : 'text-[#58635E] bg-white border border-[#17211E]/10 hover:border-[#B85334]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="contact-tab-pill"
-                      className="absolute inset-0 rounded-full bg-[#C8A252]"
+                      className="absolute inset-0 rounded-xl bg-[#1E352F]"
                     />
                   )}
                   <tab.icon className="w-3.5 h-3.5 relative z-10" />
@@ -153,11 +161,9 @@ const Contact = () => {
             })}
           </div>
 
-          <SpotlightCard className="p-7 sm:p-10">
-            <ContactForm
-              type={activeTab === 'clases' ? 'general' : activeTab}
-            />
-          </SpotlightCard>
+          <div className="rounded-3xl bg-white border border-[#17211E]/10 p-7 sm:p-10 shadow-sm">
+            <ContactForm type={activeTab === 'clases' ? 'general' : activeTab} />
+          </div>
         </div>
       </section>
 

@@ -2,14 +2,12 @@ import React, { useRef, useState } from 'react';
 import { cn } from '../../lib/utils';
 
 /**
- * 21st.dev-inspired Spotlight Border Card:
- * Tracks pointer position to illuminate a warm burnished-brass radial halo
- * across dark obsidian or warm linen surfaces.
+ * Light-first 21st.dev Spotlight Card with warm terracotta/ochre pointer sheen.
  */
 const SpotlightCard = ({
   children,
   className = '',
-  variant = 'dark',
+  variant = 'light',
   spotlightColor,
   ...props
 }) => {
@@ -24,9 +22,9 @@ const SpotlightCard = ({
   };
 
   const defaultGlow =
-    variant === 'light'
-      ? 'rgba(200, 162, 82, 0.22)'
-      : 'rgba(200, 162, 82, 0.18)';
+    variant === 'pine'
+      ? 'rgba(233, 196, 139, 0.16)'
+      : 'rgba(184, 83, 52, 0.11)';
 
   return (
     <div
@@ -35,10 +33,10 @@ const SpotlightCard = ({
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
       className={cn(
-        'relative overflow-hidden rounded-2xl transition-all duration-500',
-        variant === 'dark'
-          ? 'bg-[#161411]/90 border border-[#C8A252]/18 hover:border-[#C8A252]/45 text-[#F4EFE6]'
-          : 'bg-[#FAF6EF] border border-[#171411]/12 hover:border-[#C8A252]/60 text-[#171411]',
+        'relative overflow-hidden rounded-2xl transition-all duration-300',
+        variant === 'pine'
+          ? 'bg-[#1E352F] border border-[#1E352F] text-[#FBF9F5] shadow-[0_18px_40px_rgba(30,53,47,0.18)]'
+          : 'bg-white border border-[#17211E]/10 hover:border-[#B85334]/40 text-[#17211E] shadow-[0_6px_24px_rgba(23,33,30,0.04)] hover:shadow-[0_14px_34px_rgba(23,33,30,0.08)]',
         className
       )}
       {...props}
@@ -47,9 +45,9 @@ const SpotlightCard = ({
         className="pointer-events-none absolute -inset-px transition-opacity duration-500"
         style={{
           opacity,
-          background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${
+          background: `radial-gradient(380px circle at ${position.x}px ${position.y}px, ${
             spotlightColor || defaultGlow
-          }, transparent 65%)`,
+          }, transparent 68%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

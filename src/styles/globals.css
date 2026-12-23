@@ -1,40 +1,36 @@
 /* ==========================================================================
-   EL COSTURERO — Atelier Editorial Design System
-   Aesthetic: Haute Couture Noir & Raw Linen + Burnished Brass
+   EL COSTURERO — Sunlit Craft Atelier (Light Editorial System)
+   Palette: Raw Cotton (#FBF9F5) + Linen (#F3EFE6) + Deep Pine Ink (#17211E)
+            + Terracotta Stitch (#B85334) + Natural Ochre (#C79A3E)
    ========================================================================== */
 
 :root {
-  --bg-obsidian: #0E0D0B;
-  --bg-elevated: #161411;
-  --bg-card-dark: #1C1915;
-  --bg-linen: #F4EFE6;
-  --bg-ecru: #EBE3D5;
+  --bg-cotton: #FBF9F5;
+  --bg-linen: #F3EFE6;
+  --bg-paper: #FFFFFF;
+  --bg-sand: #E8E1D3;
 
-  --ink-light: #F4EFE6;
-  --ink-light-muted: #A39A8B;
-  --ink-dark: #171411;
-  --ink-dark-muted: #5C5549;
+  --ink-primary: #17211E;
+  --ink-secondary: #58635E;
+  --ink-soft: #85908B;
 
-  --accent-brass: #C8A252;
-  --accent-brass-soft: #E2C686;
-  --accent-brass-dim: rgba(200, 162, 82, 0.24);
-  --accent-crimson: #7A1E2C;
+  --accent-pine: #1E352F;
+  --accent-terracotta: #B85334;
+  --accent-terracotta-light: #F7EAE4;
+  --accent-ochre: #C79A3E;
 
-  --border-dark: rgba(200, 162, 82, 0.16);
-  --border-dark-strong: rgba(200, 162, 82, 0.36);
-  --border-light: rgba(23, 20, 17, 0.12);
+  --border-subtle: rgba(23, 33, 30, 0.10);
+  --border-strong: rgba(23, 33, 30, 0.22);
 
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-
-  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   font-size: 16px;
-  background-color: var(--bg-obsidian);
-  color: var(--ink-light);
+  background-color: var(--bg-cotton);
+  color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -48,113 +44,102 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
 body {
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--bg-obsidian);
-  color: var(--ink-light);
+  background-color: var(--bg-cotton);
+  color: var(--ink-primary);
   overflow-x: hidden;
   line-height: 1.65;
 }
 
 h1, h2, h3, h4, .font-editorial {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .font-tech {
   font-family: var(--font-mono);
 }
 
-/* Atelier Stitch Dividers */
-.stitch-divider-dark {
+/* Tactile Tailor Stitch Dividers */
+.stitch-line {
   height: 1px;
   background-image: repeating-linear-gradient(
     to right,
-    rgba(200, 162, 82, 0.45) 0px,
-    rgba(200, 162, 82, 0.45) 6px,
+    rgba(184, 83, 52, 0.42) 0px,
+    rgba(184, 83, 52, 0.42) 7px,
+    transparent 7px,
+    transparent 13px
+  );
+}
+
+.stitch-line-ink {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(23, 33, 30, 0.22) 0px,
+    rgba(23, 33, 30, 0.22) 6px,
     transparent 6px,
     transparent 12px
   );
 }
 
-.stitch-divider-light {
-  height: 1px;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(122, 92, 36, 0.35) 0px,
-    rgba(122, 92, 36, 0.35) 6px,
-    transparent 6px,
-    transparent 12px
-  );
+/* Subtle Cotton Paper Grid Background (Pattern Paper Motif) */
+.pattern-paper-bg {
+  background-color: #FBF9F5;
+  background-image:
+    radial-gradient(rgba(23, 33, 30, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Subtle Film Grain Overlay for Atelier Warmth */
-.atelier-grain {
-  position: relative;
-}
-
-.atelier-grain::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 45;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Hairline Glass Panels */
-.atelier-glass {
-  background: rgba(14, 13, 11, 0.72);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(200, 162, 82, 0.22);
-}
-
-/* Custom Brass Scrollbar */
+/* Custom Light Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0E0D0B;
+  background: #F3EFE6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 162, 82, 0.35);
+  background: rgba(30, 53, 47, 0.28);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 162, 82, 0.65);
+  background: rgba(184, 83, 52, 0.65);
 }
 
-/* Marquee Animation */
-@keyframes atelier-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+/* Smooth Dual-Direction Marquee */
+@keyframes atelier-marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
-.animate-atelier-marquee {
+@keyframes atelier-marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: atelier-marquee 34s linear infinite;
+  animation: atelier-marquee-left 36s linear infinite;
 }
 
-.animate-atelier-marquee:hover {
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: atelier-marquee-right 42s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
   animation-play-state: paused;
 }
 
-/* Custom Range Input for Video Scrubber */
+/* Custom Video Scrubber Range */
 input[type='range'].atelier-range {
   -webkit-appearance: none;
   appearance: none;
@@ -174,9 +159,9 @@ input[type='range'].atelier-range::-webkit-slider-thumb {
   height: 14px;
   margin-top: -5px;
   border-radius: 9999px;
-  background: #E2C686;
-  border: 2px solid #0E0D0B;
-  box-shadow: 0 0 12px rgba(200, 162, 82, 0.65);
+  background: #B85334;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(184, 83, 52, 0.45);
   transition: transform 0.15s ease;
 }
 
@@ -184,9 +169,9 @@ input[type='range'].atelier-range:hover::-webkit-slider-thumb {
   transform: scale(1.2);
 }
 
-/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .animate-atelier-marquee {
+  .animate-marquee-left,
+  .animate-marquee-right {
     animation: none;
   }
 }

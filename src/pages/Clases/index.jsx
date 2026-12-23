@@ -29,8 +29,11 @@ function formatTime(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+/**
+ * Light-Mode Modular Video Player Studio for /clases:
+ * Strictly ONLY the cinema video player + collapsible sewing modules sidebar.
+ */
 const ClasesPage = () => {
-  // Flatten lessons for Previous / Next navigation
   const allLessons = useMemo(
     () =>
       CLASES_MODULES.flatMap((mod) =>
@@ -61,7 +64,6 @@ const ClasesPage = () => {
     }
   });
 
-  // Video player state
   const videoRef = useRef(null);
   const playerWrapperRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -81,7 +83,6 @@ const ClasesPage = () => {
   const nextLesson =
     activeIndex < allLessons.length - 1 ? allLessons[activeIndex + 1] : null;
 
-  // Persist completed lessons
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
@@ -90,7 +91,6 @@ const ClasesPage = () => {
     }
   }, [completedIds]);
 
-  // Reset playback state when switching lesson
   useEffect(() => {
     setIsPlaying(false);
     setCurrentTime(0);
@@ -103,22 +103,16 @@ const ClasesPage = () => {
     }
   }, [activeLesson?.id]);
 
-  // Listen to fullscreen changes
   useEffect(() => {
-    const onFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener('fullscreenchange', onFsChange);
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  // Keyboard shortcuts when not typing in search
   useEffect(() => {
     const onKeyDown = (e) => {
       const tag = document.activeElement?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
-      if (!videoRef.current) return;
-
+      if (tag === 'input' || tag === 'textarea' || !videoRef.current) return;
       if (e.code === 'Space') {
         e.preventDefault();
         togglePlay();
@@ -160,24 +154,19 @@ const ClasesPage = () => {
     if (!v) return;
     v.currentTime = time;
     setCurrentTime(time);
-    if (v.paused) {
-      v.play().then(() => setIsPlaying(true)).catch(() => {});
-    }
+    if (v.paused) v.play().then(() => setIsPlaying(true)).catch(() => {});
   };
 
   const handleScrub = (e) => {
     const val = Number(e.target.value);
-    if (videoRef.current) {
-      videoRef.current.currentTime = val;
-    }
+    if (videoRef.current) videoRef.current.currentTime = val;
     setCurrentTime(val);
   };
 
   const toggleMute = () => {
-    const v = videoRef.current;
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-    if (v) v.muted = nextMuted;
+    if (videoRef.current) videoRef.current.muted = nextMuted;
   };
 
   const handleVolumeChange = (e) => {
@@ -193,9 +182,7 @@ const ClasesPage = () => {
   const cyclePlaybackRate = () => {
     const nextIdx = (rateIndex + 1) % PLAYBACK_RATES.length;
     setRateIndex(nextIdx);
-    if (videoRef.current) {
-      videoRef.current.playbackRate = PLAYBACK_RATES[nextIdx];
-    }
+    if (videoRef.current) videoRef.current.playbackRate = PLAYBACK_RATES[nextIdx];
   };
 
   const toggleFullscreen = () => {
@@ -218,9 +205,7 @@ const ClasesPage = () => {
 
   const toggleCompleted = (lessonId) => {
     setCompletedIds((prev) =>
-      prev.includes(lessonId)
-        ? prev.filter((id) => id !== lessonId)
-        : [...prev, lessonId]
+      prev.includes(lessonId) ? prev.filter((id) => id !== lessonId) : [...prev, lessonId]
     );
   };
 
@@ -231,7 +216,6 @@ const ClasesPage = () => {
     }
   };
 
-  // Filtered modules by search query
   const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return CLASES_MODULES;
@@ -249,26 +233,20 @@ const ClasesPage = () => {
   const progressPct = duration > 0 ? (currentTime / duration) * 100 : 0;
   const completedCount = completedIds.length;
   const coursePct =
-    allLessons.length > 0
-      ? Math.round((completedCount / allLessons.length) * 100)
-      : 0;
-  const isActiveCompleted = activeLesson
-    ? completedIds.includes(activeLesson.id)
-    : false;
+    allLessons.length > 0 ? Math.round((completedCount / allLessons.length) * 100) : 0;
+  const isActiveCompleted = activeLesson ? completedIds.includes(activeLesson.id) : false;
 
   return (
-    <div className="min-h-screen bg-[#0E0D0B] text-[#F4EFE6] pt-24 sm:pt-28 pb-16">
+    <div className="min-h-screen pattern-paper-bg text-[#17211E] pt-24 sm:pt-32 pb-16">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Cinema Studio Workspace — Pure Video Player + Modular Curriculum */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
-          {/* LEFT: Cinema Video Player & Active Lesson Metadata */}
+          {/* LEFT: Crisp Sunlit Video Player Frame & Lesson Details */}
           <div className="lg:col-span-8">
             <div
               ref={playerWrapperRef}
-              className="relative rounded-2xl overflow-hidden bg-[#0A0907] border border-[#C8A252]/30 shadow-[0_30px_80px_rgba(0,0,0,0.65)] group"
+              className="rounded-3xl bg-white p-2.5 sm:p-3 border border-[#17211E]/12 shadow-[0_24px_60px_rgba(23,33,30,0.09)]"
             >
-              {/* 16:9 Video Stage */}
-              <div className="relative aspect-video w-full bg-black">
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#17211E]">
                 {activeLesson?.youtubeId ? (
                   <iframe
                     src={`https://www.youtube.com/embed/${activeLesson.youtubeId}?rel=0`}
@@ -293,17 +271,15 @@ const ClasesPage = () => {
                       className="w-full h-full object-cover cursor-pointer"
                     />
 
-                    {/* Top Subtle Badge inside Video */}
                     <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between">
-                      <span className="font-tech text-[10px] uppercase tracking-[0.22em] text-[#E2C686] bg-[#0E0D0B]/75 border border-[#C8A252]/30 px-3 py-1 rounded-full backdrop-blur-md">
+                      <span className="font-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#17211E] bg-[#FBF9F5]/92 px-3 py-1 rounded-full shadow-sm">
                         {activeLesson?.moduleCode} · Clase {activeLesson?.number}
                       </span>
-                      <span className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#F4EFE6]/85 bg-[#0E0D0B]/70 px-2.5 py-1 rounded-full backdrop-blur-md">
+                      <span className="font-tech text-[10px] uppercase tracking-[0.16em] text-white bg-[#1E352F]/85 px-2.5 py-1 rounded-full">
                         {activeLesson?.level}
                       </span>
                     </div>
 
-                    {/* Center Play Overlay when Paused */}
                     <AnimatePresence>
                       {!isPlaying && (
                         <motion.button
@@ -313,16 +289,15 @@ const ClasesPage = () => {
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.9 }}
-                          className="absolute inset-0 m-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#0E0D0B]/75 border border-[#E2C686]/65 text-[#E2C686] backdrop-blur-md shadow-[0_0_40px_rgba(200,162,82,0.35)] hover:scale-105 hover:bg-[#C8A252] hover:text-[#0E0D0B] transition-all duration-300"
+                          className="absolute inset-0 m-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#FBF9F5]/95 text-[#B85334] shadow-[0_12px_36px_rgba(0,0,0,0.3)] hover:scale-105 hover:bg-[#B85334] hover:text-white transition-all duration-300"
                         >
                           <Play className="w-8 h-8 fill-current ml-1" />
                         </motion.button>
                       )}
                     </AnimatePresence>
 
-                    {/* Custom Cinema Control Bar */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0E0D0B]/95 via-[#0E0D0B]/70 to-transparent px-4 sm:px-5 pt-10 pb-3.5">
-                      {/* Scrub Bar */}
+                    {/* Player Controls */}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#17211E]/95 via-[#17211E]/65 to-transparent px-4 sm:px-5 pt-10 pb-3.5">
                       <div className="relative flex items-center mb-3">
                         <input
                           type="range"
@@ -334,19 +309,18 @@ const ClasesPage = () => {
                           aria-label="Progreso del vídeo"
                           className="atelier-range w-full h-1.5 rounded-full"
                           style={{
-                            background: `linear-gradient(to right, #C8A252 0%, #E2C686 ${progressPct}%, rgba(244,239,230,0.22) ${progressPct}%, rgba(244,239,230,0.22) 100%)`,
+                            background: `linear-gradient(to right, #B85334 0%, #E9C48B ${progressPct}%, rgba(255,255,255,0.28) ${progressPct}%, rgba(255,255,255,0.28) 100%)`,
                           }}
                         />
                       </div>
 
-                      {/* Controls Row */}
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2 sm:gap-3">
                           <button
                             type="button"
                             onClick={togglePlay}
                             aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C8A252] text-[#0E0D0B] hover:bg-[#E2C686] transition-colors"
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#B85334] text-white hover:bg-[#D16442] transition-colors"
                           >
                             {isPlaying ? (
                               <Pause className="w-4 h-4 fill-current" />
@@ -359,7 +333,7 @@ const ClasesPage = () => {
                             type="button"
                             onClick={() => seekBy(-5)}
                             aria-label="Retroceder 5 segundos"
-                            className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-[#C9C1B4] hover:text-[#E2C686] transition-colors"
+                            className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-white/85 hover:text-[#E9C48B]"
                           >
                             <RotateCcw className="w-4 h-4" />
                           </button>
@@ -368,7 +342,7 @@ const ClasesPage = () => {
                             type="button"
                             onClick={() => seekBy(5)}
                             aria-label="Avanzar 5 segundos"
-                            className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-[#C9C1B4] hover:text-[#E2C686] transition-colors"
+                            className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-white/85 hover:text-[#E9C48B]"
                           >
                             <RotateCw className="w-4 h-4" />
                           </button>
@@ -378,7 +352,7 @@ const ClasesPage = () => {
                               type="button"
                               onClick={toggleMute}
                               aria-label={isMuted ? 'Activar sonido' : 'Silenciar'}
-                              className="text-[#C9C1B4] hover:text-[#E2C686] transition-colors"
+                              className="text-white/90 hover:text-[#E9C48B]"
                             >
                               {isMuted || volume === 0 ? (
                                 <VolumeX className="w-4 h-4" />
@@ -396,16 +370,16 @@ const ClasesPage = () => {
                               aria-label="Volumen"
                               className="hidden sm:block atelier-range w-16 h-1 rounded-full"
                               style={{
-                                background: `linear-gradient(to right, #C8A252 ${
+                                background: `linear-gradient(to right, #E9C48B ${
                                   (isMuted ? 0 : volume) * 100
-                                }%, rgba(244,239,230,0.22) ${
+                                }%, rgba(255,255,255,0.28) ${
                                   (isMuted ? 0 : volume) * 100
                                 }%)`,
                               }}
                             />
                           </div>
 
-                          <span className="font-tech text-[11px] text-[#E2C686]/90 ml-1">
+                          <span className="font-tech text-[11px] text-white/90 ml-1">
                             {formatTime(currentTime)} / {formatTime(duration)}
                           </span>
                         </div>
@@ -415,7 +389,7 @@ const ClasesPage = () => {
                             type="button"
                             onClick={cyclePlaybackRate}
                             aria-label="Velocidad de reproducción"
-                            className="font-tech text-[11px] px-2.5 py-1 rounded-md border border-[#C8A252]/30 bg-[#161411]/85 text-[#F4EFE6] hover:border-[#E2C686] hover:text-[#E2C686] transition-colors"
+                            className="font-tech text-[11px] px-2.5 py-1 rounded-lg bg-white/15 text-white hover:bg-white/25 transition-colors"
                           >
                             {PLAYBACK_RATES[rateIndex]}x
                           </button>
@@ -423,7 +397,7 @@ const ClasesPage = () => {
                             type="button"
                             onClick={toggleFullscreen}
                             aria-label="Pantalla completa"
-                            className="flex h-8 w-8 items-center justify-center rounded-md text-[#C9C1B4] hover:text-[#E2C686] transition-colors"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-white/90 hover:text-[#E9C48B]"
                           >
                             {isFullscreen ? (
                               <Minimize className="w-4 h-4" />
@@ -439,46 +413,43 @@ const ClasesPage = () => {
               </div>
             </div>
 
-            {/* Active Lesson Details & Navigation Bar */}
+            {/* Active Lesson Metadata */}
             {activeLesson && (
-              <div className="mt-6 rounded-2xl bg-[#161411] border border-[#C8A252]/18 p-6 sm:p-7">
+              <div className="mt-5 rounded-3xl bg-white border border-[#17211E]/10 p-6 sm:p-8 shadow-[0_12px_32px_rgba(23,33,30,0.04)]">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#C8A252] border border-[#C8A252]/30 bg-[#C8A252]/10 px-3 py-1 rounded-full">
-                      {activeLesson.moduleCode} · {activeLesson.moduleTitle}
-                    </span>
-                  </div>
+                  <span className="font-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#963D22] bg-[#F7EAE4] border border-[#B85334]/20 px-3 py-1 rounded-full">
+                    {activeLesson.moduleCode} · {activeLesson.moduleTitle}
+                  </span>
 
                   <button
                     type="button"
                     onClick={() => toggleCompleted(activeLesson.id)}
-                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                    className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                       isActiveCompleted
-                        ? 'bg-[#C8A252]/20 border border-[#C8A252]/55 text-[#E2C686]'
-                        : 'bg-[#0E0D0B] border border-[#C8A252]/20 text-[#A39A8B] hover:border-[#C8A252]/45 hover:text-[#F4EFE6]'
+                        ? 'bg-[#1E352F] text-[#FBF9F5]'
+                        : 'bg-[#F3EFE6] text-[#17211E] hover:bg-[#E8E1D3]'
                     }`}
                   >
                     {isActiveCompleted ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8A252]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#E9C48B]" />
                     ) : (
-                      <Circle className="w-3.5 h-3.5" />
+                      <Circle className="w-3.5 h-3.5 text-[#58635E]" />
                     )}
                     <span>{isActiveCompleted ? 'Clase completada' : 'Marcar vista'}</span>
                   </button>
                 </div>
 
-                <h1 className="font-editorial text-3xl sm:text-4xl font-normal text-[#F4EFE6] leading-tight mb-3">
+                <h1 className="font-editorial text-3xl sm:text-4xl font-normal text-[#17211E] leading-tight mb-3">
                   {activeLesson.title}
                 </h1>
-                <p className="text-sm sm:text-base text-[#A39A8B] leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-[#58635E] leading-relaxed mb-6">
                   {activeLesson.summary}
                 </p>
 
-                {/* Chapters & Materials */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 border-t border-[#C8A252]/15">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 border-t border-[#17211E]/10">
                   {activeLesson.chapters?.length > 0 && (
                     <div>
-                      <p className="font-tech text-[10px] uppercase tracking-[0.22em] text-[#C8A252] mb-2.5">
+                      <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#B85334] mb-2.5">
                         Capítulos de la clase
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -487,9 +458,9 @@ const ClasesPage = () => {
                             key={ch.label}
                             type="button"
                             onClick={() => seekTo(ch.time)}
-                            className="inline-flex items-center gap-2 rounded-lg border border-[#C8A252]/20 bg-[#0E0D0B] px-3 py-1.5 text-xs text-[#D5CEC2] hover:border-[#C8A252]/55 hover:text-[#E2C686] transition-colors"
+                            className="inline-flex items-center gap-2 rounded-xl border border-[#17211E]/10 bg-[#FBF9F5] px-3 py-1.5 text-xs text-[#17211E] hover:border-[#B85334] hover:text-[#B85334] transition-colors"
                           >
-                            <span className="font-tech text-[10px] text-[#C8A252]">
+                            <span className="font-tech text-[10px] font-semibold text-[#B85334]">
                               {formatTime(ch.time)}
                             </span>
                             <span>{ch.label}</span>
@@ -501,16 +472,16 @@ const ClasesPage = () => {
 
                   {activeLesson.materials?.length > 0 && (
                     <div>
-                      <p className="font-tech text-[10px] uppercase tracking-[0.22em] text-[#C8A252] mb-2.5">
+                      <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#B85334] mb-2.5">
                         Materiales recomendados
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {activeLesson.materials.map((mat) => (
                           <span
                             key={mat}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0E0D0B] border border-[#F4EFE6]/10 px-3 py-1.5 text-xs text-[#A39A8B]"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F3EFE6] px-3 py-1.5 text-xs text-[#394540]"
                           >
-                            <Scissors className="w-3 h-3 text-[#C8A252]/75" />
+                            <Scissors className="w-3 h-3 text-[#B85334]" />
                             {mat}
                           </span>
                         ))}
@@ -519,15 +490,14 @@ const ClasesPage = () => {
                   )}
                 </div>
 
-                {/* Previous / Next Lesson Controls */}
-                <div className="mt-6 pt-5 border-t border-[#C8A252]/15 flex items-center justify-between gap-3">
+                <div className="mt-6 pt-5 border-t border-[#17211E]/10 flex items-center justify-between gap-3">
                   <button
                     type="button"
                     disabled={!prevLesson}
                     onClick={() =>
                       prevLesson && selectLesson(prevLesson.id, prevLesson.moduleId)
                     }
-                    className="inline-flex items-center gap-2 rounded-full border border-[#C8A252]/30 px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#F4EFE6] hover:border-[#E2C686] hover:text-[#E2C686] disabled:opacity-35 disabled:pointer-events-none transition-colors"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#17211E]/18 bg-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#17211E] hover:border-[#B85334] hover:text-[#B85334] disabled:opacity-35 disabled:pointer-events-none transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Clase Anterior</span>
@@ -539,7 +509,7 @@ const ClasesPage = () => {
                     onClick={() =>
                       nextLesson && selectLesson(nextLesson.id, nextLesson.moduleId)
                     }
-                    className="inline-flex items-center gap-2 rounded-full bg-[#C8A252] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0E0D0B] hover:bg-[#E2C686] disabled:opacity-35 disabled:pointer-events-none transition-colors"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#1E352F] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FBF9F5] hover:bg-[#B85334] disabled:opacity-35 disabled:pointer-events-none transition-colors"
                   >
                     <span>Siguiente Clase</span>
                     <ChevronRight className="w-4 h-4" />
@@ -549,45 +519,42 @@ const ClasesPage = () => {
             )}
           </div>
 
-          {/* RIGHT: Modular Course Playlist Sidebar */}
+          {/* RIGHT: Sunlit Modular Course Playlist */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24">
-            <div className="rounded-2xl bg-[#161411] border border-[#C8A252]/22 overflow-hidden">
-              {/* Sidebar Header + Course Progress */}
-              <div className="p-5 sm:p-6 border-b border-[#C8A252]/15">
+            <div className="rounded-3xl bg-white border border-[#17211E]/12 shadow-[0_16px_44px_rgba(23,33,30,0.06)] overflow-hidden">
+              <div className="p-5 sm:p-6 bg-[#F3EFE6]/70 border-b border-[#17211E]/10">
                 <div className="flex items-center justify-between mb-2">
-                  <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#F4EFE6] m-0">
-                    Plan de Módulos
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#17211E] m-0">
+                    Módulos de Costura
                   </h2>
-                  <span className="font-tech text-[11px] text-[#E2C686] bg-[#C8A252]/15 border border-[#C8A252]/30 px-2.5 py-1 rounded-full">
+                  <span className="font-tech text-[11px] font-semibold text-[#1E352F] bg-white border border-[#17211E]/12 px-2.5 py-1 rounded-full">
                     {completedCount} / {allLessons.length}
                   </span>
                 </div>
 
-                {/* Progress Track */}
-                <div className="mt-3 h-1.5 w-full rounded-full bg-[#0E0D0B] overflow-hidden">
+                <div className="mt-3 h-2 w-full rounded-full bg-[#17211E]/10 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#C8A252] to-[#E2C686] transition-all duration-500"
+                    className="h-full bg-[#B85334] transition-all duration-500 rounded-full"
                     style={{ width: `${coursePct}%` }}
                   />
                 </div>
 
-                {/* Search Input */}
                 <div className="relative mt-4">
-                  <Search className="w-4 h-4 text-[#A39A8B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#58635E] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Buscar clase o módulo..."
-                    className="w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/20 pl-10 pr-4 py-2.5 text-xs text-[#F4EFE6] placeholder-[#7D7568] focus:outline-none focus:border-[#C8A252]"
+                    className="w-full rounded-xl bg-white border border-[#17211E]/12 pl-10 pr-4 py-2.5 text-xs text-[#17211E] placeholder-[#85908B] focus:outline-none focus:border-[#B85334]"
                   />
                 </div>
               </div>
 
-              {/* Collapsible Modules List */}
-              <div className="divide-y divide-[#C8A252]/12 max-h-[68vh] overflow-y-auto">
+              <div className="divide-y divide-[#17211E]/10 max-h-[66vh] overflow-y-auto">
                 {filteredModules.map((mod) => {
-                  const isExpanded = Boolean(expandedModules[mod.id]) || Boolean(searchQuery.trim());
+                  const isExpanded =
+                    Boolean(expandedModules[mod.id]) || Boolean(searchQuery.trim());
                   const modCompleted = mod.lessons.filter((l) =>
                     completedIds.includes(l.id)
                   ).length;
@@ -597,24 +564,24 @@ const ClasesPage = () => {
                       <button
                         type="button"
                         onClick={() => toggleModule(mod.id)}
-                        className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-[#1D1914]/70 transition-colors"
+                        className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-[#FBF9F5] transition-colors"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-tech text-[10px] uppercase tracking-[0.22em] text-[#C8A252]">
+                            <span className="font-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B85334]">
                               {mod.code}
                             </span>
-                            <span className="font-tech text-[10px] text-[#7D7568]">
+                            <span className="font-tech text-[10px] text-[#58635E]">
                               · {modCompleted}/{mod.lessons.length}
                             </span>
                           </div>
-                          <h3 className="font-editorial text-xl text-[#F4EFE6] mt-0.5 mb-0 truncate">
+                          <h3 className="font-editorial text-xl text-[#17211E] mt-0.5 mb-0 truncate">
                             {mod.title}
                           </h3>
                         </div>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#C8A252] shrink-0 transition-transform duration-300 ${
-                            isExpanded ? 'rotate-180' : ''
+                          className={`w-4 h-4 text-[#1E352F] shrink-0 transition-transform duration-300 ${
+                            isExpanded ? 'rotate-180 text-[#B85334]' : ''
                           }`}
                         />
                       </button>
@@ -640,49 +607,46 @@ const ClasesPage = () => {
                                     onClick={() => selectLesson(lesson.id, mod.id)}
                                     className={`w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all duration-200 ${
                                       isCurrent
-                                        ? 'bg-[#211C15] border-[#C8A252]/60 shadow-[0_8px_20px_rgba(0,0,0,0.3)]'
-                                        : 'bg-[#0E0D0B]/60 border-transparent hover:border-[#C8A252]/25 hover:bg-[#1B1712]'
+                                        ? 'bg-[#F7EAE4] border-[#B85334]/50 shadow-sm'
+                                        : 'bg-[#FBF9F5] border-transparent hover:border-[#17211E]/15 hover:bg-white'
                                     }`}
                                   >
-                                    {/* Mini Thumbnail */}
-                                    <div className="relative w-20 h-12 rounded-lg overflow-hidden shrink-0 bg-black border border-[#C8A252]/15">
+                                    <div className="relative w-20 h-12 rounded-lg overflow-hidden shrink-0 bg-[#17211E]">
                                       <img
                                         src={lesson.poster}
                                         alt=""
                                         loading="lazy"
-                                        className="w-full h-full object-cover opacity-85"
+                                        className="w-full h-full object-cover opacity-90"
                                       />
-                                      <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                                      <div className="absolute inset-0 flex items-center justify-center bg-black/25">
                                         <Play
                                           className={`w-3.5 h-3.5 ${
                                             isCurrent
-                                              ? 'text-[#E2C686] fill-[#E2C686]'
-                                              : 'text-[#F4EFE6]/80'
+                                              ? 'text-white fill-white'
+                                              : 'text-white/90'
                                           }`}
                                         />
                                       </div>
                                     </div>
 
-                                    {/* Lesson Info */}
                                     <div className="flex-1 min-w-0">
                                       <p
-                                        className={`text-xs sm:text-sm font-medium leading-snug line-clamp-2 m-0 ${
-                                          isCurrent ? 'text-[#E2C686]' : 'text-[#F4EFE6]'
+                                        className={`text-xs sm:text-sm font-semibold leading-snug line-clamp-2 m-0 ${
+                                          isCurrent ? 'text-[#963D22]' : 'text-[#17211E]'
                                         }`}
                                       >
                                         {lesson.number}. {lesson.title}
                                       </p>
-                                      <span className="font-tech text-[10px] text-[#A39A8B] mt-1 block">
+                                      <span className="font-tech text-[10px] text-[#58635E] mt-1 block">
                                         {lesson.duration}
                                       </span>
                                     </div>
 
-                                    {/* Status Indicator */}
                                     <div className="shrink-0 pr-1">
                                       {isDone ? (
-                                        <CheckCircle2 className="w-4 h-4 text-[#C8A252]" />
+                                        <CheckCircle2 className="w-4 h-4 text-[#1E352F]" />
                                       ) : isCurrent ? (
-                                        <span className="block h-2 w-2 rounded-full bg-[#E2C686] shadow-[0_0_8px_#E2C686]" />
+                                        <span className="block h-2 w-2 rounded-full bg-[#B85334]" />
                                       ) : null}
                                     </div>
                                   </button>

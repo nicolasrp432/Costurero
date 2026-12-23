@@ -4,13 +4,10 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Layout Components
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton/FloatingWhatsAppButton';
 import TailorRulerProgress from './components/ui/TailorRulerProgress';
-
-// Home eager-loaded for optimal LCP; inner routes lazy-loaded (bundle-dynamic-imports)
 import Home from './pages/Home';
 
 const Services = lazy(() => import('./pages/Services'));
@@ -27,11 +24,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 function RouteLoader() {
   return (
-    <div className="min-h-screen bg-[#0E0D0B] flex items-center justify-center">
+    <div className="min-h-screen bg-[#FBF9F5] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-8 w-8 rounded-full border-2 border-[#C8A252]/30 border-t-[#C8A252] animate-spin" />
-        <span className="font-tech text-[10px] uppercase tracking-[0.26em] text-[#C8A252]">
-          Cargando Atelier
+        <div className="h-8 w-8 rounded-full border-2 border-[#B85334]/25 border-t-[#B85334] animate-spin" />
+        <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#B85334]">
+          Cargando El Costurero
         </span>
       </div>
     </div>
@@ -41,25 +38,20 @@ function RouteLoader() {
 function App() {
   const location = useLocation();
 
-  // Initialize Lenis smooth scrolling synced with GSAP ScrollTrigger
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     if (prefersReduced) return undefined;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
-
-    const raf = (time) => {
-      lenis.raf(time * 1000);
-    };
+    const raf = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
@@ -69,19 +61,16 @@ function App() {
     };
   }, []);
 
-  // Scroll to top & refresh ScrollTrigger on route change
   useEffect(() => {
     if (!location.hash) {
       window.scrollTo(0, 0);
     }
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 120);
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 120);
     return () => clearTimeout(timer);
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="atelier-grain min-h-screen bg-[#0E0D0B] text-[#F4EFE6] flex flex-col">
+    <div className="min-h-screen bg-[#FBF9F5] text-[#17211E] flex flex-col">
       <Navbar />
       <TailorRulerProgress />
       <main className="flex-1">

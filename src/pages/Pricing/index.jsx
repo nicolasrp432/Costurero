@@ -66,33 +66,32 @@ const Pricing = () => {
   };
 
   const complexityMult = { simple: 0.8, medium: 1, complex: 1.5 };
-  const rawPrice =
-    BASE_PRICES[calc.serviceType]?.[calc.itemType]
-      ? BASE_PRICES[calc.serviceType][calc.itemType] *
-        complexityMult[calc.complexity] *
-        Math.max(1, Number(calc.quantity) || 1) *
-        (calc.express ? 1.3 : 1)
-      : null;
+  const rawPrice = BASE_PRICES[calc.serviceType]?.[calc.itemType]
+    ? BASE_PRICES[calc.serviceType][calc.itemType] *
+      complexityMult[calc.complexity] *
+      Math.max(1, Number(calc.quantity) || 1) *
+      (calc.express ? 1.3 : 1)
+    : null;
   const estimatedPrice = rawPrice !== null ? Math.round(rawPrice * 100) / 100 : null;
 
   return (
-    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+    <div className="bg-[#FBF9F5] text-[#17211E]">
       <PageHero
-        kicker="Transparencia Artesanal"
-        title="Tarifas &"
-        accent="Presupuesto"
-        subtitle="Descubre nuestras tarifas orientativas para cada especialidad o calcula al instante una estimación para tu proyecto."
-        backgroundImage="/images/story/scene_05_pressing.jpg"
+        kicker="Tarifas Claras"
+        title="Precios &"
+        accent="Calculadora"
+        subtitle="Consulta nuestras tarifas orientativas de arreglos y confección o calcula en segundos una estimación para tus prendas."
+        backgroundImage="/images/story/scene_02_shears.jpg"
       />
 
-      {/* Interactive Live Estimator */}
-      <section className="py-20 sm:py-24 bg-[#0E0D0B]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      {/* Interactive Estimator */}
+      <section className="py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <SpotlightCard className="lg:col-span-7 p-7 sm:p-9">
               <div className="flex items-center gap-3 mb-6">
-                <Calculator className="w-5 h-5 text-[#C8A252]" />
-                <h2 className="font-editorial text-3xl text-[#F4EFE6] m-0">
+                <Calculator className="w-5 h-5 text-[#B85334]" />
+                <h2 className="font-editorial text-3xl text-[#17211E] m-0">
                   Calculadora de Presupuesto
                 </h2>
               </div>
@@ -101,7 +100,7 @@ const Pricing = () => {
                 <div>
                   <label
                     htmlFor="serviceType"
-                    className="block font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2"
+                    className="block font-tech text-[10px] uppercase tracking-[0.18em] text-[#B85334] mb-2"
                   >
                     Tipo de Servicio
                   </label>
@@ -109,7 +108,7 @@ const Pricing = () => {
                     id="serviceType"
                     value={calc.serviceType}
                     onChange={handleServiceChange}
-                    className="w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/25 px-4 py-3 text-sm text-[#F4EFE6] focus:border-[#C8A252] focus:outline-none"
+                    className="w-full rounded-xl bg-[#FBF9F5] border border-[#17211E]/15 px-4 py-3 text-sm text-[#17211E] focus:border-[#B85334] focus:outline-none"
                   >
                     {SERVICE_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -122,7 +121,7 @@ const Pricing = () => {
                 <div>
                   <label
                     htmlFor="itemType"
-                    className="block font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2"
+                    className="block font-tech text-[10px] uppercase tracking-[0.18em] text-[#B85334] mb-2"
                   >
                     Tipo de Prenda
                   </label>
@@ -130,7 +129,7 @@ const Pricing = () => {
                     id="itemType"
                     value={calc.itemType}
                     onChange={(e) => setCalc((p) => ({ ...p, itemType: e.target.value }))}
-                    className="w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/25 px-4 py-3 text-sm text-[#F4EFE6] focus:border-[#C8A252] focus:outline-none"
+                    className="w-full rounded-xl bg-[#FBF9F5] border border-[#17211E]/15 px-4 py-3 text-sm text-[#17211E] focus:border-[#B85334] focus:outline-none"
                   >
                     {(ITEM_OPTIONS[calc.serviceType] || []).map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -143,7 +142,7 @@ const Pricing = () => {
                 <div>
                   <label
                     htmlFor="complexity"
-                    className="block font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2"
+                    className="block font-tech text-[10px] uppercase tracking-[0.18em] text-[#B85334] mb-2"
                   >
                     Complejidad
                   </label>
@@ -151,7 +150,7 @@ const Pricing = () => {
                     id="complexity"
                     value={calc.complexity}
                     onChange={(e) => setCalc((p) => ({ ...p, complexity: e.target.value }))}
-                    className="w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/25 px-4 py-3 text-sm text-[#F4EFE6] focus:border-[#C8A252] focus:outline-none"
+                    className="w-full rounded-xl bg-[#FBF9F5] border border-[#17211E]/15 px-4 py-3 text-sm text-[#17211E] focus:border-[#B85334] focus:outline-none"
                   >
                     <option value="simple">Simple</option>
                     <option value="medium">Media</option>
@@ -162,7 +161,7 @@ const Pricing = () => {
                 <div>
                   <label
                     htmlFor="quantity"
-                    className="block font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2"
+                    className="block font-tech text-[10px] uppercase tracking-[0.18em] text-[#B85334] mb-2"
                   >
                     Cantidad
                   </label>
@@ -173,7 +172,7 @@ const Pricing = () => {
                     max="100"
                     value={calc.quantity}
                     onChange={(e) => setCalc((p) => ({ ...p, quantity: e.target.value }))}
-                    className="w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/25 px-4 py-3 text-sm text-[#F4EFE6] focus:border-[#C8A252] focus:outline-none"
+                    className="w-full rounded-xl bg-[#FBF9F5] border border-[#17211E]/15 px-4 py-3 text-sm text-[#17211E] focus:border-[#B85334] focus:outline-none"
                   />
                 </div>
               </div>
@@ -183,30 +182,28 @@ const Pricing = () => {
                   type="checkbox"
                   checked={calc.express}
                   onChange={(e) => setCalc((p) => ({ ...p, express: e.target.checked }))}
-                  className="h-4 w-4 accent-[#C8A252]"
+                  className="h-4 w-4 accent-[#B85334]"
                 />
-                <span className="text-sm text-[#D5CEC2]">
-                  Servicio Express prioritario <span className="text-[#C8A252]">(+30%)</span>
+                <span className="text-sm text-[#394540]">
+                  Servicio Express prioritario <span className="text-[#B85334] font-semibold">(+30%)</span>
                 </span>
               </label>
             </SpotlightCard>
 
-            {/* Live Price Preview */}
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#1C1812] to-[#12100D] border border-[#C8A252]/40 p-7 sm:p-9 flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-3xl bg-[#1E352F] text-[#FBF9F5] p-7 sm:p-9 flex flex-col justify-between shadow-[0_20px_50px_rgba(30,53,47,0.18)]">
               <div>
-                <span className="font-tech text-[10px] uppercase tracking-[0.26em] text-[#C8A252]">
+                <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#E9C48B]">
                   Estimación en Vivo
                 </span>
-                <div className="font-editorial text-6xl sm:text-7xl text-[#E2C686] mt-4 mb-3">
+                <div className="font-editorial text-6xl sm:text-7xl text-[#E9C48B] mt-3 mb-3">
                   {estimatedPrice !== null ? `${estimatedPrice} €` : '—'}
                 </div>
-                <p className="text-xs sm:text-sm text-[#A39A8B] leading-relaxed">
-                  Precio orientativo basado en tu selección. Para un presupuesto exacto
-                  según tejido y patronaje, solicita cita en nuestro taller.
+                <p className="text-xs sm:text-sm text-[#C8D4D0] leading-relaxed">
+                  Precio orientativo según tu selección. Para un presupuesto exacto, trae la prenda al taller o escríbenos.
                 </p>
               </div>
 
-              <MagneticButton to="/contacto" variant="brass" size="lg" className="w-full mt-8">
+              <MagneticButton to="/contacto" variant="terracotta" size="lg" className="w-full mt-8">
                 <span>Solicitar Presupuesto Exacto</span>
                 <ArrowRight className="w-4 h-4" />
               </MagneticButton>
@@ -215,20 +212,19 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* Price Tables (Warm Linen Section) */}
-      <section className="relative py-24 bg-[#F4EFE6] text-[#171411]">
-        <div className="stitch-divider-light absolute top-0 left-0 right-0" />
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="text-center mb-12">
-            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#8C6A24]">
+      {/* Price Lists */}
+      <section className="py-20 bg-[#F3EFE6] border-y border-[#17211E]/10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
               Listado Orientativo
             </span>
-            <h2 className="font-editorial text-4xl sm:text-5xl text-[#171411] mt-2">
-              Lista de <span className="italic text-[#7A1E2C]">Precios</span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mt-2">
+              Lista de <span className="italic text-[#B85334]">Precios</span>
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
             {SERVICE_CATEGORIES.map((cat) => {
               const isActive = activeTab === cat.id;
               return (
@@ -236,16 +232,16 @@ const Pricing = () => {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveTab(cat.id)}
-                  className={`relative px-5 py-2.5 rounded-full font-tech text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  className={`relative px-5 py-2.5 rounded-xl font-tech text-[11px] uppercase tracking-[0.14em] transition-colors ${
                     isActive
-                      ? 'text-[#F4EFE6]'
-                      : 'text-[#5C5549] border border-[#171411]/15 hover:border-[#171411]/40'
+                      ? 'text-[#FBF9F5]'
+                      : 'text-[#58635E] bg-white border border-[#17211E]/10 hover:border-[#B85334]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="pricing-tab-pill"
-                      className="absolute inset-0 rounded-full bg-[#0E0D0B]"
+                      className="absolute inset-0 rounded-xl bg-[#1E352F]"
                     />
                   )}
                   <span className="relative z-10">{cat.name}</span>
@@ -254,17 +250,15 @@ const Pricing = () => {
             })}
           </div>
 
-          <div className="rounded-2xl bg-[#FAF6EF] border border-[#171411]/12 overflow-hidden shadow-[0_20px_50px_rgba(23,20,17,0.06)]">
-            <div className="divide-y divide-[#171411]/10">
+          <div className="rounded-3xl bg-white border border-[#17211E]/10 overflow-hidden shadow-sm">
+            <div className="divide-y divide-[#17211E]/8">
               {(PRICING_DATA[activeTab] || []).map((row, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 hover:bg-[#F4EFE6] transition-colors"
+                  className="flex items-center justify-between gap-4 px-6 sm:px-8 py-4 hover:bg-[#FBF9F5] transition-colors"
                 >
-                  <span className="text-sm sm:text-base text-[#171411]">
-                    {row.service}
-                  </span>
-                  <span className="font-tech text-xs sm:text-sm font-medium text-[#7A1E2C] shrink-0">
+                  <span className="text-sm sm:text-base text-[#17211E]">{row.service}</span>
+                  <span className="font-tech text-xs sm:text-sm font-semibold text-[#B85334] shrink-0">
                     {row.price}
                   </span>
                 </div>
@@ -274,19 +268,19 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* Special Offers & Payment Policy */}
-      <section className="py-24 bg-[#0E0D0B]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="text-center mb-14">
-            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+      {/* Special Offers + Payment Methods */}
+      <section className="py-20 bg-[#FBF9F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
               Promociones del Taller
             </span>
-            <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-2">
-              Ofertas <span className="italic text-[#E2C686]">Especiales</span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mt-2">
+              Ofertas <span className="italic text-[#B85334]">Especiales</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             {[
               {
                 badge: '10% Descuento',
@@ -306,31 +300,38 @@ const Pricing = () => {
               {
                 badge: '2x1 Matrícula',
                 title: 'Clases de Patronaje',
-                desc: 'Al inscribirte en nuestras clases de patronaje, trae a un amigo/a y paga solo una matrícula.',
+                desc: 'Al inscribirte en nuestras clases presenciales de patronaje, trae a un amigo/a y paga solo una matrícula.',
                 link: '/clases',
                 cta: 'Ver Clases',
               },
             ].map((offer) => (
               <SpotlightCard
                 key={offer.title}
-                className={`p-8 flex flex-col justify-between ${
-                  offer.featured ? 'border-[#C8A252]/55 bg-[#1B1712]' : ''
-                }`}
+                variant={offer.featured ? 'pine' : 'light'}
+                className="p-8 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block font-tech text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-[#C8A252]/18 text-[#E2C686] border border-[#C8A252]/35 mb-5">
+                  <span
+                    className={`inline-block font-tech text-[10px] font-semibold uppercase tracking-[0.18em] px-3 py-1 rounded-full mb-5 ${
+                      offer.featured
+                        ? 'bg-[#B85334] text-white'
+                        : 'bg-[#F7EAE4] text-[#963D22]'
+                    }`}
+                  >
                     {offer.badge}
                   </span>
-                  <h3 className="font-editorial text-3xl text-[#F4EFE6] mb-3">
-                    {offer.title}
-                  </h3>
-                  <p className="text-sm text-[#A39A8B] leading-relaxed mb-8">
+                  <h3 className="font-editorial text-3xl mb-3">{offer.title}</h3>
+                  <p
+                    className={`text-sm leading-relaxed mb-8 ${
+                      offer.featured ? 'text-[#C8D4D0]' : 'text-[#58635E]'
+                    }`}
+                  >
                     {offer.desc}
                   </p>
                 </div>
                 <MagneticButton
                   to={offer.link}
-                  variant={offer.featured ? 'brass' : 'outline'}
+                  variant={offer.featured ? 'cream' : 'outline'}
                   size="sm"
                 >
                   {offer.cta}
@@ -339,8 +340,7 @@ const Pricing = () => {
             ))}
           </div>
 
-          {/* Payment Methods + Policy */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-14 border-t border-[#C8A252]/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-12 border-t border-[#17211E]/10">
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 { icon: CreditCard, title: 'Tarjeta', desc: 'Visa, Mastercard y Amex' },
@@ -349,22 +349,22 @@ const Pricing = () => {
               ].map((m) => (
                 <div
                   key={m.title}
-                  className="rounded-xl bg-[#161411] border border-[#C8A252]/18 p-5"
+                  className="rounded-2xl bg-white border border-[#17211E]/10 p-5"
                 >
-                  <m.icon className="w-5 h-5 text-[#C8A252] mb-3" />
-                  <h4 className="font-editorial text-xl text-[#F4EFE6] mb-1">
+                  <m.icon className="w-5 h-5 text-[#B85334] mb-3" />
+                  <h4 className="font-editorial text-2xl text-[#17211E] mb-1">
                     {m.title}
                   </h4>
-                  <p className="text-xs text-[#A39A8B] m-0">{m.desc}</p>
+                  <p className="text-xs text-[#58635E] m-0">{m.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="lg:col-span-6 rounded-2xl bg-[#161411] border border-[#C8A252]/20 p-7">
-              <h3 className="font-editorial text-2xl text-[#E2C686] mb-4">
+            <div className="lg:col-span-6 rounded-2xl bg-[#F3EFE6] border border-[#17211E]/10 p-6 sm:p-7">
+              <h3 className="font-editorial text-2xl text-[#17211E] mb-4">
                 Política de Pagos
               </h3>
-              <ul className="space-y-2.5 text-sm text-[#C9C1B4] list-none p-0 m-0">
+              <ul className="space-y-2.5 text-sm text-[#394540] list-none p-0 m-0">
                 {[
                   'Confecciones a medida: 50% de señal al inicio y 50% a la entrega.',
                   'Arreglos: pago completo a la recogida.',
@@ -372,7 +372,7 @@ const Pricing = () => {
                   'Posibilidad de fraccionar pagos en proyectos de gran envergadura.',
                 ].map((line, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#C8A252] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#B85334] shrink-0 mt-0.5" />
                     <span>{line}</span>
                   </li>
                 ))}

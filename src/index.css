@@ -2,17 +2,17 @@
 @import "./styles/globals.css";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-obsidian: #0E0D0B;
-  --color-obsidian-soft: #161411;
-  --color-obsidian-card: #1C1915;
-  --color-linen: #F4EFE6;
-  --color-ecru: #EBE3D5;
-  --color-brass: #C8A252;
-  --color-brass-light: #E2C686;
-  --color-crimson: #7A1E2C;
-  --color-muted-ink: #A39A8B;
+  --color-cotton: #FBF9F5;
+  --color-linen: #F3EFE6;
+  --color-sand: #E8E1D3;
+  --color-ink: #17211E;
+  --color-ink-muted: #58635E;
+  --color-pine: #1E352F;
+  --color-terracotta: #B85334;
+  --color-terracotta-soft: #D67A5B;
+  --color-ochre: #C79A3E;
 }

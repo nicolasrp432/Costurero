@@ -1,15 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, Scissors, Sparkles, Clock, MapPin } from 'lucide-react';
 import ScrollFrameCanvas from '../ui/ScrollFrameCanvas';
 import MagneticButton from '../ui/MagneticButton';
 import { HERO_CHAPTERS, ATELIER_INFO } from '../../data/atelierData';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Sunlit Architectural Expanding Cinema Hero:
+ * Starts as a crisp light cotton editorial composition with a framed viewport
+ * of the sewing machine needle video; as the user scrolls, GSAP ScrollTrigger
+ * pins the stage, expands the cinema frame, and scrubs all 96 WebP frames.
+ */
 const Hero = () => {
-  const sectionRef = useRef(null);
+  const pinRef = useRef(null);
+  const frameBoxRef = useRef(null);
   const progressRef = useRef(0);
   const [activeChapter, setActiveChapter] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
@@ -19,29 +26,38 @@ const Hero = () => {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReduced || !sectionRef.current) return;
+    if (prefersReduced || !pinRef.current) return;
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: '+=220%',
-        pin: true,
-        scrub: 0.55,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          progressRef.current = self.progress;
-          const pct = Math.round(self.progress * 100);
-          setScrollPct(pct);
-
-          const nextChapter = Math.min(
-            HERO_CHAPTERS.length - 1,
-            Math.floor(self.progress * HERO_CHAPTERS.length)
-          );
-          setActiveChapter((prev) => (prev !== nextChapter ? nextChapter : prev));
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: pinRef.current,
+          start: 'top top',
+          end: '+=190%',
+          pin: true,
+          scrub: 0.55,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            progressRef.current = self.progress;
+            setScrollPct(Math.round(self.progress * 100));
+            const nextChapter = Math.min(
+              HERO_CHAPTERS.length - 1,
+              Math.floor(self.progress * HERO_CHAPTERS.length)
+            );
+            setActiveChapter((prev) => (prev !== nextChapter ? nextChapter : prev));
+          },
         },
       });
-    }, sectionRef);
+
+      if (frameBoxRef.current) {
+        tl.fromTo(
+          frameBoxRef.current,
+          { scale: 0.96, borderRadius: '28px' },
+          { scale: 1, borderRadius: '18px', ease: 'none' },
+          0
+        );
+      }
+    }, pinRef);
 
     return () => ctx.revert();
   }, []);
@@ -50,100 +66,109 @@ const Hero = () => {
 
   return (
     <section
-      ref={sectionRef}
-      className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#0E0D0B] text-[#F4EFE6]"
+      ref={pinRef}
+      className="relative min-h-screen w-full pattern-paper-bg text-[#17211E] pt-24 sm:pt-32 pb-8 flex flex-col justify-between overflow-hidden"
     >
-      {/* Scroll-Scrubbed Canvas of Real Sewing Machine Needle Video (96 WebP Frames) */}
-      <div className="absolute inset-0">
-        <ScrollFrameCanvas
-          framePathPrefix="/frames/hero"
-          frameCount={96}
-          progressRef={progressRef}
-          fallbackSrc="/frames/hero/frame_0001.webp"
-          className="scale-[1.03]"
-        />
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-between gap-6">
+        {/* Top Sunlit Editorial Header Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-8">
+            <div className="inline-flex flex-wrap items-center gap-2 mb-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F7EAE4] border border-[#B85334]/25 px-3 py-1 font-tech text-[10px] uppercase tracking-[0.2em] text-[#963D22]">
+                <Scissors className="w-3 h-3" />
+                {chapter.kicker}
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white border border-[#17211E]/10 px-3 py-1 font-tech text-[10px] uppercase tracking-[0.16em] text-[#58635E]">
+                <MapPin className="w-3 h-3 text-[#1E352F]" />
+                {ATELIER_INFO.shortLocation}
+              </span>
+            </div>
 
-        {/* Editorial Contrast Vignettes (Left dark stage + warm golden rim glow) */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E0D0B]/95 via-[#0E0D0B]/68 to-[#0E0D0B]/22" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0D0B] via-transparent to-[#0E0D0B]/65" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_52%,rgba(200,162,82,0.16),transparent_52%)]" />
-      </div>
-
-      {/* Main Content Container */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-between pt-28 pb-8 sm:pt-32 sm:pb-10">
-        {/* Top subtle telemetry badge */}
-        <div className="flex items-center justify-between">
-          <div className="inline-flex items-center gap-3">
-            <span className="h-px w-8 bg-[#C8A252]" />
-            <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E2C686]">
-              {chapter.kicker}
-            </span>
+            <h1
+              key={chapter.id}
+              className="font-editorial text-5xl sm:text-6xl lg:text-[4.85rem] font-normal leading-[0.98] text-[#17211E] m-0 transition-all duration-300"
+            >
+              {chapter.titleLine1}{' '}
+              <span className="italic text-[#B85334]">{chapter.titleAccent}</span>
+            </h1>
           </div>
 
-          <div className="hidden md:flex items-center gap-2 rounded-full border border-[#C8A252]/25 bg-[#0E0D0B]/60 px-3.5 py-1.5 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C8A252]" />
-            <span className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#C9C1B4]">
-              Escena {chapter.id} / 03 · {String(scrollPct).padStart(2, '0')}%
-            </span>
-          </div>
-        </div>
-
-        {/* Editorial Headline & CTAs */}
-        <div className="max-w-2xl my-auto py-6">
-          <h1
-            key={chapter.id}
-            className="font-editorial text-5xl sm:text-6xl lg:text-[5.15rem] font-normal leading-[1.01] text-[#F4EFE6] tracking-[-0.02em] transition-all duration-500"
-          >
-            {chapter.titleLine1}
-            <span className="block italic text-[#E2C686] mt-1">
-              {chapter.titleAccent}
-            </span>
-          </h1>
-
-          <p className="mt-6 text-sm sm:text-lg text-[#D5CEC2] max-w-xl leading-relaxed font-light">
-            {chapter.description}
-          </p>
-
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
-            <MagneticButton to="/servicios" variant="cream" size="lg">
-              <span>Explorar Servicios</span>
-              <ArrowRight className="w-4 h-4" />
-            </MagneticButton>
-            <MagneticButton to="/contacto" variant="outline" size="lg">
-              <span>Solicitar Presupuesto</span>
-            </MagneticButton>
+          <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-end gap-4">
+            <p className="text-sm sm:text-base text-[#58635E] lg:text-right leading-relaxed m-0 max-w-md">
+              {chapter.description}
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <MagneticButton to="/servicios" variant="pine" size="md">
+                <span>Ver Servicios</span>
+                <ArrowRight className="w-4 h-4" />
+              </MagneticButton>
+              <a
+                href="#estimador-rapido"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#17211E]/18 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#17211E] hover:border-[#B85334] hover:text-[#B85334] transition-colors"
+              >
+                <span>Calcular Arreglo</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Scrollytelling Chapter Bar */}
-        <div className="pt-5 border-t border-[#C8A252]/20">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="grid grid-cols-3 gap-4 sm:gap-8 w-full sm:w-auto">
+        {/* Center Expanding Scroll-Scrubbed Cinema Frame (96 Real WebP Frames) */}
+        <div
+          ref={frameBoxRef}
+          className="relative flex-1 min-h-[300px] sm:min-h-[380px] lg:min-h-[430px] w-full overflow-hidden rounded-[28px] bg-[#1E352F] border-2 border-white shadow-[0_26px_70px_rgba(23,33,30,0.16)]"
+        >
+          <ScrollFrameCanvas
+            framePathPrefix="/frames/hero"
+            frameCount={96}
+            progressRef={progressRef}
+            fallbackSrc="/frames/hero/frame_0001.webp"
+          />
+
+          {/* Clean subtle bottom gradient only for pill legibility */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#17211E]/80 via-[#17211E]/25 to-transparent" />
+
+          {/* Floating Light Craft Badges inside top corners */}
+          <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FBF9F5]/92 backdrop-blur-md px-3.5 py-1.5 border border-[#17211E]/10 shadow-sm">
+              <Clock className="w-3.5 h-3.5 text-[#B85334]" />
+              <span className="font-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#17211E]">
+                Arreglos Express 24h
+              </span>
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#FBF9F5]/92 backdrop-blur-md px-3.5 py-1.5 border border-[#17211E]/10 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#B85334]" />
+              <span className="font-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#17211E]">
+                Escena {chapter.id} / 03 · {String(scrollPct).padStart(2, '0')}%
+              </span>
+            </div>
+          </div>
+
+          {/* Bottom Interactive Story Chapters Bar */}
+          <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="grid grid-cols-3 gap-3 sm:gap-5 w-full sm:max-w-xl">
               {HERO_CHAPTERS.map((item, idx) => {
                 const isActive = idx === activeChapter;
-                const chapterFill =
+                const fill =
                   idx < activeChapter
                     ? 100
                     : idx === activeChapter
                     ? Math.min(
                         100,
-                        Math.max(
-                          12,
-                          ((scrollPct / 100) * HERO_CHAPTERS.length - idx) * 100
-                        )
+                        Math.max(15, ((scrollPct / 100) * HERO_CHAPTERS.length - idx) * 100)
                       )
                     : 0;
                 return (
                   <div key={item.id} className="min-w-0">
-                    <div className="h-[2px] w-full bg-[#F4EFE6]/15 overflow-hidden rounded-full mb-2">
+                    <div className="h-[3px] w-full rounded-full bg-white/30 overflow-hidden mb-1.5">
                       <div
-                        className="h-full bg-gradient-to-r from-[#C8A252] to-[#E2C686] transition-all duration-150"
-                        style={{ width: `${chapterFill}%` }}
+                        className="h-full bg-[#E9C48B] transition-all duration-150"
+                        style={{ width: `${fill}%` }}
                       />
                     </div>
                     <span
-                      className={`block truncate font-tech text-[10px] sm:text-[11px] tracking-[0.12em] uppercase transition-colors ${
-                        isActive ? 'text-[#E2C686]' : 'text-[#A39A8B]/70'
+                      className={`block truncate font-tech text-[10px] uppercase tracking-[0.12em] ${
+                        isActive ? 'text-white font-semibold' : 'text-white/70'
                       }`}
                     >
                       {item.label}
@@ -153,17 +178,9 @@ const Hero = () => {
               })}
             </div>
 
-            <div className="hidden sm:flex items-center gap-4 text-[#A39A8B]">
-              <span className="font-tech text-[10px] uppercase tracking-[0.22em]">
-                Desliza para coser la historia
-              </span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#C8A252]/35 text-[#E2C686] animate-bounce">
-                <ChevronDown className="w-3.5 h-3.5" />
-              </span>
-              <span className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252]/80 pl-2 border-l border-[#C8A252]/25">
-                {ATELIER_INFO.shortLocation}
-              </span>
-            </div>
+            <span className="hidden md:inline-flex items-center gap-2 font-tech text-[10px] uppercase tracking-[0.2em] text-white/90 bg-[#17211E]/55 px-3 py-1.5 rounded-full backdrop-blur-sm">
+              Desliza para avanzar la costura ↓
+            </span>
           </div>
         </div>
       </div>

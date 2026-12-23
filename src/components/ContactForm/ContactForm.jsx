@@ -12,10 +12,10 @@ const FORM_DESTINATIONS = {
 };
 
 const inputClasses =
-  'w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/25 px-4 py-3 text-sm text-[#F4EFE6] placeholder-[#6E675C] focus:outline-none focus:border-[#C8A252] transition-colors disabled:opacity-50';
+  'w-full rounded-xl bg-[#FBF9F5] border border-[#17211E]/15 px-4 py-3 text-sm text-[#17211E] placeholder-[#85908B] focus:outline-none focus:border-[#B85334] focus:bg-white transition-colors disabled:opacity-50';
 
 const labelClasses =
-  'block font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2';
+  'block font-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-[#58635E] mb-2';
 
 const ContactForm = ({ type = 'general' }) => {
   const fileInputRef = useRef(null);
@@ -222,9 +222,9 @@ const ContactForm = ({ type = 'general' }) => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-start gap-3 rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-4 py-3.5 text-sm text-emerald-200"
+          className="flex items-start gap-3 rounded-xl border border-emerald-600/30 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-900"
         >
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <p className="m-0">{formStatus.message}</p>
         </motion.div>
       )}
@@ -233,9 +233,9 @@ const ContactForm = ({ type = 'general' }) => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-start gap-3 rounded-xl border border-red-500/40 bg-red-950/40 px-4 py-3.5 text-sm text-red-200"
+          className="flex items-start gap-3 rounded-xl border border-red-600/30 bg-red-50 px-4 py-3.5 text-sm text-red-900"
         >
-          <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
           <p className="m-0">{formStatus.message}</p>
         </motion.div>
       )}
@@ -442,36 +442,34 @@ const ContactForm = ({ type = 'general' }) => {
 
           <div>
             <label htmlFor="attachments" className={labelClasses}>
-              Adjuntar Referencia (máx. 5MB)
+              Adjuntar Foto de la Prenda (máx. 5MB)
             </label>
-            <div className="relative">
-              <input
-                type="file"
-                id="attachments"
-                ref={fileInputRef}
-                multiple
-                accept="image/*,application/pdf"
-                onChange={(e) => handleFileUpload(e.target.files)}
-                disabled={formStatus.submitting}
-                className="w-full rounded-xl bg-[#0E0D0B] border border-dashed border-[#C8A252]/30 px-4 py-2.5 text-xs text-[#A39A8B] file:mr-3 file:rounded-full file:border-0 file:bg-[#C8A252]/20 file:px-3 file:py-1 file:text-xs file:text-[#E2C686]"
-              />
-            </div>
+            <input
+              type="file"
+              id="attachments"
+              ref={fileInputRef}
+              multiple
+              accept="image/*,application/pdf"
+              onChange={(e) => handleFileUpload(e.target.files)}
+              disabled={formStatus.submitting}
+              className="w-full rounded-xl bg-[#FBF9F5] border border-dashed border-[#17211E]/20 px-4 py-2.5 text-xs text-[#58635E] file:mr-3 file:rounded-lg file:border-0 file:bg-[#F7EAE4] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-[#963D22]"
+            />
           </div>
         </div>
 
         {formData.attachments.length > 0 && (
-          <div className="rounded-xl bg-[#0E0D0B] border border-[#C8A252]/20 p-4">
-            <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2">
+          <div className="rounded-xl bg-[#F3EFE6] border border-[#17211E]/10 p-4">
+            <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#B85334] mb-2">
               Archivos adjuntos
             </p>
             <ul className="space-y-2 list-none p-0 m-0">
               {formData.attachments.map((_, index) => (
                 <li
                   key={index}
-                  className="flex items-center justify-between text-xs text-[#D5CEC2]"
+                  className="flex items-center justify-between text-xs text-[#17211E]"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Upload className="w-3.5 h-3.5 text-[#C8A252]" /> Archivo {index + 1}
+                    <Upload className="w-3.5 h-3.5 text-[#B85334]" /> Archivo {index + 1}
                   </span>
                   <button
                     type="button"
@@ -481,7 +479,7 @@ const ContactForm = ({ type = 'general' }) => {
                         attachments: prev.attachments.filter((_, i) => i !== index),
                       }))
                     }
-                    className="text-red-400 hover:text-red-300 inline-flex items-center gap-1"
+                    className="text-red-600 hover:text-red-700 inline-flex items-center gap-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> Eliminar
                   </button>
@@ -501,7 +499,7 @@ const ContactForm = ({ type = 'general' }) => {
             value={formData.message}
             onChange={handleChange}
             required
-            placeholder="Cuéntanos sobre tu prenda, medidas o idea..."
+            placeholder="Cuéntanos sobre tu prenda, arreglo o idea..."
             rows="5"
             disabled={formStatus.submitting}
             className={inputClasses}
@@ -510,14 +508,14 @@ const ContactForm = ({ type = 'general' }) => {
 
         <label
           htmlFor="privacyPolicy"
-          className="flex items-start gap-3 text-xs text-[#A39A8B] cursor-pointer"
+          className="flex items-start gap-3 text-xs text-[#58635E] cursor-pointer"
         >
           <input
             type="checkbox"
             id="privacyPolicy"
             required
             disabled={formStatus.submitting}
-            className="mt-0.5 h-4 w-4 accent-[#C8A252]"
+            className="mt-0.5 h-4 w-4 accent-[#B85334]"
           />
           <span>
             He leído y acepto la{' '}
@@ -525,7 +523,7 @@ const ContactForm = ({ type = 'general' }) => {
               href="/privacidad"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#E2C686] underline"
+              className="text-[#B85334] underline font-medium"
             >
               Política de Privacidad
             </a>{' '}
@@ -536,7 +534,7 @@ const ContactForm = ({ type = 'general' }) => {
         <div className="pt-2">
           <MagneticButton
             type="submit"
-            variant="brass"
+            variant="pine"
             size="lg"
             disabled={formStatus.submitting}
             className="w-full sm:w-auto"

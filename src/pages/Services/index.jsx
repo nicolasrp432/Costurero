@@ -12,28 +12,26 @@ const Services = () => {
   const setServices = useServicesStore((state) => state.setServices);
 
   useEffect(() => {
-    if (services.length === 0) {
-      setServices(SERVICES_DATA);
-    }
-  }, [services.length, setServices]);
+    setServices(SERVICES_DATA);
+  }, [setServices]);
 
   const list = services.length > 0 ? services : SERVICES_DATA;
 
   return (
-    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+    <div className="bg-[#FBF9F5] text-[#17211E]">
       <PageHero
-        kicker="Especialidades del Taller"
+        kicker="Catálogo de Taller"
         title="Nuestros"
         accent="Servicios"
-        subtitle="Descubre toda la gama de servicios artesanales que ofrecemos en El Costurero, donde la precisión, la calidad del tejido y la atención personalizada son nuestra firma."
+        subtitle="Desde arreglos cotidianos de precisión y transformaciones completas hasta confección a medida, vestidos de novia y textil hogar."
         backgroundImage="/images/story/scene_02_shears.jpg"
       >
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2">
           {list.map((service) => (
             <a
               key={service.id}
               href={`#${service.id}`}
-              className="rounded-full border border-[#C8A252]/30 bg-[#161411]/80 px-4 py-2 font-tech text-[10px] uppercase tracking-[0.16em] text-[#E2C686] hover:bg-[#C8A252] hover:text-[#0E0D0B] transition-colors"
+              className="rounded-xl border border-[#17211E]/14 bg-white px-3.5 py-2 font-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#17211E] hover:bg-[#1E352F] hover:text-[#FBF9F5] transition-colors"
             >
               {service.title}
             </a>
@@ -47,6 +45,8 @@ const Services = () => {
           id={service.id}
           index={service.index || String(idx + 1).padStart(2, '0')}
           category={service.category}
+          turnaround={service.turnaround}
+          priceFrom={service.priceFrom}
           title={service.title}
           description={service.description}
           image={service.image}
@@ -55,25 +55,23 @@ const Services = () => {
           buttonText={service.buttonText}
           buttonLink={service.buttonLink}
           reverse={idx % 2 === 1}
-          light={idx % 2 === 1}
+          tinted={idx % 2 === 1}
         />
       ))}
 
       <Testimonials />
 
-      <section className="py-24 bg-[#0E0D0B] text-center border-t border-[#C8A252]/15">
+      <section className="py-20 bg-[#FBF9F5] text-center">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
-          <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
-            Presupuesto a medida
-          </span>
-          <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-3 mb-5">
-            ¿Tienes un proyecto <span className="italic text-[#E2C686]">específico en mente?</span>
+          <h2 className="font-editorial text-4xl sm:text-5xl text-[#17211E] mb-4">
+            ¿Tienes un arreglo o proyecto{' '}
+            <span className="italic text-[#B85334]">en mente?</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#A39A8B] mb-9">
-            Contáctanos para conversar sobre tus necesidades y encontrar juntos la solución perfecta.
+          <p className="text-sm sm:text-base text-[#58635E] mb-8">
+            Tráenos tu prenda o escríbenos para recibir una valoración sin compromiso.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <MagneticButton to="/contacto" variant="cream" size="lg">
+          <div className="flex flex-wrap justify-center gap-3.5">
+            <MagneticButton to="/contacto" variant="pine" size="lg">
               <span>Solicitar Información</span>
               <ArrowRight className="w-4 h-4" />
             </MagneticButton>

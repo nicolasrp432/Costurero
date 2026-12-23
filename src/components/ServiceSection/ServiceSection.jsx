@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, Clock, Tag } from 'lucide-react';
 import MagneticButton from '../ui/MagneticButton';
 
 const ServiceSection = ({
   id,
   index,
   category,
+  turnaround,
+  priceFrom,
   title,
   description,
   image,
@@ -15,39 +17,26 @@ const ServiceSection = ({
   buttonText = 'Solicitar Presupuesto',
   buttonLink = '/contacto',
   reverse = false,
-  light = false,
+  tinted = false,
 }) => {
   return (
     <section
       id={id}
-      className={`relative py-20 sm:py-28 scroll-mt-28 ${
-        light ? 'bg-[#F4EFE6] text-[#171411]' : 'bg-[#0E0D0B] text-[#F4EFE6]'
-      }`}
+      className={`relative py-16 sm:py-24 scroll-mt-28 ${
+        tinted ? 'bg-[#F3EFE6]' : 'bg-[#FBF9F5]'
+      } text-[#17211E] border-b border-[#17211E]/8`}
     >
-      <div
-        className={`absolute top-0 left-0 right-0 ${
-          light ? 'stitch-divider-light' : 'stitch-divider-dark'
-        }`}
-      />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Image */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
             className={`lg:col-span-6 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
           >
-            <div
-              className={`relative rounded-2xl overflow-hidden p-2.5 border ${
-                light
-                  ? 'bg-[#FAF6EF] border-[#171411]/12 shadow-[0_24px_60px_rgba(23,20,17,0.1)]'
-                  : 'bg-[#161411] border-[#C8A252]/25 shadow-[0_24px_60px_rgba(0,0,0,0.5)]'
-              }`}
-            >
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-xl">
+            <div className="relative rounded-3xl bg-white p-3 border border-[#17211E]/10 shadow-[0_18px_50px_rgba(23,33,30,0.08)]">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E8E1D3]">
                 <img
                   src={image}
                   alt={title}
@@ -58,70 +47,62 @@ const ServiceSection = ({
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
-              {index && (
-                <span className="absolute top-6 left-6 font-tech text-xs px-3 py-1 rounded-full bg-[#0E0D0B]/80 text-[#E2C686] border border-[#C8A252]/35 backdrop-blur-md">
-                  {index}
-                </span>
-              )}
+              <div className="absolute top-6 left-6 flex flex-wrap gap-2">
+                {index && (
+                  <span className="font-tech text-xs font-semibold px-3 py-1 rounded-full bg-[#1E352F] text-[#FBF9F5]">
+                    {index}
+                  </span>
+                )}
+                {turnaround && (
+                  <span className="inline-flex items-center gap-1 font-tech text-[10px] font-semibold px-3 py-1 rounded-full bg-white/95 text-[#17211E] shadow-sm">
+                    <Clock className="w-3 h-3 text-[#B85334]" />
+                    {turnaround}
+                  </span>
+                )}
+                {priceFrom && (
+                  <span className="inline-flex items-center gap-1 font-tech text-[10px] font-semibold px-3 py-1 rounded-full bg-[#F7EAE4] text-[#963D22]">
+                    <Tag className="w-3 h-3" />
+                    {priceFrom}
+                  </span>
+                )}
+              </div>
             </div>
           </motion.div>
 
-          {/* Editorial Copy */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
             className={`lg:col-span-6 ${reverse ? 'lg:order-1' : 'lg:order-2'}`}
           >
             {category && (
-              <span
-                className={`font-tech text-[11px] uppercase tracking-[0.26em] ${
-                  light ? 'text-[#8C6A24]' : 'text-[#C8A252]'
-                }`}
-              >
+              <span className="font-tech text-[11px] uppercase tracking-[0.22em] text-[#B85334]">
                 {category}
               </span>
             )}
-            <h2
-              className={`font-editorial text-4xl sm:text-5xl font-normal mt-2 mb-5 leading-[1.06] ${
-                light ? 'text-[#171411]' : 'text-[#F4EFE6]'
-              }`}
-            >
+            <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-[#17211E] mt-2 mb-4 leading-[1.04]">
               {title}
             </h2>
-            <p
-              className={`text-sm sm:text-base leading-relaxed mb-7 ${
-                light ? 'text-[#5C5549]' : 'text-[#C9C1B4]'
-              }`}
-            >
+            <p className="text-sm sm:text-base text-[#58635E] leading-relaxed mb-6">
               {description}
             </p>
 
-            <ul className="space-y-3 mb-8 list-none p-0">
+            <ul className="space-y-2.5 mb-8 list-none p-0">
               {features.map((feat, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm">
-                  <span
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                      light
-                        ? 'bg-[#8C6A24]/15 text-[#7A1E2C]'
-                        : 'bg-[#C8A252]/18 text-[#E2C686]'
-                    }`}
-                  >
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-sm text-[#17211E] bg-white/80 rounded-xl px-4 py-2.5 border border-[#17211E]/8"
+                >
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F7EAE4] text-[#B85334]">
                     <Check className="w-3 h-3" />
                   </span>
-                  <span className={light ? 'text-[#2C2721]' : 'text-[#E5DFD5]'}>
-                    {feat}
-                  </span>
+                  <span>{feat}</span>
                 </li>
               ))}
             </ul>
 
-            <MagneticButton
-              to={buttonLink}
-              variant={light ? 'obsidian' : 'brass'}
-              size="md"
-            >
+            <MagneticButton to={buttonLink} variant="pine" size="md">
               <span>{buttonText}</span>
               <ArrowRight className="w-4 h-4" />
             </MagneticButton>

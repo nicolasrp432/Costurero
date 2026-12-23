@@ -4,18 +4,18 @@ import MagneticButton from '../../components/ui/MagneticButton';
 
 const NotFound = () => {
   return (
-    <section className="min-h-[82vh] bg-[#0E0D0B] text-[#F4EFE6] flex items-center justify-center px-5 pt-28 pb-20">
+    <section className="min-h-[80vh] pattern-paper-bg text-[#17211E] flex items-center justify-center px-5 pt-28 pb-20">
       <div className="text-center max-w-xl">
-        <span className="font-tech text-xs uppercase tracking-[0.3em] text-[#C8A252]">
+        <span className="font-tech text-xs uppercase tracking-[0.28em] text-[#B85334]">
           Error 404 · Patrón no encontrado
         </span>
-        <h1 className="font-editorial text-6xl sm:text-8xl text-[#E2C686] mt-4 mb-5 leading-none">
+        <h1 className="font-editorial text-7xl sm:text-8xl text-[#1E352F] mt-3 mb-4 leading-none">
           404
         </h1>
-        <p className="text-sm sm:text-base text-[#A39A8B] mb-9">
+        <p className="text-sm sm:text-base text-[#58635E] mb-8">
           La página que buscas no existe o se ha movido dentro de nuestro taller.
         </p>
-        <MagneticButton to="/" variant="cream" size="lg">
+        <MagneticButton to="/" variant="pine" size="lg">
           <ArrowLeft className="w-4 h-4" />
           <span>Volver al Inicio</span>
         </MagneticButton>

@@ -6,19 +6,19 @@ const MONTHS = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
 ];
-
 const WEEKDAYS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
 
 const Calendar = ({ holidays = [], currentYear, onYearChange }) => {
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
         <div>
-          <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+          <span className="font-tech text-[11px] uppercase tracking-[0.24em] text-[#B85334]">
             Planificación del Taller
           </span>
-          <h2 className="font-editorial text-4xl text-[#F4EFE6] mt-1 m-0">
-            Calendario de Festivos <span className="italic text-[#E2C686]">{currentYear}</span>
+          <h2 className="font-editorial text-4xl text-[#17211E] mt-1 m-0">
+            Calendario de Festivos{' '}
+            <span className="italic text-[#B85334]">{currentYear}</span>
           </h2>
         </div>
 
@@ -26,7 +26,7 @@ const Calendar = ({ holidays = [], currentYear, onYearChange }) => {
           <button
             type="button"
             onClick={() => onYearChange(currentYear - 1)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A252]/30 bg-[#161411] px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#F4EFE6] hover:border-[#E2C686] hover:text-[#E2C686] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#17211E]/15 bg-white px-4 py-2 text-xs font-semibold text-[#17211E] hover:border-[#B85334] hover:text-[#B85334] transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>{currentYear - 1}</span>
@@ -34,7 +34,7 @@ const Calendar = ({ holidays = [], currentYear, onYearChange }) => {
           <button
             type="button"
             onClick={() => onYearChange(currentYear + 1)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A252]/30 bg-[#161411] px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#F4EFE6] hover:border-[#E2C686] hover:text-[#E2C686] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#17211E]/15 bg-white px-4 py-2 text-xs font-semibold text-[#17211E] hover:border-[#B85334] hover:text-[#B85334] transition-colors"
           >
             <span>{currentYear + 1}</span>
             <ChevronRight className="w-4 h-4" />
@@ -53,15 +53,15 @@ const Calendar = ({ holidays = [], currentYear, onYearChange }) => {
           return (
             <SpotlightCard key={month} className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-editorial text-2xl text-[#E2C686] m-0">{month}</h3>
-                <span className="font-tech text-[10px] text-[#A39A8B]">
+                <h3 className="font-editorial text-2xl text-[#17211E] m-0">{month}</h3>
+                <span className="font-tech text-[10px] text-[#B85334]">
                   {String(monthIdx + 1).padStart(2, '0')}
                 </span>
               </div>
 
               <div className="grid grid-cols-7 gap-1 text-center mb-2">
                 {WEEKDAYS.map((w) => (
-                  <span key={w} className="font-tech text-[10px] text-[#7D7568] py-1">
+                  <span key={w} className="font-tech text-[10px] text-[#85908B] py-1">
                     {w}
                   </span>
                 ))}
@@ -82,8 +82,8 @@ const Calendar = ({ holidays = [], currentYear, onYearChange }) => {
                       title={holiday ? holiday.name : undefined}
                       className={`py-1.5 rounded-lg text-xs font-tech transition-colors ${
                         holiday
-                          ? 'bg-[#7A1E2C] text-[#F4EFE6] border border-[#C8A252]/40 font-semibold'
-                          : 'text-[#C9C1B4] hover:bg-[#C8A252]/10'
+                          ? 'bg-[#B85334] text-white font-semibold'
+                          : 'text-[#394540] hover:bg-[#F3EFE6]'
                       }`}
                     >
                       {day}
@@ -93,11 +93,13 @@ const Calendar = ({ holidays = [], currentYear, onYearChange }) => {
               </div>
 
               {monthHolidays.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-[#C8A252]/15 space-y-1">
+                <div className="mt-4 pt-3 border-t border-[#17211E]/10 space-y-1">
                   {monthHolidays.map((h, i) => (
                     <div key={i} className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#E2C686] truncate pr-2">{h.name}</span>
-                      <span className="font-tech text-[#A39A8B] shrink-0">
+                      <span className="text-[#963D22] font-medium truncate pr-2">
+                        {h.name}
+                      </span>
+                      <span className="font-tech text-[#58635E] shrink-0">
                         {new Date(h.date).getDate()} {month.slice(0, 3)}
                       </span>
                     </div>
