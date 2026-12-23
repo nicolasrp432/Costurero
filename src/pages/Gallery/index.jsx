@@ -1,73 +1,43 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import PageHero from '../../components/ui/PageHero';
 import Gallery from '../../components/Gallery/Gallery';
-import Button from '../../components/Button/Button';
-import './Gallery.css';
+import MagneticButton from '../../components/ui/MagneticButton';
 
 const GalleryPage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  // Animation variants
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 60 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6 } 
-    }
-  };
-
   return (
-    <div className="gallery-page">
-      {/* Hero Section */}
-      <section className="gallery-hero">
-        <div className="hero-overlay"></div>
-        <div className="container">
-          <motion.div 
-            className="gallery-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1>Galería de Trabajos</h1>
-            <p>
-              Descubre nuestra selección de proyectos realizados, desde transformaciones 
-              y arreglos hasta confecciones a medida y creaciones exclusivas.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+      <PageHero
+        kicker="Archivo del Atelier"
+        title="Galería de"
+        accent="Trabajos"
+        subtitle="Descubre nuestra selección de piezas realizadas, desde transformaciones minuciosas y sastrería a medida hasta vestidos de novia y textil hogar."
+        backgroundImage="/images/story/scene_03_draping.jpg"
+      />
 
-      {/* Gallery Section */}
-      <section className="gallery-section">
-        <div className="container">
+      <section className="py-20 sm:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Gallery initialCategory="all" />
         </div>
       </section>
 
-      {/* Call to Action Section */}
-      <section className="section gallery-cta">
-        <div className="container">
-          <motion.div 
-            className="cta-content"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-          >
-            <h2>¿Te gustaría tener un trabajo similar?</h2>
-            <p>
-              En El Costurero podemos ayudarte a hacer realidad tu visión. Ya sea para una 
-              ocasión especial, una transformación de una prenda favorita o un proyecto 
-              completamente personalizado.
-            </p>
-            <div className="cta-buttons">
-              <Button to="/contacto" size="large">Contactar Ahora</Button>
-              <Button to="/servicios" type="outline" size="large">Ver Servicios</Button>
-            </div>
-          </motion.div>
+      <section className="py-24 bg-[#12100D] border-t border-[#C8A252]/15 text-center">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mb-5">
+            ¿Te gustaría crear una <span className="italic text-[#E2C686]">pieza similar?</span>
+          </h2>
+          <p className="text-sm sm:text-base text-[#A39A8B] mb-9">
+            En El Costurero materializamos tu visión con la máxima atención a los tejidos y a tu silueta.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <MagneticButton to="/contacto" variant="cream" size="lg">
+              <span>Contactar Ahora</span>
+              <ArrowRight className="w-4 h-4" />
+            </MagneticButton>
+            <MagneticButton to="/servicios" variant="outline" size="lg">
+              <span>Ver Servicios</span>
+            </MagneticButton>
+          </div>
         </div>
       </section>
     </div>

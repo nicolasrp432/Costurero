@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { MapPin, Clock, Phone, Mail, Navigation } from 'lucide-react';
 import { googleConfig, getGoogleMapsUrl } from '../../config/googleConfig';
-import './GoogleMap.css';
+import { ATELIER_INFO } from '../../data/atelierData';
+import SpotlightCard from '../ui/SpotlightCard';
 
-// Variable global para evitar múltiples cargas
 let googleMapsLoaded = false;
 let googleMapsLoading = false;
 let loadPromise = null;
@@ -11,134 +11,79 @@ let loadPromise = null;
 const GoogleMap = () => {
   const mapRef = useRef(null);
   const [mapError, setMapError] = useState(false);
-  const [mapInstance, setMapInstance] = useState(null);
 
   useEffect(() => {
-    // Función para cargar el mapa de Google
+    let mapInstance = null;
+
     const loadGoogleMap = () => {
       try {
         if (window.google && window.google.maps && mapRef.current) {
-          const map = new window.google.maps.Map(mapRef.current, {
-            center: { 
-              lat: googleConfig.DEFAULT_LOCATION.lat, 
-              lng: googleConfig.DEFAULT_LOCATION.lng 
+          mapInstance = new window.google.maps.Map(mapRef.current, {
+            center: {
+              lat: googleConfig.DEFAULT_LOCATION.lat,
+              lng: googleConfig.DEFAULT_LOCATION.lng,
             },
             zoom: googleConfig.MAP_CONFIG.zoom,
             mapId: googleConfig.MAP_CONFIG.mapId,
             mapTypeControl: false,
             fullscreenControl: true,
-            streetViewControl: true,
-            zoomControl: true
+            streetViewControl: false,
+            zoomControl: true,
           });
 
-          // SOLUCIÓN: Usar AdvancedMarkerElement en lugar de Marker deprecado
-          let marker;
-          if (window.google.maps.marker && window.google.maps.marker.AdvancedMarkerElement) {
-            // Usar el nuevo AdvancedMarkerElement
-            marker = new window.google.maps.marker.AdvancedMarkerElement({
-              position: { 
-                lat: googleConfig.DEFAULT_LOCATION.lat, 
-                lng: googleConfig.DEFAULT_LOCATION.lng 
+          if (
+            window.google.maps.marker &&
+            window.google.maps.marker.AdvancedMarkerElement
+          ) {
+            new window.google.maps.marker.AdvancedMarkerElement({
+              position: {
+                lat: googleConfig.DEFAULT_LOCATION.lat,
+                lng: googleConfig.DEFAULT_LOCATION.lng,
               },
-              map: map,
-              title: 'El Costurero'
+              map: mapInstance,
+              title: 'El Costurero',
             });
           } else {
-            // Fallback al Marker tradicional (sin warning)
-            marker = new window.google.maps.Marker({
-              position: { 
-                lat: googleConfig.DEFAULT_LOCATION.lat, 
-                lng: googleConfig.DEFAULT_LOCATION.lng 
+            new window.google.maps.Marker({
+              position: {
+                lat: googleConfig.DEFAULT_LOCATION.lat,
+                lng: googleConfig.DEFAULT_LOCATION.lng,
               },
-              map: map,
+              map: mapInstance,
               title: 'El Costurero',
-              animation: window.google.maps.Animation.DROP,
-              icon: {
-                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                  <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="20" cy="20" r="18" fill="#FFD700" stroke="#FFFFFF" stroke-width="2"/>
-                    <path d="M20 8 L20 32 M8 20 L32 20" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-                  </svg>
-                `),
-                scaledSize: new window.google.maps.Size(40, 40)
-              }
             });
           }
-
-          // Info window con más detalles
-          const infoWindow = new window.google.maps.InfoWindow({
-            content: `
-              <div style="padding: 15px; max-width: 250px; font-family: Arial, sans-serif;">
-                <h3 style="margin: 0 0 10px 0; color: #333; font-size: 18px;">El Costurero</h3>
-                <p style="margin: 0 0 8px 0; color: #666;">
-                  <strong>Dirección:</strong><br/>
-                  ${googleConfig.DEFAULT_LOCATION.address}
-                </p>
-                <p style="margin: 0 0 8px 0; color: #666;">
-                  <strong>Horario:</strong><br/>
-                  Lun-Vie: 9:00-18:00
-                </p>
-                <p style="margin: 0; color: #666;">
-                  <strong>Teléfono:</strong><br/>
-                  +34 123 456 789
-                </p>
-              </div>
-            `
-          });
-
-          // Abrir InfoWindow al hacer click en el marcador
-          marker.addListener('click', () => {
-            infoWindow.open(map, marker);
-          });
-
-          // Añadir botón de "Cómo llegar"
-          const directionsButton = document.createElement('div');
-          directionsButton.className = 'directions-button';
-          directionsButton.innerHTML = `
-            <button onclick="window.open('https://www.google.com/maps/dir/?api=1&destination_place_id=${googleConfig.PLACE_ID}&destination=${encodeURIComponent(googleConfig.DEFAULT_LOCATION.address)}', '_blank')">
-              <i class="fas fa-directions"></i> Cómo llegar
-            </button>
-          `;
-          map.controls[window.google.maps.ControlPosition.TOP_RIGHT].push(directionsButton);
-          
-          setMapInstance(map);
         }
-      } catch (error) {
-        console.error('Error al cargar el mapa:', error);
+      } catch (err) {
+        console.warn('Error al inicializar Google Maps:', err);
         setMapError(true);
       }
     };
 
-    // SOLUCIÓN MEJORADA: Evitar carga múltiple del script
-    const initializeGoogleMaps = async () => {
-      // Si ya está cargado, usar directamente
+    const init = async () => {
       if (googleMapsLoaded && window.google && window.google.maps) {
         loadGoogleMap();
         return;
       }
 
-      // Si ya se está cargando, esperar a que termine
       if (googleMapsLoading && loadPromise) {
         try {
           await loadPromise;
           loadGoogleMap();
-        } catch (error) {
+        } catch {
           setMapError(true);
         }
         return;
       }
 
-      // Si no existe el script, crearlo
-      const scriptSrc = getGoogleMapsUrl();
-      let script = document.querySelector(`script[src*="maps.googleapis.com"]`);
-
+      let script = document.querySelector('script[src*="maps.googleapis.com"]');
       if (!script) {
         googleMapsLoading = true;
         script = document.createElement('script');
-        script.src = scriptSrc;
+        script.src = getGoogleMapsUrl();
         script.async = true;
         script.defer = true;
-        
+
         loadPromise = new Promise((resolve, reject) => {
           script.onload = () => {
             googleMapsLoaded = true;
@@ -152,92 +97,135 @@ const GoogleMap = () => {
         });
 
         document.head.appendChild(script);
-        
         try {
           await loadPromise;
           loadGoogleMap();
-        } catch (error) {
-          console.warn('Error al cargar Google Maps API:', error);
+        } catch {
           setMapError(true);
         }
-      } else {
-        // El script ya existe, verificar si está cargado
-        if (window.google && window.google.maps) {
-          googleMapsLoaded = true;
-          loadGoogleMap();
-        } else {
-          // Esperar a que el script existente termine de cargar
-          script.addEventListener('load', () => {
-            googleMapsLoaded = true;
-            loadGoogleMap();
-          });
-          script.addEventListener('error', () => {
-            setMapError(true);
-          });
-        }
+      } else if (window.google && window.google.maps) {
+        googleMapsLoaded = true;
+        loadGoogleMap();
       }
     };
 
-    initializeGoogleMaps();
+    init();
 
-    // Cleanup
     return () => {
-      if (mapInstance) {
-        // Limpiar listeners del mapa si es necesario
-        window.google?.maps?.event?.clearInstanceListeners?.(mapInstance);
+      if (mapInstance && window.google?.maps?.event) {
+        window.google.maps.event.clearInstanceListeners(mapInstance);
       }
     };
   }, []);
 
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination_place_id=${
+    googleConfig.PLACE_ID
+  }&destination=${encodeURIComponent(googleConfig.DEFAULT_LOCATION.address)}`;
+
   return (
-    <section className="google-map-section">
-      <div className="container">
-        <div className="section-header text-center">
-          <h2 className="section-title">Encuéntranos</h2>
-          <p className="section-subtitle">
-            Visítanos en nuestro taller y descubre todo lo que podemos hacer por ti
-          </p>
+    <section className="relative py-24 sm:py-28 bg-[#0E0D0B] text-[#F4EFE6]">
+      <div className="stitch-divider-dark absolute top-0 left-0 right-0" />
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="h-px w-8 bg-[#C8A252]" />
+              <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+                Ubicación del Taller
+              </span>
+            </div>
+            <h2 className="font-editorial text-4xl sm:text-5xl font-normal text-[#F4EFE6] leading-tight">
+              Encuéntranos en <span className="italic text-[#E2C686]">Basauri</span>
+            </h2>
+          </div>
+
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 self-start md:self-auto rounded-full border border-[#C8A252]/40 bg-[#161411] px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#E2C686] hover:bg-[#C8A252] hover:text-[#0E0D0B] transition-all"
+          >
+            <Navigation className="w-3.5 h-3.5" />
+            <span>Cómo llegar</span>
+          </a>
         </div>
 
-        <motion.div 
-          className="map-container"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="map-header">
-            <h3>Nuestra Ubicación</h3>
-            <p>📍 {googleConfig.DEFAULT_LOCATION.address}</p>
-          </div>
-          <div ref={mapRef} className="google-map">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Interactive Map Canvas */}
+          <div className="lg:col-span-8 rounded-2xl overflow-hidden border border-[#C8A252]/25 bg-[#161411] min-h-[360px] sm:min-h-[420px] relative">
+            <div ref={mapRef} className="w-full h-full min-h-[360px] sm:min-h-[420px]" />
             {mapError && (
-              <div className="map-error">
-                <i className="fas fa-map-marker-alt"></i>
-                <p>Error al cargar el mapa</p>
-                <p>Verifica tu conexión a internet</p>
-              </div>
+              <iframe
+                title="Mapa de El Costurero en Basauri"
+                src={`https://maps.google.com/maps?q=${googleConfig.DEFAULT_LOCATION.lat},${googleConfig.DEFAULT_LOCATION.lng}&z=16&output=embed`}
+                className="absolute inset-0 w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             )}
           </div>
-          <div className="map-info">
-            <div className="info-item">
-              <i className="fas fa-clock"></i>
-              <span>Lun-Vie: 9:00-18:00</span>
-            </div>
-            <div className="info-item">
-              <i className="fas fa-phone"></i>
-              <span>+34 123 456 789</span>
-            </div>
-            <div className="info-item">
-              <i className="fas fa-envelope"></i>
-              <span>info@elcosturero.com</span>
-            </div>
-            <div className="info-item">
-              <i className="fas fa-map-marker-alt"></i>
-              <span>Zona centro, fácil acceso</span>
-            </div>
+
+          {/* Atelier Details Panel */}
+          <div className="lg:col-span-4">
+            <SpotlightCard className="p-7 sm:p-8 h-full flex flex-col justify-between gap-6">
+              <div>
+                <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#C8A252]">
+                  Atelier El Costurero
+                </span>
+                <h3 className="font-editorial text-3xl text-[#F4EFE6] mt-2 mb-6">
+                  Te esperamos en nuestro taller
+                </h3>
+
+                <div className="space-y-5 text-sm">
+                  <div className="flex items-start gap-3.5">
+                    <MapPin className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
+                    <div>
+                      <p className="text-[#F4EFE6] font-medium m-0">Dirección</p>
+                      <p className="text-[#A39A8B] m-0 mt-0.5">
+                        {googleConfig.DEFAULT_LOCATION.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Clock className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
+                    <div>
+                      <p className="text-[#F4EFE6] font-medium m-0">Horario</p>
+                      <p className="text-[#A39A8B] m-0 mt-0.5">
+                        {ATELIER_INFO.scheduleWeek}
+                        <br />
+                        {ATELIER_INFO.scheduleSat}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Phone className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
+                    <div>
+                      <p className="text-[#F4EFE6] font-medium m-0">Teléfono</p>
+                      <p className="text-[#A39A8B] m-0 mt-0.5">
+                        {ATELIER_INFO.phonePrimary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Mail className="w-4 h-4 text-[#C8A252] shrink-0 mt-1" />
+                    <div>
+                      <p className="text-[#F4EFE6] font-medium m-0">Email</p>
+                      <p className="text-[#A39A8B] m-0 mt-0.5">{ATELIER_INFO.email}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-[#C8A252]/15 text-xs text-[#A39A8B]">
+                Zona centro de Basauri · Fácil acceso en transporte público.
+              </div>
+            </SpotlightCard>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

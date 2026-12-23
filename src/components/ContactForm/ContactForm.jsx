@@ -1,21 +1,25 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { CheckCircle2, AlertCircle, Upload, Trash2 } from 'lucide-react';
 import { functions, storage } from '../../config/firebaseConfig';
 import { httpsCallable } from 'firebase/functions';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import Button from '../Button/Button';
-import './ContactForm.css';
+import MagneticButton from '../ui/MagneticButton';
 
-// Switch para controlar los destinos del formulario
 const FORM_DESTINATIONS = {
-  firebase: false,      // Enviar a Cloud Function (base de datos y correo)
-  formsubmit: true,     // Enviar a FormSubmit.co
+  firebase: false,
+  formsubmit: true,
 };
+
+const inputClasses =
+  'w-full rounded-xl bg-[#0E0D0B] border border-[#C8A252]/25 px-4 py-3 text-sm text-[#F4EFE6] placeholder-[#6E675C] focus:outline-none focus:border-[#C8A252] transition-colors disabled:opacity-50';
+
+const labelClasses =
+  'block font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2';
 
 const ContactForm = ({ type = 'general' }) => {
   const fileInputRef = useRef(null);
-  
-  // Form state
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -25,63 +29,49 @@ const ContactForm = ({ type = 'general' }) => {
     serviceType: '',
     preferredDate: '',
     preferredTime: '',
+    specialRequirements: '',
     orderNumber: '',
     urgency: 'normal',
-    attachments: []
+    attachments: [],
   });
-  
-  // Form status
+
   const [formStatus, setFormStatus] = useState({
     submitting: false,
     success: false,
     error: false,
     message: '',
-    uploadProgress: 0
   });
 
-  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Handle file upload
   const handleFileUpload = async (files) => {
     if (!files || files.length === 0) return;
 
-    setFormStatus(prev => ({
-      ...prev,
-      message: 'Subiendo archivos...'
-    }));
-
+    setFormStatus((prev) => ({ ...prev, error: false, message: 'Subiendo archivos...' }));
     const uploadedUrls = [];
 
     try {
-      for (let file of files) {
-        // Validar tamaño (máximo 5MB)
+      for (const file of files) {
         if (file.size > 5 * 1024 * 1024) {
-          setFormStatus(prev => ({
+          setFormStatus((prev) => ({
             ...prev,
             error: true,
-            message: 'Los archivos no deben superar los 5MB'
+            message: 'Los archivos no deben superar los 5MB',
           }));
           return;
         }
-
-        // Validar tipo de archivo
         const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'];
         if (!allowedTypes.includes(file.type)) {
-          setFormStatus(prev => ({
+          setFormStatus((prev) => ({
             ...prev,
             error: true,
-            message: 'Tipo de archivo no permitido. Solo se permiten imágenes (JPG, PNG, GIF) y PDFs'
+            message: 'Solo se permiten imágenes (JPG, PNG, GIF) y PDFs',
           }));
           return;
         }
-
         try {
           const fileRef = ref(storage, `form-attachments/${Date.now()}-${file.name}`);
           await uploadBytes(fileRef, file);
@@ -89,83 +79,59 @@ const ContactForm = ({ type = 'general' }) => {
           uploadedUrls.push(url);
         } catch (uploadError) {
           console.warn('Error uploading file:', uploadError);
-          // Continue with other files even if one fails
         }
       }
 
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
-        attachments: [...prev.attachments, ...uploadedUrls]
+        attachments: [...prev.attachments, ...uploadedUrls],
       }));
-
-      setFormStatus(prev => ({
-        ...prev,
-        message: ''
-      }));
-
-    } catch (error) {
-      console.error('Error in file upload:', error);
-      setFormStatus(prev => ({
+      setFormStatus((prev) => ({ ...prev, message: '' }));
+    } catch {
+      setFormStatus((prev) => ({
         ...prev,
         error: true,
-        message: 'Error al subir archivos. Puedes continuar sin archivos adjuntos.'
+        message: 'Error al subir archivos. Puedes continuar sin archivos adjuntos.',
       }));
     }
   };
 
-  // SOLUCIÓN CORS: Función para enviar a FormSubmit usando form tradicional
-  const sendToFormSubmit = (formDataToSend) => {
+  const sendToFormSubmit = (data) => {
     try {
-      // Crear un formulario oculto
       const form = document.createElement('form');
       form.action = 'https://formsubmit.co/nicolasrp432@gmail.com';
       form.method = 'POST';
       form.style.display = 'none';
-      form.target = '_blank'; // Abrir en nueva ventana para evitar redirección
+      form.target = '_blank';
 
-      // Agregar campos al formulario
-      Object.keys(formDataToSend).forEach(key => {
-        if (key !== 'attachments' && formDataToSend[key]) {
+      Object.keys(data).forEach((key) => {
+        if (key !== 'attachments' && data[key]) {
           const input = document.createElement('input');
           input.type = 'hidden';
           input.name = key;
-          input.value = formDataToSend[key];
+          input.value = data[key];
           form.appendChild(input);
         }
       });
 
-      // Agregar tipo de formulario
-      const typeInput = document.createElement('input');
-      typeInput.type = 'hidden';
-      typeInput.name = 'formType';
-      typeInput.value = type;
-      form.appendChild(typeInput);
+      const meta = [
+        ['formType', type],
+        ['_next', `${window.location.origin}/mensaje-enviado`],
+        ['_subject', `Nuevo mensaje de ${data.name} - ${data.subject}`],
+      ];
+      meta.forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      });
 
-      // Agregar configuraciones de FormSubmit
-      const nextInput = document.createElement('input');
-      nextInput.type = 'hidden';
-      nextInput.name = '_next';
-      nextInput.value = window.location.origin + '/mensaje-enviado';
-      form.appendChild(nextInput);
-
-      const subjectInput = document.createElement('input');
-      subjectInput.type = 'hidden';
-      subjectInput.name = '_subject';
-      subjectInput.value = `Nuevo mensaje de ${formDataToSend.name} - ${formDataToSend.subject}`;
-      form.appendChild(subjectInput);
-
-      // Agregar al DOM y enviar
       document.body.appendChild(form);
       form.submit();
-      
-      // Limpiar después de un momento
       setTimeout(() => {
-        if (document.body.contains(form)) {
-          document.body.removeChild(form);
-        }
+        if (document.body.contains(form)) document.body.removeChild(form);
       }, 1000);
-
-      console.log('FormSubmit.co form submitted successfully');
       return true;
     } catch (error) {
       console.warn('Error sending to FormSubmit.co:', error);
@@ -173,55 +139,50 @@ const ContactForm = ({ type = 'general' }) => {
     }
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus({
       submitting: true,
       success: false,
       error: false,
-      message: 'Enviando formulario...'
+      message: 'Enviando formulario...',
     });
 
     try {
       let firebaseResult = { data: { success: false } };
-      
-      // 1. Enviar a Firebase (Cloud Function)
       if (FORM_DESTINATIONS.firebase) {
         try {
-          console.log('Sending to Firebase...');
           const handleContactForm = httpsCallable(functions, 'handleContactForm');
           firebaseResult = await handleContactForm({
             ...formData,
             type,
-            submittedAt: new Date().toISOString()
+            submittedAt: new Date().toISOString(),
           });
-          console.log('Firebase result:', firebaseResult);
         } catch (firebaseError) {
           console.warn('Error enviando a Firebase:', firebaseError);
         }
       }
 
-      // 2. Enviar a FormSubmit.co (SOLUCIÓN CORS)
       let formSubmitSuccess = false;
       if (FORM_DESTINATIONS.formsubmit) {
-        console.log('Sending to FormSubmit.co...');
         formSubmitSuccess = sendToFormSubmit(formData);
       }
 
-      // Determinar éxito basado en las opciones habilitadas
       const firebaseSuccess = FORM_DESTINATIONS.firebase && firebaseResult.data.success;
-      const shouldSucceed = firebaseSuccess || (FORM_DESTINATIONS.formsubmit && formSubmitSuccess) || (!FORM_DESTINATIONS.firebase && !FORM_DESTINATIONS.formsubmit);
+      const shouldSucceed =
+        firebaseSuccess ||
+        (FORM_DESTINATIONS.formsubmit && formSubmitSuccess) ||
+        (!FORM_DESTINATIONS.firebase && !FORM_DESTINATIONS.formsubmit);
 
       if (shouldSucceed) {
         setFormStatus({
           submitting: false,
           success: true,
           error: false,
-          message: 'Mensaje enviado correctamente. Nos pondremos en contacto contigo a la mayor brevedad.'
+          message:
+            'Mensaje enviado correctamente. Nos pondremos en contacto contigo a la mayor brevedad.',
         });
-        
-        // Limpiar formulario
+
         setFormData({
           name: '',
           email: '',
@@ -231,73 +192,60 @@ const ContactForm = ({ type = 'general' }) => {
           serviceType: '',
           preferredDate: '',
           preferredTime: '',
+          specialRequirements: '',
           orderNumber: '',
           urgency: 'normal',
-          attachments: []
+          attachments: [],
         });
-        
-        if (fileInputRef.current) {
-          fileInputRef.current.value = '';
-        }
-        
-        // Limpiar mensaje después de 5 segundos
+
+        if (fileInputRef.current) fileInputRef.current.value = '';
+
         setTimeout(() => {
-          setFormStatus({
-            submitting: false,
-            success: false,
-            error: false,
-            message: '',
-            uploadProgress: 0
-          });
-        }, 5000);
+          setFormStatus({ submitting: false, success: false, error: false, message: '' });
+        }, 6000);
       } else {
         throw new Error('No se pudo enviar el formulario');
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
+    } catch {
       setFormStatus({
         submitting: false,
         success: false,
         error: true,
-        message: 'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.'
+        message: 'Hubo un error al enviar el mensaje. Por favor, inténtalo de nuevo.',
       });
     }
   };
 
   return (
-    <div className="contact-form-container">
-      {/* Display success message */}
+    <div className="space-y-6">
       {formStatus.success && (
-        <motion.div 
-          className="form-success-message"
-          initial={{ opacity: 0, y: -20 }}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          className="flex items-start gap-3 rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-4 py-3.5 text-sm text-emerald-200"
         >
-          <i className="fas fa-check-circle"></i>
-          <p>{formStatus.message}</p>
+          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <p className="m-0">{formStatus.message}</p>
         </motion.div>
       )}
 
-      {/* Display error message */}
       {formStatus.error && (
-        <motion.div 
-          className="form-error-message"
-          initial={{ opacity: 0, y: -20 }}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          className="flex items-start gap-3 rounded-xl border border-red-500/40 bg-red-950/40 px-4 py-3.5 text-sm text-red-200"
         >
-          <i className="fas fa-exclamation-circle"></i>
-          <p>{formStatus.message}</p>
+          <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+          <p className="m-0">{formStatus.message}</p>
         </motion.div>
       )}
 
-      {/* Contact Form */}
-      <form className="contact-form" onSubmit={handleSubmit}>
-        {/* Basic Information Fields */}
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="name">Nombre Completo *</label>
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="name" className={labelClasses}>
+              Nombre Completo *
+            </label>
             <input
               type="text"
               id="name"
@@ -307,11 +255,14 @@ const ContactForm = ({ type = 'general' }) => {
               required
               placeholder="Tu nombre completo"
               disabled={formStatus.submitting}
+              className={inputClasses}
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="email">Email *</label>
+          <div>
+            <label htmlFor="email" className={labelClasses}>
+              Email *
+            </label>
             <input
               type="email"
               id="email"
@@ -321,13 +272,16 @@ const ContactForm = ({ type = 'general' }) => {
               required
               placeholder="Tu dirección de email"
               disabled={formStatus.submitting}
+              className={inputClasses}
             />
           </div>
         </div>
 
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="phone">Teléfono</label>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="phone" className={labelClasses}>
+              Teléfono
+            </label>
             <input
               type="tel"
               id="phone"
@@ -336,11 +290,14 @@ const ContactForm = ({ type = 'general' }) => {
               onChange={handleChange}
               placeholder="Tu número de teléfono"
               disabled={formStatus.submitting}
+              className={inputClasses}
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="subject">Asunto *</label>
+          <div>
+            <label htmlFor="subject" className={labelClasses}>
+              Asunto *
+            </label>
             <input
               type="text"
               id="subject"
@@ -350,16 +307,18 @@ const ContactForm = ({ type = 'general' }) => {
               required
               placeholder="Asunto de tu mensaje"
               disabled={formStatus.submitting}
+              className={inputClasses}
             />
           </div>
         </div>
 
-        {/* Appointment Fields (only shown for appointment forms) */}
         {type === 'appointment' && (
           <>
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="serviceType">Tipo de Servicio *</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="serviceType" className={labelClasses}>
+                  Tipo de Servicio *
+                </label>
                 <select
                   id="serviceType"
                   name="serviceType"
@@ -367,6 +326,7 @@ const ContactForm = ({ type = 'general' }) => {
                   onChange={handleChange}
                   required
                   disabled={formStatus.submitting}
+                  className={inputClasses}
                 >
                   <option value="">Selecciona un servicio</option>
                   <option value="arreglos">Arreglos y Transformaciones</option>
@@ -380,8 +340,10 @@ const ContactForm = ({ type = 'general' }) => {
                 </select>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="preferredDate">Fecha Preferida *</label>
+              <div>
+                <label htmlFor="preferredDate" className={labelClasses}>
+                  Fecha Preferida *
+                </label>
                 <input
                   type="date"
                   id="preferredDate"
@@ -391,13 +353,16 @@ const ContactForm = ({ type = 'general' }) => {
                   required
                   min={new Date().toISOString().split('T')[0]}
                   disabled={formStatus.submitting}
+                  className={inputClasses}
                 />
               </div>
             </div>
 
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="preferredTime">Hora Preferida *</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="preferredTime" className={labelClasses}>
+                  Hora Preferida *
+                </label>
                 <select
                   id="preferredTime"
                   name="preferredTime"
@@ -405,107 +370,120 @@ const ContactForm = ({ type = 'general' }) => {
                   onChange={handleChange}
                   required
                   disabled={formStatus.submitting}
+                  className={inputClasses}
                 >
                   <option value="">Selecciona una hora</option>
-                  <option value="10:00">10:00</option>
-                  <option value="11:00">11:00</option>
-                  <option value="12:00">12:00</option>
-                  <option value="13:00">13:00</option>
-                  <option value="16:00">16:00</option>
-                  <option value="17:00">17:00</option>
-                  <option value="18:00">18:00</option>
+                  {['10:00', '11:00', '12:00', '13:00', '16:00', '17:00', '18:00'].map(
+                    (h) => (
+                      <option key={h} value={h}>
+                        {h}
+                      </option>
+                    )
+                  )}
                 </select>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="specialRequirements">Requisitos Especiales</label>
+              <div>
+                <label htmlFor="specialRequirements" className={labelClasses}>
+                  Requisitos Especiales
+                </label>
                 <input
                   type="text"
                   id="specialRequirements"
                   name="specialRequirements"
-                  value={formData.specialRequirements || ''}
+                  value={formData.specialRequirements}
                   onChange={handleChange}
                   placeholder="¿Alguna necesidad especial?"
                   disabled={formStatus.submitting}
+                  className={inputClasses}
                 />
               </div>
             </div>
           </>
         )}
 
-        {/* Order Tracking Fields (only shown for tracking forms) */}
         {type === 'tracking' && (
-          <div className="form-row">
-            <div className="form-group full-width">
-              <label htmlFor="orderNumber">Número de Pedido *</label>
-              <input
-                type="text"
-                id="orderNumber"
-                name="orderNumber"
-                value={formData.orderNumber}
-                onChange={handleChange}
-                required
-                placeholder="Introduce tu número de pedido o referencia"
-                disabled={formStatus.submitting}
-              />
-            </div>
+          <div>
+            <label htmlFor="orderNumber" className={labelClasses}>
+              Número de Pedido *
+            </label>
+            <input
+              type="text"
+              id="orderNumber"
+              name="orderNumber"
+              value={formData.orderNumber}
+              onChange={handleChange}
+              required
+              placeholder="Introduce tu número de pedido o referencia"
+              disabled={formStatus.submitting}
+              className={inputClasses}
+            />
           </div>
         )}
 
-        {/* Urgency Field */}
-        <div className="form-group">
-          <label htmlFor="urgency">Nivel de Urgencia</label>
-          <select
-            id="urgency"
-            name="urgency"
-            value={formData.urgency}
-            onChange={handleChange}
-            disabled={formStatus.submitting}
-          >
-            <option value="normal">Normal</option>
-            <option value="urgent">Urgente</option>
-            <option value="very-urgent">Muy Urgente</option>
-          </select>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="urgency" className={labelClasses}>
+              Nivel de Urgencia
+            </label>
+            <select
+              id="urgency"
+              name="urgency"
+              value={formData.urgency}
+              onChange={handleChange}
+              disabled={formStatus.submitting}
+              className={inputClasses}
+            >
+              <option value="normal">Normal</option>
+              <option value="urgent">Urgente</option>
+              <option value="very-urgent">Muy Urgente</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="attachments" className={labelClasses}>
+              Adjuntar Referencia (máx. 5MB)
+            </label>
+            <div className="relative">
+              <input
+                type="file"
+                id="attachments"
+                ref={fileInputRef}
+                multiple
+                accept="image/*,application/pdf"
+                onChange={(e) => handleFileUpload(e.target.files)}
+                disabled={formStatus.submitting}
+                className="w-full rounded-xl bg-[#0E0D0B] border border-dashed border-[#C8A252]/30 px-4 py-2.5 text-xs text-[#A39A8B] file:mr-3 file:rounded-full file:border-0 file:bg-[#C8A252]/20 file:px-3 file:py-1 file:text-xs file:text-[#E2C686]"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* File Upload Field */}
-        <div className="form-group">
-          <label htmlFor="attachments">
-            Adjuntar Archivos (máx. 5MB por archivo)
-          </label>
-          <input
-            type="file"
-            id="attachments"
-            ref={fileInputRef}
-            multiple
-            accept="image/*,application/pdf"
-            onChange={(e) => handleFileUpload(e.target.files)}
-            disabled={formStatus.submitting}
-          />
-          <small className="file-info">
-            Formatos permitidos: JPG, PNG, GIF, PDF
-          </small>
-        </div>
-
-        {/* Display attached files */}
         {formData.attachments.length > 0 && (
-          <div className="attached-files">
-            <p>Archivos adjuntos:</p>
-            <ul>
-              {formData.attachments.map((url, index) => (
-                <li key={index}>
-                  Archivo {index + 1}
+          <div className="rounded-xl bg-[#0E0D0B] border border-[#C8A252]/20 p-4">
+            <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-[#C8A252] mb-2">
+              Archivos adjuntos
+            </p>
+            <ul className="space-y-2 list-none p-0 m-0">
+              {formData.attachments.map((_, index) => (
+                <li
+                  key={index}
+                  className="flex items-center justify-between text-xs text-[#D5CEC2]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Upload className="w-3.5 h-3.5 text-[#C8A252]" /> Archivo {index + 1}
+                  </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      setFormData(prev => ({
+                    onClick={() =>
+                      setFormData((prev) => ({
                         ...prev,
-                        attachments: prev.attachments.filter((_, i) => i !== index)
-                      }));
-                    }}
-                    disabled={formStatus.submitting}
+                        attachments: prev.attachments.filter((_, i) => i !== index),
+                      }))
+                    }
+                    className="text-red-400 hover:text-red-300 inline-flex items-center gap-1"
                   >
-                    Eliminar
+                    <Trash2 className="w-3.5 h-3.5" /> Eliminar
                   </button>
                 </li>
               ))}
@@ -513,52 +491,64 @@ const ContactForm = ({ type = 'general' }) => {
           </div>
         )}
 
-        {/* Message Field */}
-        <div className="form-group full-width">
-          <label htmlFor="message">Mensaje *</label>
+        <div>
+          <label htmlFor="message" className={labelClasses}>
+            Mensaje *
+          </label>
           <textarea
             id="message"
             name="message"
             value={formData.message}
             onChange={handleChange}
             required
-            placeholder="Tu mensaje..."
+            placeholder="Cuéntanos sobre tu prenda, medidas o idea..."
             rows="5"
             disabled={formStatus.submitting}
-          ></textarea>
+            className={inputClasses}
+          />
         </div>
 
-        {/* Privacy Policy Checkbox */}
-        <div className="form-group form-checkbox">
-          <input 
-            type="checkbox" 
-            id="privacyPolicy" 
+        <label
+          htmlFor="privacyPolicy"
+          className="flex items-start gap-3 text-xs text-[#A39A8B] cursor-pointer"
+        >
+          <input
+            type="checkbox"
+            id="privacyPolicy"
             required
             disabled={formStatus.submitting}
+            className="mt-0.5 h-4 w-4 accent-[#C8A252]"
           />
-          <label htmlFor="privacyPolicy">
-            He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">Política de Privacidad</a> *
-          </label>
-        </div>
+          <span>
+            He leído y acepto la{' '}
+            <a
+              href="/privacidad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E2C686] underline"
+            >
+              Política de Privacidad
+            </a>{' '}
+            *
+          </span>
+        </label>
 
-        {/* Submit Button */}
-        <div className="form-submit">
-          <Button 
-            type={formStatus.submitting ? "disabled" : "secondary"}
+        <div className="pt-2">
+          <MagneticButton
+            type="submit"
+            variant="brass"
+            size="lg"
             disabled={formStatus.submitting}
+            className="w-full sm:w-auto"
           >
-            {formStatus.submitting ? (
-              <>
-                <i className="fas fa-spinner fa-spin"></i> Enviando...
-              </>
-            ) : type === 'appointment' ? (
-              'Solicitar Cita'
-            ) : type === 'tracking' ? (
-              'Consultar Estado'
-            ) : (
-              'Enviar Mensaje'
-            )}
-          </Button>
+            {formStatus.submitting
+              ? 'Enviando...'
+              : type === 'appointment'
+              ? 'Solicitar Cita'
+              : type === 'tracking'
+              ? 'Consultar Estado'
+              : 'Enviar Mensaje'}
+          </MagneticButton>
         </div>
       </form>
     </div>

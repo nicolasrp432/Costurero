@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { getHolidays } from '../../services/holidayService';
 import Calendar from '../../components/Calendar/Calendar';
-import './Calendar.css';
+import PageHero from '../../components/ui/PageHero';
 
 const CalendarPage = () => {
   const [holidays, setHolidays] = useState([]);
@@ -15,57 +14,51 @@ const CalendarPage = () => {
       try {
         setLoading(true);
         setError(null);
-        console.log('Starting to fetch holidays...');
         const data = await getHolidays(currentYear);
-        console.log('Holidays fetched successfully:', data);
         setHolidays(data);
       } catch (err) {
-        console.error('Error in Calendar page:', err);
         setError(err.message || 'Error al cargar los días festivos');
       } finally {
         setLoading(false);
       }
     };
-
     fetchHolidays();
   }, [currentYear]);
 
-  const handleYearChange = (newYear) => {
-    setCurrentYear(newYear);
-  };
-
   return (
-    <motion.div 
-      className="calendar-page"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
+    <div className="bg-[#0E0D0B] text-[#F4EFE6] min-h-screen">
+      <PageHero
+        kicker="Horario & Festivos"
+        title="Calendario"
+        accent="del Taller"
+        subtitle="Consulta los días festivos anuales para planificar tus entregas, pruebas de vestuario y citas en nuestro atelier."
+        backgroundImage="/images/story/scene_01_chalk.jpg"
+      />
+
       {loading ? (
-        <div className="loading">
-          <div className="loading-spinner"></div>
-          <p>Cargando días festivos...</p>
+        <div className="py-24 text-center font-tech text-xs uppercase tracking-[0.24em] text-[#C8A252]">
+          Cargando calendario...
         </div>
       ) : error ? (
-        <div className="error">
-          <h3>Error al cargar el calendario</h3>
-          <p>{error}</p>
-          <button 
-            onClick={() => setCurrentYear(currentYear)} 
-            className="retry-button"
+        <div className="py-24 text-center px-5">
+          <p className="text-red-400 text-sm mb-4">{error}</p>
+          <button
+            type="button"
+            onClick={() => setCurrentYear((y) => y)}
+            className="rounded-full border border-[#C8A252] px-5 py-2 text-xs uppercase tracking-[0.16em] text-[#E2C686]"
           >
             Reintentar
           </button>
         </div>
       ) : (
-        <Calendar 
+        <Calendar
           holidays={holidays}
           currentYear={currentYear}
-          onYearChange={handleYearChange}
+          onYearChange={setCurrentYear}
         />
       )}
-    </motion.div>
+    </div>
   );
 };
 
-export default CalendarPage; 
+export default CalendarPage;

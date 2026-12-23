@@ -3,84 +3,84 @@
     "id": 1,
     "category": "arreglos",
     "title": "Transformación de Vestido",
-    "description": "Transformación completa de un vestido vintage adaptándolo a un estilo más moderno.",
-    "image": "/images/novivas.webp"
+    "description": "Transformación completa de un vestido vintage adaptándolo a una silueta contemporánea con acabados hechos a mano.",
+    "image": "/images/arreglo_transformacion.webp"
   },
   {
     "id": 2,
     "category": "confeccion",
     "title": "Traje a Medida",
-    "description": "Traje de chaqueta confeccionado a medida en lana 100% virgen.",
-    "image": "/images/novivas.webp"
+    "description": "Traje de chaqueta confeccionado a medida en lana 100% virgen con solapas moldeadas al vapor.",
+    "image": "/images/confeccion_a_medida.webp"
   },
   {
     "id": 3,
     "category": "novia",
     "title": "Vestido de Novia",
-    "description": "Diseño exclusivo de vestido de novia con bordados artesanales y pedrería.",
+    "description": "Diseño exclusivo de vestido de novia en seda natural con bordados artesanales y caída fluida.",
     "image": "/images/novivas.webp"
   },
   {
     "id": 4,
     "category": "abrigos",
     "title": "Restauración de Abrigo",
-    "description": "Restauración y modernización de un abrigo de piel vintage.",
-    "image": "/images/novivas.webp"
+    "description": "Restauración integral y modernización de patrón en abrigo de piel vintage.",
+    "image": "/images/abrigodecuero.webp"
   },
   {
     "id": 5,
     "category": "uniformes",
     "title": "Uniformes Corporativos",
-    "description": "Conjunto de uniformes corporativos para restaurante de alta cocina.",
-    "image": "/images/novivas.webp"
+    "description": "Conjunto de uniformes corporativos confeccionados a medida con tejidos técnicos de alta resistencia.",
+    "image": "/images/uniforme.webp"
   },
   {
     "id": 6,
     "category": "fiesta",
     "title": "Vestido de Gala",
-    "description": "Diseño y confección de vestido de gala en seda natural con apliques de pedrería.",
-    "image": "/images/novivas.webp"
+    "description": "Diseño y confección de vestido de gala en seda natural con drapeado sobre maniquí.",
+    "image": "/images/fiesta.webp"
   },
   {
     "id": 7,
     "category": "hogar",
     "title": "Cortinas a Medida",
-    "description": "Cortinas de lino natural confeccionadas a medida para salón.",
-    "image": "/images/novivas.webp"
+    "description": "Cortinas de lino natural confeccionadas a medida con caída arquitectónica para salón.",
+    "image": "/images/textilhogar.webp"
   },
   {
     "id": 8,
     "category": "arreglos",
-    "title": "Ajuste de Traje",
-    "description": "Ajuste completo de un traje de hombre heredado.",
-    "image": "/images/novivas.webp"
+    "title": "Ajuste de Solapa y Sastrería",
+    "description": "Ajuste milimétrico y planchado artesanal de un traje heredado de alta sastrería.",
+    "image": "/images/story/scene_05_pressing.jpg"
   },
   {
     "id": 9,
     "category": "confeccion",
-    "title": "Camisa a Medida",
-    "description": "Camisa de algodón egipcio confeccionada a medida con puños especiales.",
-    "image": "/images/novivas.webp"
+    "title": "Patronaje en Lana Virgen",
+    "description": "Trazado anatómico a mano con tiza de sastre para chaqueta estructurada a medida.",
+    "image": "/images/story/scene_01_chalk.jpg"
   },
   {
     "id": 10,
     "category": "novia",
-    "title": "Tocado de Novia",
-    "description": "Tocado artesanal para novia con flores de seda y cristales.",
-    "image": "/images/novivas.webp"
+    "title": "Modelado Nupcial sobre Maniquí",
+    "description": "Esculpido en seda marfil directamente sobre maniquí de lino para novia de alta costura.",
+    "image": "/images/story/scene_03_draping.jpg"
   },
   {
     "id": 11,
     "category": "fiesta",
-    "title": "Vestido de Madrina",
-    "description": "Conjunto de madrina en seda salvaje con chaqueta a juego.",
-    "image": "/images/novivas.webp"
+    "title": "Corte en Seda Champagne",
+    "description": "Corte manual con tijeras de latón sobre seda natural para conjunto de invitada.",
+    "image": "/images/story/scene_02_shears.jpg"
   },
   {
     "id": 12,
     "category": "hogar",
-    "title": "Cojines Decorativos",
-    "description": "Colección de cojines decorativos en diferentes texturas y acabados.",
-    "image": "/images/novivas.webp"
+    "title": "Colección Editorial del Atelier",
+    "description": "Detalles de acabado, textiles nobles y confección artesanal creada en nuestro taller.",
+    "image": "/images/story/scene_06_masterpiece.jpg"
   }
-] 
+]

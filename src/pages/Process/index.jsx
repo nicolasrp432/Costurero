@@ -1,372 +1,251 @@
-import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import Button from '../../components/Button/Button';
-import './Process.css';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Check, ChevronDown, ArrowRight } from 'lucide-react';
+import PageHero from '../../components/ui/PageHero';
+import SpotlightCard from '../../components/ui/SpotlightCard';
+import MagneticButton from '../../components/ui/MagneticButton';
+import {
+  PROCESS_STEPS,
+  DELIVERY_TIERS,
+  PROCESS_FAQS,
+} from '../../data/atelierData';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Process = () => {
+  const timelineRef = useRef(null);
+  const threadLineRef = useRef(null);
+  const [openFaq, setOpenFaq] = useState(0);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const ctx = gsap.context(() => {
+      if (threadLineRef.current && timelineRef.current) {
+        gsap.fromTo(
+          threadLineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: timelineRef.current,
+              start: 'top 65%',
+              end: 'bottom 75%',
+              scrub: 0.4,
+            },
+          }
+        );
+      }
+    });
+    return () => ctx.revert();
   }, []);
 
-  // Animation variants
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 60 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.6 } 
-    }
-  };
-
-  // Process steps data
-  const processSteps = [
-    {
-      id: 1,
-      title: 'Consulta Inicial',
-      description: 'Todo comienza con una conversación donde entendemos exactamente lo que necesitas. Puedes venir a nuestro taller o realizar una consulta online inicial.',
-      icon: 'fa-comments',
-      timeframe: 'Día 1'
-    },
-    {
-      id: 2,
-      title: 'Análisis y Asesoramiento',
-      description: 'Evaluamos tu proyecto, te asesoramos sobre tejidos, diseños y posibilidades técnicas. Te presentamos opciones y alternativas basadas en nuestra experiencia.',
-      icon: 'fa-search',
-      timeframe: 'Día 1-2'
-    },
-    {
-      id: 3,
-      title: 'Presupuesto Detallado',
-      description: 'Te proporcionamos un presupuesto claro y detallado, sin sorpresas ni costes ocultos. Incluimos plazos estimados de entrega basados en la complejidad del trabajo.',
-      icon: 'fa-file-invoice-dollar',
-      timeframe: 'Día 2-3'
-    },
-    {
-      id: 4,
-      title: 'Toma de Medidas',
-      description: 'Realizamos una toma de medidas minuciosa y precisa. Este paso es fundamental para garantizar un ajuste perfecto en cada prenda o proyecto.',
-      icon: 'fa-ruler',
-      timeframe: 'Día 3-4'
-    },
-    {
-      id: 5,
-      title: 'Selección de Materiales',
-      description: 'Elegimos juntos los mejores materiales para tu proyecto. Trabajamos con proveedores de primera calidad para garantizar resultados excepcionales.',
-      icon: 'fa-palette',
-      timeframe: 'Día 4-5'
-    },
-    {
-      id: 6,
-      title: 'Patronaje y Corte',
-      description: 'Creamos patrones personalizados o adaptamos los existentes según tus medidas. Cortamos con precisión los materiales seleccionados para tu proyecto.',
-      icon: 'fa-cut',
-      timeframe: 'Día 5-7'
-    },
-    {
-      id: 7,
-      title: 'Primera Prueba',
-      description: 'En proyectos de confección, realizamos una primera prueba para asegurar el ajuste correcto y hacer los ajustes necesarios antes de la costura final.',
-      icon: 'fa-sync',
-      timeframe: 'Día 8-10'
-    },
-    {
-      id: 8,
-      title: 'Confección y Detalles',
-      description: 'Nuestro equipo trabaja minuciosamente en la confección, prestando especial atención a los acabados y detalles que marcan la diferencia en cada pieza.',
-      icon: 'fa-tshirt',
-      timeframe: 'Día 10-14'
-    },
-    {
-      id: 9,
-      title: 'Control de Calidad',
-      description: 'Cada proyecto pasa por un riguroso control de calidad para garantizar que cumple con nuestros estándares de excelencia y tus expectativas.',
-      icon: 'fa-check-double',
-      timeframe: 'Día 14-15'
-    },
-    {
-      id: 10,
-      title: 'Entrega Final',
-      description: 'Te entregamos tu proyecto finalizado, listo para disfrutar. Siempre incluimos consejos de cuidado y mantenimiento para prolongar la vida de tus prendas.',
-      icon: 'fa-gift',
-      timeframe: 'Día 15-16'
-    }
-  ];
-
   return (
-    <div className="process-page">
-      {/* Hero Section */}
-      <section className="process-hero">
-        <div className="hero-overlay"></div>
-        <div className="container">
-          <motion.div 
-            className="process-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1>Nuestro Proceso de Trabajo</h1>
-            <p>
-              Descubre cómo trabajamos en El Costurero para garantizar resultados excepcionales 
-              en cada proyecto, desde la consulta inicial hasta la entrega final.
-            </p>
-          </motion.div>
+    <div className="bg-[#0E0D0B] text-[#F4EFE6]">
+      <PageHero
+        kicker="Metodología del Atelier"
+        title="Nuestro Proceso"
+        accent="Paso a Paso"
+        subtitle="Descubre cómo trabajamos en El Costurero para garantizar resultados impecables en cada proyecto, desde la consulta inicial hasta la entrega final."
+        backgroundImage="/images/story/scene_01_chalk.jpg"
+      />
+
+      {/* Stitched Timeline Section */}
+      <section ref={timelineRef} className="relative py-24 sm:py-32 bg-[#0E0D0B]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-20">
+            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+              10 Fases de Precisión
+            </span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-3">
+              De la primera idea al <span className="italic text-[#E2C686]">último remate</span>
+            </h2>
+          </div>
+
+          <div className="relative">
+            {/* Background Dashed Spine */}
+            <div
+              aria-hidden="true"
+              className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px -translate-x-1/2 border-l border-dashed border-[#C8A252]/25"
+            />
+            {/* Animated Golden Thread Spine */}
+            <div
+              ref={threadLineRef}
+              aria-hidden="true"
+              className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 origin-top bg-gradient-to-b from-[#E2C686] via-[#C8A252] to-[#7A1E2C]"
+            />
+
+            <div className="space-y-10">
+              {PROCESS_STEPS.map((step, idx) => {
+                const isLeft = idx % 2 === 0;
+                return (
+                  <motion.div
+                    key={step.id}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.55 }}
+                    className={`relative flex flex-col md:flex-row items-start md:items-center ${
+                      isLeft ? 'md:justify-start' : 'md:justify-end'
+                    }`}
+                  >
+                    {/* Center Stitch Node */}
+                    <div className="absolute left-5 md:left-1/2 -translate-x-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#0E0D0B] border border-[#C8A252] text-[#E2C686] font-tech text-xs z-10 shadow-[0_0_20px_rgba(200,162,82,0.3)]">
+                      {step.number}
+                    </div>
+
+                    <div
+                      className={`w-full pl-14 md:pl-0 md:w-[45%] ${
+                        isLeft ? 'md:pr-8' : 'md:pl-8'
+                      }`}
+                    >
+                      <SpotlightCard className="p-6 sm:p-7">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="font-tech text-[10px] uppercase tracking-[0.22em] text-[#C8A252]">
+                            Fase {step.number}
+                          </span>
+                          <span className="font-tech text-[10px] px-2.5 py-0.5 rounded-full bg-[#C8A252]/12 border border-[#C8A252]/30 text-[#E2C686]">
+                            {step.timeframe}
+                          </span>
+                        </div>
+                        <h3 className="font-editorial text-2xl sm:text-3xl text-[#F4EFE6] mb-2">
+                          {step.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#A39A8B] leading-relaxed m-0">
+                          {step.description}
+                        </p>
+                      </SpotlightCard>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <section className="timeline-section">
-        <div className="container">
-          <motion.div 
-            className="section-header text-center"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-          >
-            <h2 className="section-title">Proceso Paso a Paso</h2>
-            <p className="section-subtitle">
-              Cada proyecto sigue un meticuloso proceso para garantizar el mejor resultado
-            </p>
-          </motion.div>
+      {/* Delivery Tiers (Warm Linen Break) */}
+      <section className="relative py-24 sm:py-28 bg-[#F4EFE6] text-[#171411]">
+        <div className="stitch-divider-light absolute top-0 left-0 right-0" />
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#8C6A24]">
+              Plazos Flexibles
+            </span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#171411] mt-3">
+              Tiempos de <span className="italic text-[#7A1E2C]">Entrega</span>
+            </h2>
+          </div>
 
-          <div className="timeline">
-            {processSteps.map((step, index) => (
-              <motion.div 
-                key={step.id}
-                className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                variants={{...fadeInUp, transition: { duration: 0.6, delay: index * 0.1 }}}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {DELIVERY_TIERS.map((tier) => (
+              <div
+                key={tier.id}
+                className={`rounded-2xl p-8 border transition-all duration-300 flex flex-col justify-between ${
+                  tier.featured
+                    ? 'bg-[#0E0D0B] text-[#F4EFE6] border-[#C8A252] shadow-[0_24px_60px_rgba(14,13,11,0.2)]'
+                    : 'bg-[#FAF6EF] text-[#171411] border-[#171411]/12'
+                }`}
               >
-                <div className="timeline-content">
-                  <div className="timeline-icon">
-                    <i className={`fas ${step.icon}`}></i>
-                  </div>
-                  <span className="timeline-date">{step.timeframe}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
+                <div>
+                  <span
+                    className={`inline-block font-tech text-[10px] uppercase tracking-[0.22em] px-3 py-1 rounded-full mb-5 ${
+                      tier.featured
+                        ? 'bg-[#C8A252] text-[#0E0D0B] font-semibold'
+                        : 'bg-[#171411]/8 text-[#8C6A24]'
+                    }`}
+                  >
+                    {tier.badge}
+                  </span>
+                  <h3 className="font-editorial text-3xl mb-3">{tier.name}</h3>
+                  <p
+                    className={`text-sm leading-relaxed mb-6 ${
+                      tier.featured ? 'text-[#C9C1B4]' : 'text-[#5C5549]'
+                    }`}
+                  >
+                    {tier.description}
+                  </p>
                 </div>
-              </motion.div>
+
+                <ul className="space-y-3 pt-5 border-t border-current/12 list-none p-0 m-0">
+                  {tier.features.map((f, i) => (
+                    <li key={i} className="flex items-center gap-2.5 text-sm">
+                      <Check
+                        className={`w-4 h-4 shrink-0 ${
+                          tier.featured ? 'text-[#E2C686]' : 'text-[#7A1E2C]'
+                        }`}
+                      />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Service Types Section */}
-      <section className="service-types-section">
-        <div className="container">
-          <motion.div 
-            className="section-header text-center"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-          >
-            <h2 className="section-title">Tiempos de Entrega</h2>
-            <p className="section-subtitle">
-              Ofrecemos diferentes opciones según tus necesidades de tiempo
-            </p>
-          </motion.div>
-
-          <div className="service-types-grid">
-            <motion.div 
-              className="service-type-card"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeInUp}
-            >
-              <div className="service-type-icon">
-                <i className="fas fa-calendar-alt"></i>
-              </div>
-              <h3>Servicio Estándar</h3>
-              <p>
-                Nuestro servicio habitual con tiempos de entrega entre 1-3 semanas, dependiendo de 
-                la complejidad del proyecto. Ideal para la mayoría de trabajos donde no hay urgencia.
-              </p>
-              <ul className="service-type-features">
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Arreglos simples: 2-5 días</span>
-                </li>
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Transformaciones: 1-2 semanas</span>
-                </li>
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Confección a medida: 2-3 semanas</span>
-                </li>
-              </ul>
-            </motion.div>
-
-            <motion.div 
-              className="service-type-card featured"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={{...fadeInUp, transition: { duration: 0.6, delay: 0.1 }}}
-            >
-              <div className="featured-tag">Más solicitado</div>
-              <div className="service-type-icon">
-                <i className="fas fa-bolt"></i>
-              </div>
-              <h3>Servicio Express</h3>
-              <p>
-                Para cuando necesitas tu proyecto en tiempo récord. Priorizamos tu trabajo para 
-                entregarlo en el menor tiempo posible, manteniendo nuestra calidad.
-              </p>
-              <ul className="service-type-features">
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Arreglos simples: 24 horas</span>
-                </li>
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Transformaciones básicas: 2-3 días</span>
-                </li>
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Confección rápida: 1 semana</span>
-                </li>
-              </ul>
-            </motion.div>
-
-            <motion.div 
-              className="service-type-card"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={{...fadeInUp, transition: { duration: 0.6, delay: 0.2 }}}
-            >
-              <div className="service-type-icon">
-                <i className="fas fa-gem"></i>
-              </div>
-              <h3>Servicio Premium</h3>
-              <p>
-                Para proyectos especiales que requieren atención excepcional. Incluye consultas 
-                adicionales, pruebas extra y selección de materiales exclusivos.
-              </p>
-              <ul className="service-type-features">
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Atención personalizada exclusiva</span>
-                </li>
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Múltiples pruebas y ajustes</span>
-                </li>
-                <li>
-                  <i className="fas fa-check"></i>
-                  <span>Materiales y acabados premium</span>
-                </li>
-              </ul>
-            </motion.div>
+      {/* Editorial FAQ Accordion */}
+      <section className="py-24 bg-[#0E0D0B]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8">
+          <div className="text-center mb-12">
+            <span className="font-tech text-[11px] uppercase tracking-[0.26em] text-[#C8A252]">
+              Resolvemos tus dudas
+            </span>
+            <h2 className="font-editorial text-4xl sm:text-5xl text-[#F4EFE6] mt-3">
+              Preguntas <span className="italic text-[#E2C686]">Frecuentes</span>
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ Section */}
-      <section className="faq-section">
-        <div className="container">
-          <motion.div 
-            className="section-header text-center"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-          >
-            <h2 className="section-title">Preguntas Frecuentes</h2>
-            <p className="section-subtitle">
-              Resolvemos tus dudas sobre nuestro proceso de trabajo
-            </p>
-          </motion.div>
-
-          <div className="faq-grid">
-            <motion.div 
-              className="faq-item"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={fadeInUp}
-            >
-              <h3>¿Es necesario pedir cita previa?</h3>
-              <p>
-                Aunque atendemos sin cita previa para consultas rápidas y entregas, recomendamos 
-                concertar una cita para tomas de medidas, pruebas y asesoramiento personalizado, 
-                asegurando así que podamos dedicarte el tiempo necesario.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              className="faq-item"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={{...fadeInUp, transition: { duration: 0.6, delay: 0.1 }}}
-            >
-              <h3>¿Cómo puedo hacer seguimiento de mi pedido?</h3>
-              <p>
-                Todos nuestros clientes reciben actualizaciones periódicas sobre el estado de su 
-                proyecto. Además, pueden consultar el estado a través de nuestro sistema online 
-                de seguimiento o contactarnos directamente por teléfono o email.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              className="faq-item"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={{...fadeInUp, transition: { duration: 0.6, delay: 0.2 }}}
-            >
-              <h3>¿Qué ocurre si necesito modificaciones tras la entrega?</h3>
-              <p>
-                Ofrecemos un periodo de ajustes gratuitos durante los 15 días posteriores a la 
-                entrega para asegurar tu completa satisfacción. Pasado este periodo, aplicarán 
-                tarifas estándar según la modificación requerida.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              className="faq-item"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={{...fadeInUp, transition: { duration: 0.6, delay: 0.3 }}}
-            >
-              <h3>¿Puedo aportar mis propios materiales?</h3>
-              <p>
-                Sí, trabajamos tanto con nuestros materiales como con materiales aportados por 
-                el cliente. Asesoramos sobre la idoneidad del material para el proyecto y, en caso 
-                necesario, sugerimos alternativas para garantizar el mejor resultado.
-              </p>
-            </motion.div>
+          <div className="space-y-3">
+            {PROCESS_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className="rounded-2xl border border-[#C8A252]/20 bg-[#161411] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                  >
+                    <span className="font-editorial text-2xl text-[#F4EFE6]">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#C8A252] shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-6 pb-6 text-sm text-[#A39A8B] leading-relaxed m-0">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
-        </div>
-      </section>
 
-      {/* Call to Action Section */}
-      <section className="section process-cta">
-        <div className="container">
-          <motion.div 
-            className="cta-content"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeInUp}
-          >
-            <h2>¿Listo para comenzar tu proyecto?</h2>
-            <p>
-              Contacta con nosotros hoy mismo para una consulta inicial gratuita y descubre 
-              cómo podemos ayudarte a hacer realidad tu visión.
-            </p>
-            <div className="cta-buttons">
-              <Button to="/contacto" size="large">Contactar Ahora</Button>
-              <Button to="/galeria" type="outline" size="large">Ver Trabajos Anteriores</Button>
-            </div>
-          </motion.div>
+          <div className="text-center mt-14">
+            <MagneticButton to="/contacto#cita" variant="brass" size="lg">
+              <span>Comenzar mi Proyecto</span>
+              <ArrowRight className="w-4 h-4" />
+            </MagneticButton>
+          </div>
         </div>
       </section>
     </div>

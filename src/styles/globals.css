@@ -1,241 +1,192 @@
-/* Global Styles for El Costurero */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+/* ==========================================================================
+   EL COSTURERO — Atelier Editorial Design System
+   Aesthetic: Haute Couture Noir & Raw Linen + Burnished Brass
+   ========================================================================== */
 
 :root {
-  /* Color Palette */
-  --color-gold: #d4af37;
-  --color-gold-light: #e9d7a7;
-  --color-burgundy: #800020;
-  --color-black: #121212;
-  --color-black-light: #2a2a2a;
-  --color-white: #ffffff;
-  --color-off-white: #f8f8f8;
-  --color-gray: #b0b0b0;
+  --bg-obsidian: #0E0D0B;
+  --bg-elevated: #161411;
+  --bg-card-dark: #1C1915;
+  --bg-linen: #F4EFE6;
+  --bg-ecru: #EBE3D5;
 
-  /* Typography */
-  --font-primary: 'Playfair Display', serif;
-  --font-secondary: 'Montserrat', sans-serif;
+  --ink-light: #F4EFE6;
+  --ink-light-muted: #A39A8B;
+  --ink-dark: #171411;
+  --ink-dark-muted: #5C5549;
 
-  /* Spacing */
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 4rem;
+  --accent-brass: #C8A252;
+  --accent-brass-soft: #E2C686;
+  --accent-brass-dim: rgba(200, 162, 82, 0.24);
+  --accent-crimson: #7A1E2C;
 
-  /* Borders */
-  --border-radius-sm: 2px;
-  --border-radius-md: 4px;
-  --border-radius-lg: 8px;
+  --border-dark: rgba(200, 162, 82, 0.16);
+  --border-dark-strong: rgba(200, 162, 82, 0.36);
+  --border-light: rgba(23, 20, 17, 0.12);
 
-  /* Box Shadows */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
-}
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  font-family: var(--font-secondary);
-  line-height: 1.6;
-  color: var(--color-black);
-  background-color: var(--color-off-white);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-primary);
-  font-weight: 500;
-  line-height: 1.2;
-  margin-bottom: var(--spacing-md);
-  color: var(--color-black);
-}
-
-h1 {
-  font-size: 2.5rem;
-}
-
-h2 {
-  font-size: 2rem;
-}
-
-h3 {
-  font-size: 1.75rem;
-}
-
-h4 {
-  font-size: 1.5rem;
-}
-
-h5 {
-  font-size: 1.25rem;
-}
-
-h6 {
-  font-size: 1rem;
-}
-
-p {
-  margin-bottom: var(--spacing-md);
-}
-
-a {
-  color: var(--color-burgundy);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-a:hover {
-  color: var(--color-gold);
-}
-
-img {
-  max-width: 100%;
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
-button {
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-light);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, .font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+/* Atelier Stitch Dividers */
+.stitch-divider-dark {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(200, 162, 82, 0.45) 0px,
+    rgba(200, 162, 82, 0.45) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.stitch-divider-light {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(122, 92, 36, 0.35) 0px,
+    rgba(122, 92, 36, 0.35) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Subtle Film Grain Overlay for Atelier Warmth */
+.atelier-grain {
+  position: relative;
+}
+
+.atelier-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline Glass Panels */
+.atelier-glass {
+  background: rgba(14, 13, 11, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(200, 162, 82, 0.22);
+}
+
+/* Custom Brass Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E0D0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 162, 82, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 162, 82, 0.65);
+}
+
+/* Marquee Animation */
+@keyframes atelier-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-atelier-marquee {
+  display: flex;
+  width: max-content;
+  animation: atelier-marquee 34s linear infinite;
+}
+
+.animate-atelier-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Range Input for Video Scrubber */
+input[type='range'].atelier-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
   cursor: pointer;
 }
 
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-md);
+input[type='range'].atelier-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
 }
 
-.section {
-  padding: var(--spacing-xl) 0;
+input[type='range'].atelier-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #E2C686;
+  border: 2px solid #0E0D0B;
+  box-shadow: 0 0 12px rgba(200, 162, 82, 0.65);
+  transition: transform 0.15s ease;
 }
 
-/* Utility Classes */
-.text-center {
-  text-align: center;
+input[type='range'].atelier-range:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
 }
 
-.text-right {
-  text-align: right;
-}
-
-.text-gold {
-  color: var(--color-gold);
-}
-
-.text-burgundy {
-  color: var(--color-burgundy);
-}
-
-.text-white {
-  color: var(--color-white);
-}
-
-.bg-gold {
-  background-color: var(--color-gold);
-}
-
-.bg-burgundy {
-  background-color: var(--color-burgundy);
-}
-
-.bg-black {
-  background-color: var(--color-black);
-}
-
-.bg-white {
-  background-color: var(--color-white);
-}
-
-.flex {
-  display: flex;
-}
-
-.flex-column {
-  flex-direction: column;
-}
-
-.flex-wrap {
-  flex-wrap: wrap;
-}
-
-.justify-center {
-  justify-content: center;
-}
-
-.justify-between {
-  justify-content: space-between;
-}
-
-.align-center {
-  align-items: center;
-}
-
-.mt-1 {
-  margin-top: var(--spacing-xs);
-}
-
-.mt-2 {
-  margin-top: var(--spacing-sm);
-}
-
-.mt-3 {
-  margin-top: var(--spacing-md);
-}
-
-.mt-4 {
-  margin-top: var(--spacing-lg);
-}
-
-.mt-5 {
-  margin-top: var(--spacing-xl);
-}
-
-.mb-1 {
-  margin-bottom: var(--spacing-xs);
-}
-
-.mb-2 {
-  margin-bottom: var(--spacing-sm);
-}
-
-.mb-3 {
-  margin-bottom: var(--spacing-md);
-}
-
-.mb-4 {
-  margin-bottom: var(--spacing-lg);
-}
-
-.mb-5 {
-  margin-bottom: var(--spacing-xl);
-}
-
-/* Responsive Breakpoints */
-@media (max-width: 768px) {
-  html {
-    font-size: 14px;
-  }
-  
-  .container {
-    padding: 0 var(--spacing-sm);
-  }
-  
-  .section {
-    padding: var(--spacing-lg) 0;
-  }
-}
-
-@media (max-width: 480px) {
-  html {
-    font-size: 12px;
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-atelier-marquee {
+    animation: none;
   }
 }

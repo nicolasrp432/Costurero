@@ -11,7 +11,7 @@ export default defineConfig({
     tailwindcss(),
     visualizer({
       filename: 'dist/bundle-stats.html',
-      open: true,
+      open: false,
       gzipSize: true,
       brotliSize: true,
     }),
