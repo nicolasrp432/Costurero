@@ -1,98 +1,154 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useEffect } from 'react';
+import {
+  Routes,
+  Navigate,
+  Route,
+  useLocation,
+  Link,
+  useSearchParams,
+} from 'react-router-dom';
+import { Favourites, Header, Footer, Button } from './taller/Common';
+import { Hero, Curtains, Fitting } from './taller/Front';
+import { Tape, Rack, Gallery } from './taller/Collection';
+import { Academy, Films } from './taller/Academia';
+import { Services, Bridal, Visit, Contact, Calendar } from './taller/Visit';
+import { garments } from './taller/catalog';
+import './taller/taller.css';
+import './taller/pages.css';
+import './taller/atelier.css';
 
-import Navbar from './components/Navbar/Navbar';
-import Footer from './components/Footer/Footer';
-import FloatingWhatsAppButton from './components/FloatingWhatsAppButton/FloatingWhatsAppButton';
-import TailorRulerProgress from './components/ui/TailorRulerProgress';
-import Home from './pages/Home';
-
-const Services = lazy(() => import('./pages/Services'));
-const Process = lazy(() => import('./pages/Process'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Pricing = lazy(() => import('./pages/Pricing'));
-const Contact = lazy(() => import('./pages/Contact'));
-const About = lazy(() => import('./pages/About'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-const Calendar = lazy(() => import('./pages/Calendar/Calendar'));
-const ClasesPage = lazy(() => import('./pages/Clases'));
-
-gsap.registerPlugin(ScrollTrigger);
-
-function RouteLoader() {
+function Home() {
   return (
-    <div className="min-h-screen bg-[#FBF9F5] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-3">
-        <div className="h-8 w-8 rounded-full border-2 border-[#B85334]/25 border-t-[#B85334] animate-spin" />
-        <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-[#B85334]">
-          Cargando El Costurero
-        </span>
-      </div>
+    <>
+      <Hero />
+      <Curtains />
+      <Fitting />
+      <Tape />
+      <Gallery />
+      <Rack />
+      <Films />
+      <Bridal />
+      <Visit home />
+    </>
+  );
+}
+function Collection() {
+  const [p] = useSearchParams();
+  const g = garments.find((item) => item.id === p.get('prenda'));
+  return (
+    <div className="collection">
+      <h1 className="sr-only">Galería de prendas</h1>
+      <Gallery
+        standalone
+        key={p.toString()}
+        initial={p.get('filtro') === 'Guardadas' ? 'Guardadas' : 'Todas'}
+      />
+      <Rack />
+      <Fitting key={g?.i} initial={g?.i} />
     </div>
   );
 }
-
-function App() {
-  const location = useLocation();
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return undefined;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-    const raf = (time) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(raf);
-      lenis.destroy();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!location.hash) {
-      window.scrollTo(0, 0);
-    }
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 120);
-    return () => clearTimeout(timer);
-  }, [location.pathname, location.hash]);
-
+function About() {
   return (
-    <div className="min-h-screen bg-[#FBF9F5] text-[#17211E] flex flex-col">
-      <Navbar />
-      <TailorRulerProgress />
-      <main className="flex-1">
-        <Suspense fallback={<RouteLoader />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/servicios" element={<Services />} />
-            <Route path="/proceso" element={<Process />} />
-            <Route path="/galeria" element={<Gallery />} />
-            <Route path="/precios" element={<Pricing />} />
-            <Route path="/contacto" element={<Contact />} />
-            <Route path="/nosotros" element={<About />} />
-            <Route path="/calendario" element={<Calendar />} />
-            <Route path="/clases" element={<ClasesPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+    <>
+      <section className="scene inner about">
+        <img
+          src="/taller/oficio.webp"
+          alt="Manos de una modista trabajando en la prueba de un vestido"
+        />
+        <div>
+          <small>Costura artesanal en Basauri</small>
+          <h1>
+            Nuestro <em>taller.</em>
+          </h1>
+          <p>
+            Hay ropa que te sabes de memoria. El abrigo de cada invierno, los
+            vaqueros que ya no encuentras en las tiendas. En Basauri los
+            ajustamos para que sigan contigo.
+          </p>
+          <p>
+            Si vienes con una idea, empezamos por el patrón. Si quieres aprender
+            a coser, en la academia puedes practicar puntada a puntada.
+          </p>
+          <div className="buttons">
+            <Button to="/servicios">Servicios</Button>
+            <Link to="/ubicacion" className="under">
+              Visítanos
+            </Link>
+          </div>
+        </div>
+      </section>
+      <Tape />
+    </>
+  );
+}
+const pages = {
+  '/': 'Costura a medida',
+  '/servicios': 'Servicios',
+  '/galeria': 'Galería',
+  '/proceso': 'Proceso',
+  '/nosotros': 'El taller',
+  '/clases': 'Academia de costura',
+  '/academia': 'Academia de costura',
+  '/contacto': 'Contacto',
+  '/ubicacion': 'Ubicación',
+  '/calendario': 'Visitas',
+};
+export default function App() {
+  const { pathname, hash, search, key } = useLocation();
+  useEffect(() => {
+    document.title =
+      (pages[pathname] || 'Página no encontrada') + ' · El Costurero Basauri';
+    if (hash && document.getElementById(hash.slice(1)))
+      document.getElementById(hash.slice(1)).scrollIntoView({
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [key]);
+  return (
+    <Favourites>
+      <Header />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/servicios" element={<Services />} />
+          <Route path="/galeria" element={<Collection />} />
+          <Route
+            path="/proceso"
+            element={
+              <div className="process-page">
+                <h1 className="sr-only">Proceso de costura</h1>
+                <Tape />
+              </div>
+            }
+          />
+          <Route path="/nosotros" element={<About />} />
+          <Route
+            path="/precios"
+            element={<Navigate replace to="/contacto" />}
+          />
+          <Route path="/academia" element={<Academy />} />
+          <Route path="/clases" element={<Academy />} />
+          <Route path="/contacto" element={<Contact key={search + hash} />} />
+          <Route path="/ubicacion" element={<Visit />} />
+          <Route path="/calendario" element={<Calendar />} />
+          <Route
+            path="*"
+            element={
+              <section className="scene inner lost">
+                <small>Error 404 · Página no encontrada</small>
+                <h1>
+                  Hemos perdido <em>el hilo.</em>
+                </h1>
+                <Button to="/">Volver al inicio</Button>
+              </section>
+            }
+          />
+        </Routes>
       </main>
       <Footer />
-      <FloatingWhatsAppButton />
-    </div>
+    </Favourites>
   );
 }
-
-export default App;

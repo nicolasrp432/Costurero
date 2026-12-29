@@ -5,14 +5,14 @@ export const ATELIER_INFO = {
   ownerRole: 'Propietaria y Maestra Costurera',
   address: 'Iparragirre Kalea, 1, 2º izquierda, 48970 Basauri, Bizkaia',
   shortLocation: 'Basauri, Bizkaia',
-  phonePrimary: '+34 91 123 45 67',
-  phoneMobile: '+34 600 123 456',
-  whatsappNumber: '5491123456789',
+  phonePrimary: '+34 657 55 58 64',
+  phoneMobile: '+34 657 55 58 64',
+  whatsappNumber: '',
   whatsappMessage: '¡Hola! Quiero hacer una consulta para El Costurero.',
-  email: 'info@elcosturero.es',
-  appointmentsEmail: 'citas@elcosturero.es',
-  scheduleWeek: 'Lun – Vie · 10:00 – 19:00',
-  scheduleSat: 'Sábados · 10:00 – 14:00',
+  email: '',
+  appointmentsEmail: '',
+  scheduleWeek: 'Consulta el horario por teléfono',
+  scheduleSat: '',
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Iparragirre+Kalea+1+48970+Basauri+Bizkaia',
   socials: {
@@ -59,54 +59,54 @@ export const STORY_SCENES = [
     total: '06',
     tag: 'PASO I · MEDICIÓN',
     title: 'Tiza, Regla y Medidas Reales',
-    text: 'Escuchamos cómo quieres que te siente tu prenda y marcamos con tiza de sastre cada ajuste milimétrico sobre el tejido antes de tocar la tijera.',
+    text: 'Ponte la prenda y muévete como lo harías cualquier día. Marcamos con tiza dónde sobra tela y dónde necesitas un poco más de espacio.',
     metric: 'Ajuste al milímetro',
-    image: '/images/story/scene_01_chalk.jpg',
+    image: '/taller/scene_01_chalk.webp',
   },
   {
     number: '02',
     total: '06',
     tag: 'PASO II · CORTE',
     title: 'Corte Limpio y Respeto al Tejido',
-    text: 'Abrimos costuras originales sin dañar las fibras y cortamos respetando el hilo del tejido para que el arreglo sea completamente imperceptible.',
+    text: 'Abrimos solo las costuras necesarias. Antes de cortar, comprobamos el sentido del hilo y el margen que podemos conservar.',
     metric: '100% corte manual',
-    image: '/images/story/scene_02_shears.jpg',
+    image: '/taller/scene_02_shears.webp',
   },
   {
     number: '03',
     total: '06',
     tag: 'PASO III · ALFILERES',
     title: 'Prueba y Entallado en Maniquí',
-    text: 'Fijamos pinzas, largos, escotes y caídas directamente sobre el maniquí y en prueba contigo hasta equilibrar la silueta exacta.',
+    text: 'Unos alfileres bastan para probar otro largo o mover una pinza. Miramos la caída contigo, de frente, de lado y de espaldas.',
     metric: 'Prueba personalizada',
-    image: '/images/story/scene_03_draping.jpg',
+    image: '/taller/scene_03_draping.webp',
   },
   {
     number: '04',
     total: '06',
     tag: 'PASO IV · PUNTADA A MANO',
     title: 'Hilván y Remates Invisibles',
-    text: 'Los dobladillos invisibles, bajos de vestidos delicados, botones y cierres se cosen a mano con hilo del tono exacto de tu prenda.',
+    text: 'Con puntadas largas sujetamos el ajuste de forma provisional. Así puedes probar la prenda y todavía estamos a tiempo de cambiarla.',
     metric: 'Hilo al tono exacto',
-    image: '/images/story/scene_04_handstitch.jpg',
+    image: '/taller/scene_04_handstitch.webp',
   },
   {
     number: '05',
     total: '06',
     tag: 'PASO V · MÁQUINA',
     title: 'Costura Firme de Taller',
-    text: 'Calibramos aguja y tensión para cada tela —desde gasa y seda hasta vaquero, cuero o piel— asegurando puntadas regulares y duraderas.',
+    text: 'Probamos la aguja y la tensión en una muestra. Para un bajo invisible, recogemos a mano apenas unos hilos de la tela.',
     metric: 'Tensión calibrada',
-    image: '/images/story/scene_05_machine.jpg',
+    image: '/taller/scene_05_machine.webp',
   },
   {
     number: '06',
     total: '06',
     tag: 'PASO VI · ENTREGA',
     title: 'Lista para Estrenar de Nuevo',
-    text: 'Recoges tu prenda impecable, ajustada exactamente a tu cuerpo y con la satisfacción de darle una nueva vida artesanal.',
+    text: 'Una última prueba y un repaso por dentro y por fuera. Comprueba el cierre, levanta los brazos y da unos pasos con la prenda puesta.',
     metric: '3.000+ clientes',
-    image: '/images/story/scene_06_masterpiece.jpg',
+    image: '/taller/scene_06_masterpiece.webp',
   },
 ];
 
@@ -154,7 +154,7 @@ export const SERVICES_DATA = [
     description:
       'Adaptamos tus prendas favoritas para que luzcan como nuevas y se ajusten perfectamente a ti. Desde simples dobladillos y cambios de cremallera hasta complejas transformaciones, garantizamos un acabado impecable en cada trabajo.',
     image: '/images/arreglo_transformacion.webp',
-    fallbackImage: '/images/story/scene_04_handstitch.jpg',
+    fallbackImage: '/taller/scene_04_handstitch.webp',
     features: [
       'Ajustes de talla en todo tipo de prendas',
       'Arreglos de largos y dobladillos (incl. original vaquero)',
@@ -177,7 +177,7 @@ export const SERVICES_DATA = [
     description:
       'Diseñamos y confeccionamos piezas únicas adaptadas a tus gustos, necesidades y medidas exactas. Utilizamos tejidos de alta calidad y técnicas de costura tradicionales para crear prendas que te encajarán a la perfección.',
     image: '/images/confeccion_a_medida.webp',
-    fallbackImage: '/images/story/scene_01_chalk.jpg',
+    fallbackImage: '/taller/scene_01_chalk.webp',
     features: [
       'Trajes y conjuntos de chaqueta personalizados',
       'Camisas y blusas a medida',
@@ -200,7 +200,7 @@ export const SERVICES_DATA = [
     description:
       'Trabajamos con la máxima delicadeza en vestidos de novia, madrina e invitada. Tanto si buscas un vestido confeccionado desde cero como adaptar un diseño existente o heredado a tu silueta exacta.',
     image: '/images/novivas.webp',
-    fallbackImage: '/images/story/scene_06_masterpiece.jpg',
+    fallbackImage: '/taller/scene_06_masterpiece.webp',
     features: [
       'Vestidos de novia a medida',
       'Arreglos y entallado preciso de vestidos existentes',
@@ -223,7 +223,7 @@ export const SERVICES_DATA = [
     description:
       'Especialistas en la restauración, transformación y cuidado de prendas de piel y cuero. Damos nueva vida a abrigos antiguos adaptándolos a las siluetas actuales y conservando su valor original.',
     image: '/images/abrigodecuero.webp',
-    fallbackImage: '/images/story/scene_05_machine.jpg',
+    fallbackImage: '/taller/scene_05_machine.webp',
     features: [
       'Restauración de abrigos de piel antiguos',
       'Transformación y modernización de cortes y cuellos',
@@ -246,7 +246,7 @@ export const SERVICES_DATA = [
     description:
       'Confeccionamos y ajustamos uniformes corporativos y escolares a medida, adaptados a las necesidades específicas de empresas, hostelería, colegios y profesionales sanitarios.',
     image: '/images/uniforme.webp',
-    fallbackImage: '/images/story/scene_02_shears.jpg',
+    fallbackImage: '/taller/scene_02_shears.webp',
     features: [
       'Uniformes corporativos personalizados',
       'Batas para colegios, laboratorios y sanitarios',
@@ -269,7 +269,7 @@ export const SERVICES_DATA = [
     description:
       'Creamos y ajustamos trajes de fiesta exclusivos para eventos especiales, trabajando tejidos delicados como gasa, crepé, seda y pedrería con acabados invisibles.',
     image: '/images/fiesta.webp',
-    fallbackImage: '/images/story/scene_03_draping.jpg',
+    fallbackImage: '/taller/scene_03_draping.webp',
     features: [
       'Vestidos de fiesta a medida',
       'Ajustes complejos en gasa, tul y pedrería',
@@ -292,7 +292,7 @@ export const SERVICES_DATA = [
     description:
       'Transformamos tu hogar con textiles confeccionados a medida. Desde cortinas y estores hasta cojines decorativos y fundas, adaptados exactamente a tus ventanas y muebles.',
     image: '/images/textilhogar.webp',
-    fallbackImage: '/images/story/scene_06_masterpiece.jpg',
+    fallbackImage: '/taller/scene_06_masterpiece.webp',
     features: [
       'Cortinas y bajos a medida para cualquier ventana',
       'Cojines decorativos con cremallera oculta',
@@ -315,13 +315,13 @@ export const SERVICES_DATA = [
     description:
       'Compartimos nuestra experiencia real de taller a través de clases organizadas en módulos. Accede directamente a nuestro reproductor de vídeo y domina desde el manejo de la máquina hasta arreglos y patronaje.',
     image: '/images/clases.webp',
-    fallbackImage: '/images/story/scene_01_chalk.jpg',
+    fallbackImage: '/taller/scene_01_chalk.webp',
     features: [
       'Clases organizadas por módulos progresivos',
-      'Reproductor limpio con capítulos y control de velocidad',
+      'Vídeos por pasos con subtítulos y velocidad ajustable',
       'Técnicas reales de taller de arreglos y confección',
       'Desarrollo de patrones base a medida',
-      'Aprende desde casa o combínalo con el taller',
+      'Ejercicios en retales para practicar en casa',
     ],
     buttonText: 'Abrir Reproductor',
     buttonLink: '/clases',
