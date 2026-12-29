@@ -6,7 +6,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: #fff;
+  background: linear-gradient(#fffdf9a6, #fffdf9a6), var(--silk) center bottom / cover;
   animation: openSilk 0.65s 1s both cubic-bezier(0.68, 0.05, 0.22, 0.93);
 }
 .intro-logo {

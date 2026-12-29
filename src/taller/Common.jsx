@@ -171,7 +171,7 @@ const more = [
   ['/#perchero', 'El perchero'],
   ['/#ceremonia', 'Ceremonia'],
 ];
-export const logo = '/el-costurero-basauri.jpg';
+export const logo = '/el-costurero-basauri.svg';
 export function Social({ compact = false }) {
   return (
     <a

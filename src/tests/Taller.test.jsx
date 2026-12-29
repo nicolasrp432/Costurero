@@ -98,7 +98,7 @@ describe('El Costurero', () => {
     const brand = screen.getByRole('link', { name: /Inicio/ });
     expect(brand.querySelector('image')).toHaveAttribute(
       'href',
-      '/el-costurero-basauri.jpg',
+      '/el-costurero-basauri.svg',
     );
     expect(screen.getByRole('link', { name: /Instagram/ })).toHaveAttribute(
       'href',
