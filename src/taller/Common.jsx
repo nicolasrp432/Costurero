@@ -59,7 +59,7 @@ export function Button({ to, children, light = false, ...props }) {
     </Link>
   );
 }
-export function Arrows({ move, index, total, label }) {
+export function Arrows({ move, index, total, label, playback }) {
   return (
     <div className="arrows">
       <button
@@ -69,9 +69,10 @@ export function Arrows({ move, index, total, label }) {
       >
         <ArrowLeft size={17} />
       </button>
-      <span aria-live="polite">
+      <span aria-live={playback ? 'off' : 'polite'}>
         {two(index + 1)} / {two(total)}
       </span>
+      {playback}
       <button
         className="round"
         aria-label={label + ' siguiente'}

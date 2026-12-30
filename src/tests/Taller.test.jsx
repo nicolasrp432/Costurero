@@ -9,6 +9,7 @@ import { Favourites, Brand, Social } from '../taller/Common';
 import { Academy } from '../taller/Academia';
 import {
   garments,
+  headlines,
   adjustments,
   runway,
   techniques,
@@ -50,6 +51,16 @@ describe('El Costurero', () => {
         expect(lessons.some((l) => l.id === id)).toBe(true);
     }
     for (const s of services) expect(existsSync('public' + s.image)).toBe(true);
+  });
+  it('asocia un titular diferente de dos partes a cada silueta de portada', () => {
+    const captions = runway.map((item) => headlines[item.id]);
+    for (const caption of captions) {
+      expect(caption).toHaveLength(2);
+      expect(caption.every((text) => text.trim().length > 0)).toBe(true);
+    }
+    expect(new Set(captions.map((caption) => caption.join(' '))).size).toBe(
+      runway.length,
+    );
   });
   it('ofrece dos modelos por familia y una explicación por zona', () => {
     expect(new Set(runway).size).toBe(12);

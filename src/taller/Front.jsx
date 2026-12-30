@@ -1,9 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useCallback,
+} from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import {
   garments,
   runway,
+  headlines,
   adjustments,
   services,
   asset,
@@ -24,8 +31,20 @@ import {
   conserveData,
 } from './media';
 
-function Stage({ item, preview = false }) {
+function Stage({ item, preview = false, intro = false }) {
   const ref = useRef();
+  const [lead, accent] = headlines[item.id];
+  const opening = useRef(intro);
+  // Ajustar cada palabra a la anchura disponible con la fuente real del dispositivo.
+  useLayoutEffect(() => {
+    for (const word of ref.current.querySelector('h1').children) {
+      if (word.offsetWidth)
+        word.style.setProperty(
+          '--fit',
+          parseFloat(getComputedStyle(word).fontSize) / word.offsetWidth,
+        );
+    }
+  }, []);
   const near = useApproach(ref, 100);
   useEffect(() => {
     if (
@@ -48,8 +67,13 @@ function Stage({ item, preview = false }) {
         node.querySelector('h1'),
       );
     };
-    source
-      .decode()
+    // Capturar las letras en su posición final, sin congelar la animación de entrada.
+    const entrances =
+      node.querySelector('h1').getAnimations?.({ subtree: true }) ?? [];
+    Promise.all([
+      source.decode(),
+      ...entrances.map((animation) => animation.finished.catch(() => {})),
+    ])
       .then(() => {
         if (cancelled) return;
         if (window.requestIdleCallback)
@@ -63,11 +87,17 @@ function Stage({ item, preview = false }) {
     };
   }, [near, preview]);
   return (
-    <div ref={ref} className="stage" data-filter={item.filter}>
+    <div
+      ref={ref}
+      className="stage"
+      data-opening={opening.current || undefined}
+      aria-hidden={preview || undefined}
+      data-filter={item.filter}
+    >
       <div className="fabric" style={{ filter: item.filter }} />
       <canvas aria-hidden="true" />
       <h1>
-        <span>A tu</span> <em>medida.</em>
+        <span>{lead}</span> <em>{accent}</em>
       </h1>
       <img
         className="model"
@@ -98,6 +128,11 @@ export function Hero() {
     drag = useRef(null),
     pending = useRef(0),
     motion = useRef(null);
+  const [playing, play] = useState(
+    () =>
+      !conserveData() &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const [intro, dismiss] = useState(
     () =>
       !location.hash &&
@@ -133,35 +168,84 @@ export function Hero() {
     n.style.setProperty('--cut', 100 - 100 * x + '%');
     n.dataset.dir = dir;
   }
-  async function finish(i, from = 0, dir = 1, commit = true) {
-    if (motion.current || at === i) return;
-    const request = ++pending.current;
-    if (commit && !from) {
-      await prepareModel(runway[i].image, 'high');
-      if (request !== pending.current || !root.current) return;
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      if (commit) set(i);
-      show(null);
-      return;
-    }
-    show(i);
-    paint(from, dir);
-    let start;
-    function tick(now) {
-      start ??= now;
-      const t = Math.min(1, (now - start) / (commit ? 520 : 230));
-      const e = 0.5 - 0.5 * Math.cos(t * Math.PI);
-      paint(from + ((commit ? 1 : 0) - from) * e, dir);
-      if (t < 1) motion.current = requestAnimationFrame(tick);
-      else {
+  const finish = useCallback(
+    async (i, from = 0, dir = 1, commit = true) => {
+      if (motion.current || at === i) return;
+      const request = ++pending.current;
+      if (commit && !from) {
+        await prepareModel(runway[i].image, 'high');
+        if (request !== pending.current || !root.current) return;
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         if (commit) set(i);
         show(null);
-        root.current.dataset.fold = -1;
-        motion.current = null;
+        return;
       }
+      show(i);
+      paint(from, dir);
+      let start;
+      function tick(now) {
+        start ??= now;
+        const t = Math.min(1, (now - start) / (commit ? 520 : 230));
+        const e = 0.5 - 0.5 * Math.cos(t * Math.PI);
+        paint(from + ((commit ? 1 : 0) - from) * e, dir);
+        if (t < 1) motion.current = requestAnimationFrame(tick);
+        else {
+          if (commit) set(i);
+          show(null);
+          root.current.dataset.fold = -1;
+          motion.current = null;
+        }
+      }
+      motion.current = requestAnimationFrame(tick);
+    },
+    [at],
+  );
+  useEffect(() => {
+    if (!playing) return;
+    let visible = false,
+      timer;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      clearTimeout(timer);
+      pending.current++;
+      if (reduce.matches) {
+        play(false);
+        return;
+      }
+      if (visible && !document.hidden)
+        timer = setTimeout(() => {
+          if (
+            drag.current ||
+            root.current?.querySelector('.choices a:hover, .choices a:focus')
+          ) {
+            sync();
+            return;
+          }
+          finish(wrap(at + 1, runway.length), 0, -1);
+        }, 7500);
     }
-    motion.current = requestAnimationFrame(tick);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.55;
+        sync();
+      },
+      { threshold: 0.55 },
+    );
+    observer.observe(root.current);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      reduce.removeEventListener('change', sync);
+    };
+  }, [playing, at, finish]);
+  function choose(i, dir = 1) {
+    pending.current++;
+    play(false);
+    finish(i, 0, dir);
   }
   function down(e) {
     if (!motion.current) {
@@ -181,6 +265,7 @@ export function Hero() {
         return;
       }
       if (Math.abs(dx) < 9) return;
+      play(false);
       d.dir = Math.sign(dx);
       d.i = wrap(at - d.dir, runway.length);
       prepareModel(runway[d.i].image, 'high').then(() => {
@@ -223,7 +308,7 @@ export function Hero() {
           onPointerUp={up}
           onPointerCancel={up}
         >
-          <Stage key={at} item={runway[at]} />
+          <Stage key={at} item={runway[at]} intro={intro} />
           {next !== null && <Stage key={next} item={runway[next]} preview />}
         </div>
         <div className="pitch">
@@ -239,10 +324,18 @@ export function Hero() {
         </div>
         <div
           className="choices"
+          onFocus={(event) => {
+            if (
+              !event.target.closest('.playback') &&
+              event.target.matches(':focus-visible')
+            )
+              play(false);
+          }}
           onKeyDown={(e) => {
             if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
               const d = e.key === 'ArrowRight' ? 1 : -1;
-              finish(wrap(at + d, runway.length), 0, -d);
+              e.preventDefault();
+              choose(wrap(at + d, runway.length), -d);
             }
           }}
         >
@@ -258,7 +351,7 @@ export function Hero() {
                 title={g.name}
                 aria-label={g.name}
                 aria-pressed={g.i === item.i}
-                onClick={() => finish(i)}
+                onClick={() => choose(i)}
               />
             ))}
           </div>
@@ -266,10 +359,31 @@ export function Hero() {
             label="Silueta"
             index={next ?? at}
             total={runway.length}
-            move={(d) => finish(wrap(at + d, runway.length), 0, -d)}
+            move={(d) => choose(wrap(at + d, runway.length), -d)}
+            playback={
+              <button
+                type="button"
+                className="playback"
+                aria-label={
+                  playing
+                    ? 'Pausar presentación de prendas'
+                    : 'Reanudar presentación de prendas'
+                }
+                onClick={() => {
+                  pending.current++;
+                  play(!playing);
+                }}
+              >
+                {playing ? (
+                  <Pause size={14} fill="currentColor" />
+                ) : (
+                  <Play size={14} fill="currentColor" />
+                )}
+              </button>
+            }
           />
           <Link
-            aria-live="polite"
+            aria-live={playing ? 'off' : 'polite'}
             to={contact(item.service, { prenda: item.name })}
           >
             {item.name}

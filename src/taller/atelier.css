@@ -261,32 +261,6 @@ h2 em,
 .stage:after {
   background: linear-gradient(0deg, #fffaf33b, transparent 36%);
 }
-.stage h1 span,
-.stage h1 em {
-  color: var(--ink);
-  filter: none;
-  background: none;
-  letter-spacing: -0.066em;
-}
-.stage h1 em {
-  font-size: 0.69em;
-  left: 60.5%;
-}
-.stage h1 span {
-  right: 62%;
-}
-@media (min-width: 761px) and (min-aspect-ratio: 6/5) and (max-aspect-ratio: 3/2) {
-  .stage h1 em {
-    font-size: 0.65em;
-    left: 62.5%;
-  }
-  .stage h1 span {
-    right: 63%;
-  }
-  .model {
-    height: min(80%, calc(100% - 115px));
-  }
-}
 .model {
   height: min(86%, calc(100% - 104px));
   filter: drop-shadow(6px 16px 16px #250e063b);
@@ -333,6 +307,27 @@ h2 em,
 }
 .choices a {
   font-size: clamp(26px, 2.5vw, 46px);
+}
+.choices .arrows {
+  gap: 8px;
+}
+.choices .arrows span {
+  margin-left: 8px;
+}
+.playback {
+  width: 36px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.playback:hover {
+  background: #fff7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .playback {
+    display: none;
+  }
 }
 .choices .round {
   background: #fff8;
@@ -772,9 +767,6 @@ dialog:has(.cinema) {
   }
 }
 @media (min-width: 761px) and (max-aspect-ratio: 6/5) {
-  .stage h1 em {
-    font-size: 1em;
-  }
   .model {
     height: 56%;
     bottom: 17%;
@@ -812,19 +804,6 @@ dialog:has(.cinema) {
     min-height: 38px;
     padding: 7px 11px;
   }
-  .stage h1 {
-    top: max(76px, 10.5%);
-    font-size: min(18vw, 11svh);
-  }
-  .stage h1 em {
-    font-size: 1em;
-  }
-  .model {
-    height: 54%;
-    max-width: 86%;
-    bottom: 24%;
-    left: 50%;
-  }
   .pitch {
     display: block;
     bottom: 4%;
@@ -854,7 +833,7 @@ dialog:has(.cinema) {
     order: -1;
   }
   .choices .arrows {
-    gap: 22px;
+    gap: 12px;
   }
   .choices .round {
     width: 40px;

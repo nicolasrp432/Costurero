@@ -265,6 +265,20 @@ export const techniques = [
   ['m3-c1', 'm4-c2', 'm2-c1'],
   ['m3-c1', 'm1-c2', 'm2-c1'],
 ];
+export const headlines = {
+  noche: ['A tu', 'medida.'],
+  sastre: ['Corte', 'preciso.'],
+  gabardina: ['Buen', 'porte.'],
+  encaje: ['Tu gran', 'día.'],
+  falda: ['Al', 'vuelo.'],
+  delantal: ['Hecho', 'a mano.'],
+  invitada: ['De', 'fiesta.'],
+  traje: ['Lino', 'a medida.'],
+  abrigo: ['Pura', 'lana.'],
+  novia: ['Sí,', 'quiero.'],
+  denim: ['Como', 'antes.'],
+  bata: ['A tu', 'ritmo.'],
+};
 export const runway = [6, 10, 7, 8, 9, 11, 0, 4, 1, 2, 3, 5].map(
   (i) => garments[i],
 );
