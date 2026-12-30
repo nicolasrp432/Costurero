@@ -90,6 +90,7 @@ function Stage({ item, preview = false, intro = false }) {
     <div
       ref={ref}
       className="stage"
+      data-look={item.id}
       data-opening={opening.current || undefined}
       aria-hidden={preview || undefined}
       data-filter={item.filter}

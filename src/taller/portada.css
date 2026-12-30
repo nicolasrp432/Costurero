@@ -121,13 +121,11 @@
 }
 .stage h1 {
   position: absolute;
-  inset: 20% 5% auto;
+  inset: 20% 0 auto;
   margin: 0;
   display: grid;
-  grid-template-columns: 34vw 34vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: baseline;
-  justify-items: center;
-  justify-content: space-between;
   font:
     normal 16vw/1 Georgia,
     serif;
@@ -143,14 +141,14 @@
   width: max-content;
   flex: none;
   letter-spacing: -0.055em;
-  font-size: min(16vw, 29svh, calc(34vw * var(--fit, 1)));
+  font-size: min(19vw, 31svh, calc((46vw - var(--left, 0px)) * var(--fit, 1)));
   word-spacing: 0.06em;
   animation: headline-in 850ms cubic-bezier(0.16, 0.76, 0.22, 1) var(--delay)
     backwards;
 }
 .stage h1 em {
   word-spacing: normal;
-  font-size: min(14vw, 24svh, calc(34vw * var(--fit, 1)));
+  font-size: min(17vw, 26svh, calc((46vw - var(--right, 0px)) * var(--fit, 1)));
   animation-delay: calc(var(--delay) + 115ms);
 }
 @keyframes headline-in {
@@ -219,6 +217,68 @@
   color: #ffdf9f;
   font: 19px monospace;
   fill: currentColor;
+}
+@media (min-width: 761px) and (aspect-ratio > 6/5) {
+  /* Distancia al eje central según la silueta, en la misma escala que la foto. */
+  .stage {
+    --left: 7svh;
+    --right: 7svh;
+  }
+  [data-look='noche'] {
+    --left: 5svh;
+    --right: 3svh;
+  }
+  [data-look='sastre'] {
+    --left: 8svh;
+    --right: 10.5svh;
+  }
+  [data-look='gabardina'] {
+    --left: 5svh;
+    --right: 10.5svh;
+  }
+  [data-look='encaje'] {
+    --left: 8svh;
+    --right: 3svh;
+  }
+  [data-look='falda'] {
+    --left: 4svh;
+    --right: 8svh;
+  }
+  [data-look='delantal'] {
+    --left: 9svh;
+    --right: 10svh;
+  }
+  [data-look='traje'] {
+    --left: 9svh;
+    --right: 12svh;
+  }
+  [data-look='abrigo'] {
+    --left: 10svh;
+    --right: 9svh;
+  }
+  [data-look='novia'] {
+    --left: 12svh;
+    --right: 1svh;
+  }
+  [data-look='denim'] {
+    --right: 3svh;
+  }
+  [data-look='bata'] {
+    --left: 4svh;
+    --right: 9svh;
+  }
+  .stage h1 {
+    top: 34%;
+    transform: translateY(-50%);
+  }
+  .stage h1 span {
+    justify-self: end;
+    margin-right: var(--left);
+  }
+  .stage h1 em {
+    justify-self: start;
+    margin-left: var(--right);
+  }
 }
 @media (min-width: 761px) and (max-aspect-ratio: 6/5) {
   .stage h1 {
