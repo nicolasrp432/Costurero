@@ -93,13 +93,27 @@ export function fabric(canvas, source, title) {
     visible = false,
     ready = false,
     low = 0,
-    scale = 1;
+    scale = 1,
+    lastPush = -Infinity,
+    settled = true,
+    painted = false,
+    lastWidth,
+    lastHeight,
+    lastRatio;
   function resize() {
     if (!source.naturalWidth) return;
     const w = parent.clientWidth,
       h = parent.clientHeight,
       d = Math.min(devicePixelRatio, Math.sqrt(2350000 / (w * h))) * scale;
-    if (!w || !h) return;
+    if (
+      !w ||
+      !h ||
+      (ready && lastWidth === w && lastHeight === h && lastRatio === d)
+    )
+      return;
+    lastWidth = w;
+    lastHeight = h;
+    lastRatio = d;
     canvas.width = w * d;
     canvas.height = h * d;
     const t = document.createElement('canvas');
@@ -149,11 +163,17 @@ export function fabric(canvas, source, title) {
     ready = true;
   }
   function push(e) {
+    if (!visible || document.hidden) return;
+    settled = false;
+    lastPush = performance.now();
     const r = host.getBoundingClientRect(),
       px = ((e.clientX - r.left) / r.width) * nx,
       py = ((e.clientY - r.top) / r.height) * ny;
-    for (let y = 1; y < ny - 1; y++)
-      for (let x = 1; x < nx - 1; x++) {
+    // Fuera de 14 celdas, el impulso gaussiano ya es nulo.
+    const bottom = Math.min(ny - 1, py + 14),
+      right = Math.min(nx - 1, px + 14);
+    for (let y = Math.max(1, Math.ceil(py - 14)); y < bottom; y++)
+      for (let x = Math.max(1, Math.ceil(px - 14)); x < right; x++) {
         const d = ((x - px) ** 2 + (y - py) ** 2) * 0.035;
         if (d < 6)
           v[y * nx + x] +=
@@ -181,22 +201,38 @@ export function fabric(canvas, source, title) {
     raf = requestAnimationFrame(draw);
     if (!ready) return;
     const dt = now - prev;
-    if (dt > 36 && dt < 200 && scale > 0.68 && ++low > 35) {
+    const crease = Number(host.dataset.fold ?? -1);
+    const active = now - lastPush < 700 || crease >= 0;
+    if (dt < (active ? 15 : 31)) return;
+    if (active && dt > 36 && dt < 200 && scale > 0.68 && ++low > 35) {
       scale *= 0.8;
       low = 0;
       resize();
     }
-    carry += Math.min(50, dt);
     prev = now;
-    while (carry >= 16.66) {
-      step();
-      carry -= 16.66;
+    // En reposo el shader mantiene el vaivén sin simular ni transferir la malla.
+    if (!settled) {
+      if (now - lastPush > 3200) {
+        u.fill(0);
+        v.fill(0);
+        settled = true;
+        carry = 0;
+      } else {
+        carry += Math.min(50, dt);
+        while (carry >= 16.66) {
+          step();
+          carry -= 16.66;
+        }
+      }
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, u);
     }
     gl.uniform1f(time, now * 0.0012);
-    gl.uniform1f(fold, Number(host.dataset.fold ?? -1));
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, u);
+    gl.uniform1f(fold, crease);
     gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
-    parent.classList.add('woven');
+    if (!painted) {
+      parent.classList.add('woven');
+      painted = true;
+    }
   }
   function sync() {
     cancelAnimationFrame(raf);
@@ -210,6 +246,7 @@ export function fabric(canvas, source, title) {
   ro.observe(parent);
   observer.observe(parent);
   const lose = () => {
+    painted = false;
     parent.classList.remove('woven');
     ready = false;
   };

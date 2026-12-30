@@ -7,6 +7,25 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+    <link rel="preload" as="image" href="/el-costurero-basauri.svg" />
+    <script>
+      // El resto de rutas no necesita la foto de portada.
+      if (location.pathname === '/' && !location.hash) {
+        const silk = document.createElement('link')
+        silk.rel = 'preload'
+        silk.as = 'image'
+        silk.fetchPriority = 'low'
+        silk.href = '/taller/seda.webp'
+        document.head.append(silk)
+        const model = document.createElement('link')
+        model.rel = 'preload'
+        model.as = 'image'
+        model.fetchPriority = 'auto'
+        model.imageSizes = '(max-width: 760px) 36svh, 57svh'
+        model.imageSrcset = '/taller/320/noche.webp 320w, /taller/640/noche.webp 640w, /taller/noche.webp 1024w'
+        document.head.append(model)
+      }
+    </script>
     <meta name="theme-color" content="#fffcf6" />
     <meta
       name="description"
@@ -25,6 +44,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Muestra la marca mientras llega el módulo de React en la primera visita.
+      if (location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          if (!sessionStorage.getItem('costurero:intro')) {
+            const logo = new Image()
+            logo.src = '/el-costurero-basauri.svg'
+            logo.className = 'intro-logo'
+            logo.alt = 'El Costurero Basauri'
+            document.getElementById('root').append(logo)
+          }
+        } catch {}
+      }
+    </script>
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

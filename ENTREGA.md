@@ -31,3 +31,17 @@ Las modelos, las perchas, el probador y la comparación de vaqueros son ilustrac
 ## Verificación
 
 Se comprobó la compilación local con Chrome en anchos de 320, 390, 600, 768, 1024, 1440 y 1920 píxeles. Se probaron cambio de prenda, apertura de servicios, acercamiento, capítulos, búsqueda, progreso, favoritos, comparación, cine, generación de SMS y mapa. La prueba de SMS terminó en el borrador. No se envió ningún mensaje. Pendiente una revisión de interacción en dispositivos físicos, especialmente Safari en iOS.
+
+## Imágenes y avances de la academia
+
+Al renovar las fotos de campaña en `public/taller`, ejecuta `node scripts/miniaturas.mjs` con Sharp instalado y guarda en Git las variantes de 320 y 640 px. Si cambia la primera prenda, sincroniza la precarga de `index.html` con `runway[0]` y los tamaños de `src/taller/media.js`. Las pruebas comprueban que coincidan.
+
+Los dos archivos `*-preview.mp4` son recortes verticales sin sonido para el carrusel. Para regenerarlos a partir de los vídeos originales de 960 × 540 usa este comando en la raíz del proyecto.
+
+```sh
+for clip in hero-video atelier-story; do
+  ffmpeg -i "public/taller/$clip.mp4" -an -vf 'crop=384:512,setsar=1' -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -movflags +faststart "public/taller/$clip-preview.mp4"
+done
+```
+
+El reproductor de cada vídeo conserva el archivo original. La caché de larga duración se aplica solo a los archivos con huella de Vite en `/assets/`. Si necesitas sustituir inmediatamente un recurso de `/taller/` o `/aula/`, usa un nombre de archivo nuevo y actualiza sus referencias.

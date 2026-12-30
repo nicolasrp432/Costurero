@@ -4,6 +4,7 @@ import { Play, Pause, CheckCircle, Search, ArrowRight } from 'lucide-react';
 import { lessons, CLASES_MODULES as modules } from '../data/clasesModules';
 import { wrap, two, position, read, save } from './catalog';
 import { Button, Arrows, Modal, useSwipe } from './Common';
+import { conserveData } from './media';
 const exercises = [
   'Repite el recorrido del hilo desde el carrete sin consultar el dibujo. Comprueba el resultado en dos capas de algodón.',
   'Cose tres líneas paralelas y rotula la tensión utilizada en cada una. Compara los dos lados de la muestra.',
@@ -124,7 +125,9 @@ function Cinema({ index, move, close }) {
 export function Films() {
   const [at, set] = useState(1),
     [paused, pause] = useState(
-      () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+      () =>
+        conserveData() ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches,
     ),
     [open, show] = useState(false),
     [active, activate] = useState(false),
@@ -135,9 +138,18 @@ export function Films() {
       move(d);
     });
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => activate(e.isIntersecting));
-    obs.observe(root.current);
-    return () => obs.disconnect();
+    let visible = false;
+    const sync = () => activate(visible && !document.hidden);
+    const obs = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    obs.observe(root.current.querySelector('.carousel'));
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      obs.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
   }, []);
   useEffect(() => {
     if (!active || paused || open) return;
@@ -172,7 +184,7 @@ export function Films() {
               }}
             >
               <img src={film.poster} loading="lazy" alt="" />
-              {!d && active && !paused && !open && (
+              {!d && active && !paused && !open && !conserveData() && (
                 <video
                   poster={film.poster}
                   muted
@@ -181,8 +193,9 @@ export function Films() {
                   loop
                   src={
                     i === 0
-                      ? films[0].videoUrl
-                      : films[5].videoUrl + '#t=' + [0, 4, 9, 1, 6, 0][i]
+                      ? '/taller/hero-video-preview.mp4'
+                      : '/taller/atelier-story-preview.mp4#t=' +
+                        [0, 4, 9, 1, 6, 0][i]
                   }
                 />
               )}

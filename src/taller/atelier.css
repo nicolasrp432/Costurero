@@ -1051,3 +1051,9 @@ dialog:has(.cinema) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Los fondos fotográficos se solicitan al acercarse a cada sección. */
+.salon[data-deferred], .visit .map[data-deferred] {
+  background-image: none;
+  background-color: var(--ink);
+}

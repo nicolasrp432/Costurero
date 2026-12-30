@@ -1,18 +1,20 @@
-@import "tailwindcss";
-@import "./styles/globals.css";
+@import 'tailwindcss' source(none);
+@source inline("sr-only");
+@import './styles/globals.css';
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans:
+    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --color-cotton: #FBF9F5;
-  --color-linen: #F3EFE6;
-  --color-sand: #E8E1D3;
-  --color-ink: #17211E;
-  --color-ink-muted: #58635E;
-  --color-pine: #1E352F;
-  --color-terracotta: #B85334;
-  --color-terracotta-soft: #D67A5B;
-  --color-ochre: #C79A3E;
+  --color-cotton: #fbf9f5;
+  --color-linen: #f3efe6;
+  --color-sand: #e8e1d3;
+  --color-ink: #17211e;
+  --color-ink-muted: #58635e;
+  --color-pine: #1e352f;
+  --color-terracotta: #b85334;
+  --color-terracotta-soft: #d67a5b;
+  --color-ochre: #c79a3e;
 }

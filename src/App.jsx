@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import {
   Routes,
   Navigate,
@@ -96,14 +96,18 @@ const pages = {
 };
 export default function App() {
   const { pathname, hash, search, key } = useLocation();
-  useEffect(() => {
+  const lastPath = useRef(null);
+  useLayoutEffect(() => {
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
     document.title =
       (pages[pathname] || 'Página no encontrada') + ' · El Costurero Basauri';
     if (hash && document.getElementById(hash.slice(1)))
       document.getElementById(hash.slice(1)).scrollIntoView({
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
+        behavior:
+          !samePage || matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
       });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   }, [key]);

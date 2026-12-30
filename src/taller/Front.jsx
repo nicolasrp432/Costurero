@@ -16,19 +16,52 @@ import { Button, Like, Arrows, useSwipe, logo } from './Common';
 import { fabric } from './cloth';
 import { lessons } from '../data/clasesModules';
 
-function Stage({ item }) {
+import {
+  useApproach,
+  heroSizes,
+  variants,
+  prepareModel,
+  conserveData,
+} from './media';
+
+function Stage({ item, preview = false }) {
   const ref = useRef();
+  const near = useApproach(ref, 100);
   useEffect(() => {
+    if (
+      !near ||
+      preview ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
     const node = ref.current,
       source = new Image();
+    let free,
+      cancelled = false;
     source.src = asset('seda');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      return fabric(
+    // La foto y el HTML se pintan antes de preparar las texturas.
+    const init = () => {
+      if (cancelled) return;
+      free = fabric(
         node.querySelector('canvas'),
         source,
         node.querySelector('h1'),
       );
-  }, []);
+    };
+    source
+      .decode()
+      .then(() => {
+        if (cancelled) return;
+        if (window.requestIdleCallback)
+          window.requestIdleCallback(init, { timeout: 450 });
+        else requestAnimationFrame(init);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      free?.();
+    };
+  }, [near, preview]);
   return (
     <div ref={ref} className="stage" data-filter={item.filter}>
       <div className="fabric" style={{ filter: item.filter }} />
@@ -38,7 +71,12 @@ function Stage({ item }) {
       </h1>
       <img
         className="model"
-        fetchpriority="high"
+        fetchpriority={preview ? 'auto' : 'high'}
+        sizes={heroSizes}
+        srcSet={variants(item.image)}
+        decoding="async"
+        width={item.id === 'traje' ? 887 : 1024}
+        height={item.id === 'traje' ? 1774 : 1536}
         src={item.image}
         alt={item.name}
         draggable={false}
@@ -46,34 +84,62 @@ function Stage({ item }) {
     </div>
   );
 }
+function seenIntro() {
+  try {
+    return sessionStorage.getItem('costurero:intro') === '1';
+  } catch {
+    return false;
+  }
+}
 export function Hero() {
   const [at, set] = useState(0),
     [next, show] = useState(null),
     root = useRef(),
     drag = useRef(null),
+    pending = useRef(0),
     motion = useRef(null);
   const [intro, dismiss] = useState(
     () =>
       !location.hash &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !window.costureroSeen,
+      !window.costureroSeen &&
+      !seenIntro(),
   );
   useEffect(() => {
     window.costureroSeen = true;
-    const t = setTimeout(() => dismiss(false), 1700);
+    if (intro)
+      try {
+        sessionStorage.setItem('costurero:intro', '1');
+      } catch {}
+    const t = setTimeout(() => dismiss(false), 900);
     return () => {
+      pending.current++;
       clearTimeout(t);
       cancelAnimationFrame(motion.current);
+      motion.current = null;
     };
   }, []);
+  useEffect(() => {
+    if (conserveData() || location.hash) return;
+    const timer = setTimeout(() => {
+      if (root.current?.getBoundingClientRect().bottom > 0)
+        prepareModel(runway[wrap(at + 1, runway.length)].image);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [at]);
   function paint(x, dir) {
     const n = root.current;
     n.dataset.fold = dir > 0 ? x : 1 - x;
     n.style.setProperty('--cut', 100 - 100 * x + '%');
     n.dataset.dir = dir;
   }
-  function finish(i, from = 0, dir = 1, commit = true) {
+  async function finish(i, from = 0, dir = 1, commit = true) {
     if (motion.current || at === i) return;
+    const request = ++pending.current;
+    if (commit && !from) {
+      await prepareModel(runway[i].image, 'high');
+      if (request !== pending.current || !root.current) return;
+    }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (commit) set(i);
       show(null);
@@ -84,7 +150,7 @@ export function Hero() {
     let start;
     function tick(now) {
       start ??= now;
-      const t = Math.min(1, (now - start) / (commit ? 740 : 300));
+      const t = Math.min(1, (now - start) / (commit ? 520 : 230));
       const e = 0.5 - 0.5 * Math.cos(t * Math.PI);
       paint(from + ((commit ? 1 : 0) - from) * e, dir);
       if (t < 1) motion.current = requestAnimationFrame(tick);
@@ -99,6 +165,7 @@ export function Hero() {
   }
   function down(e) {
     if (!motion.current) {
+      pending.current++;
       drag.current = { x: e.clientX, y: e.clientY };
       e.currentTarget.setPointerCapture(e.pointerId);
     }
@@ -116,14 +183,20 @@ export function Hero() {
       if (Math.abs(dx) < 9) return;
       d.dir = Math.sign(dx);
       d.i = wrap(at - d.dir, runway.length);
-      show(d.i);
+      prepareModel(runway[d.i].image, 'high').then(() => {
+        if (drag.current !== d) return;
+        d.ready = true;
+        show(d.i);
+        paint(d.xp, d.dir);
+      });
     }
     d.xp = Math.min(1, Math.max(0, (dx * d.dir) / root.current.offsetWidth));
-    paint(d.xp, d.dir);
+    if (d.ready) paint(d.xp, d.dir);
   }
   function up() {
     const d = drag.current;
-    if (d?.dir) finish(d.i, d.xp, d.dir, d.xp > 0.16);
+    if (d?.dir && (d.ready || d.xp > 0.16))
+      finish(d.i, d.ready ? d.xp : 0, d.dir, d.xp > 0.16);
     drag.current = null;
   }
   const item = runway[next ?? at];
@@ -132,6 +205,9 @@ export function Hero() {
       {intro && (
         <button
           className="intro"
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget) dismiss(false);
+          }}
           aria-label="Saltar presentación"
           onClick={() => dismiss(false)}
         >
@@ -148,7 +224,7 @@ export function Hero() {
           onPointerCancel={up}
         >
           <Stage key={at} item={runway[at]} />
-          {next !== null && <Stage key={next} item={runway[next]} />}
+          {next !== null && <Stage key={next} item={runway[next]} preview />}
         </div>
         <div className="pitch">
           <small>Costura artesanal en Basauri</small>
@@ -175,6 +251,10 @@ export function Hero() {
               <button
                 key={g.id}
                 style={{ backgroundColor: g.tint }}
+                onFocus={() => prepareModel(g.image)}
+                onPointerEnter={() => {
+                  if (!conserveData()) prepareModel(g.image);
+                }}
                 title={g.name}
                 aria-label={g.name}
                 aria-pressed={g.i === item.i}
@@ -285,7 +365,9 @@ export function Curtains() {
       change(0);
     }
   }
-  const hover = useRef();
+  const hover = useRef(),
+    windows = useRef();
+  const near = useApproach(windows, 100);
   useEffect(() => () => clearTimeout(hover.current), []);
   const panels = [
     'Arreglos',
@@ -311,7 +393,7 @@ export function Curtains() {
       <h2>
         ¿Qué quieres <em>coser?</em>
       </h2>
-      <div className="curtains">
+      <div className="curtains" ref={windows}>
         {panels.map((label, i) => (
           <button
             key={label}
@@ -327,16 +409,16 @@ export function Curtains() {
             }}
           >
             <span className="window">
-              <img
-                loading="lazy"
-                key={i === idx ? look : 0}
-                src={
-                  i === 5
-                    ? g[i][idx === 5 ? look : 0]
-                    : garments[g[i][i === idx ? look : 0]].image
-                }
-                alt=""
-              />
+              {(near || idx === i) && (
+                <CurtainPhoto
+                  src={
+                    i === 5
+                      ? g[i][idx === 5 ? look : 0]
+                      : garments[g[i][i === idx ? look : 0]].image
+                  }
+                  open={idx === i}
+                />
+              )}
               <Drape open={idx === i} />
             </span>
             {label}
@@ -376,6 +458,19 @@ export function Curtains() {
   );
 }
 
+function CurtainPhoto({ src, open }) {
+  return (
+    <img
+      loading="lazy"
+      decoding="async"
+      fetchpriority={open ? 'auto' : 'low'}
+      sizes="(max-width:760px) 29vw, 23vw"
+      srcSet={variants(src)}
+      src={src}
+      alt=""
+    />
+  );
+}
 // Each ring of fabric follows the neighbouring rings with a delay below the tie.
 function Drape({ open }) {
   const ref = useRef(),
@@ -450,12 +545,15 @@ export function Fitting({ initial = 0 }) {
     set(wrap(at + i, garments.length));
   }
   const chapter = chapters[at][j];
-  const swipe = useSwipe(change);
+  const swipe = useSwipe(change),
+    line = useRef();
+  const ready = useApproach(line);
   return (
     <section className="scene fit" id="prueba">
-      <div className="lineup" {...swipe}>
+      <div className="lineup" {...swipe} ref={line}>
         {garments.map((item, i) => {
           const d = position(i, at, garments.length);
+          if (Math.abs(d) > 3) return null;
           const [x, y] = g.points[j];
           return (
             <button
@@ -480,7 +578,20 @@ export function Fitting({ initial = 0 }) {
               onClick={() => (d ? change(d) : pick(null))}
               aria-label={d ? item.name : 'Ver prenda completa'}
             >
-              <img alt="" loading="lazy" draggable="false" src={item.image} />
+              {ready && (
+                <img
+                  alt=""
+                  decoding="async"
+                  sizes={
+                    zone !== null && !d
+                      ? '85vw'
+                      : '(max-width:760px) 49vw, 30vw'
+                  }
+                  srcSet={variants(item.image)}
+                  draggable="false"
+                  src={item.image}
+                />
+              )}
             </button>
           );
         })}

@@ -2,7 +2,8 @@ import React from 'react';
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { existsSync } from 'node:fs';
+import { heroSizes, variants } from '../taller/media';
+import { existsSync, readFileSync } from 'node:fs';
 import { Contact, Visit, Services, Calendar } from '../taller/Visit';
 import { Favourites, Brand, Social } from '../taller/Common';
 import { Academy } from '../taller/Academia';
@@ -21,6 +22,20 @@ afterEach(() => {
   localStorage.clear();
 });
 describe('El Costurero', () => {
+  it('precarga el mismo modelo y tamaño que la portada y tiene todas las variantes', () => {
+    const html = readFileSync('index.html', 'utf8');
+    expect(html).toContain(variants(runway[0].image));
+    expect(html).toContain(heroSizes);
+    for (const src of [...runway.map((g) => g.image), '/taller/hogar.webp']) {
+      const paths = variants(src)
+        .split(', ')
+        .map((candidate) => candidate.split(' ')[0]);
+      expect(paths).toHaveLength(3);
+      for (const path of paths) expect(existsSync('public' + path)).toBe(true);
+    }
+    for (const clip of ['hero-video', 'atelier-story'])
+      expect(existsSync('public/taller/' + clip + '-preview.mp4')).toBe(true);
+  });
   it('incluye una clase por técnica, vídeos únicos y subtítulos', () => {
     expect(new Set(lessons.map((l) => l.videoUrl)).size).toBe(10);
     for (const l of lessons) {

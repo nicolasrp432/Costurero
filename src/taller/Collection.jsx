@@ -3,14 +3,18 @@ import { Link } from 'react-router-dom';
 import { garments, wrap, position, asset, contact } from './catalog';
 import { Button, Arrows, Like, Modal, Saved, useSwipe } from './Common';
 import { STORY_SCENES as story } from '../data/atelierData';
+import { useApproach, variants } from './media';
 const steps = ['Medir', 'Cortar', 'Probar', 'Hilvanar', 'Coser', 'Entregar'];
 export function Tape() {
   const [at, set] = useState(0),
     ref = useRef(),
     offset = useRef(0);
+  const near = useApproach(ref, 900);
   useEffect(() => {
+    if (!near) return;
     const canvas = ref.current,
       ctx = canvas.getContext('2d');
+    let disposed = false;
     const images = story.map((s) => {
       const im = new Image();
       im.src = s.image;
@@ -29,6 +33,7 @@ export function Tape() {
     strip.height = height;
     const g = strip.getContext('2d');
     Promise.all(images.map((im) => im.decode().catch(() => null))).then(() => {
+      if (disposed) return;
       g.fillStyle = '#634c35';
       g.fillRect(0, 0, strip.width, height);
       images.forEach((im, i) => {
@@ -65,13 +70,24 @@ export function Tape() {
           height - 22,
         );
       });
+      images.length = 0;
       loaded = true;
       sync();
     });
+    let lastDraw = 0;
     function draw(time) {
       if (!visible || !loaded) return;
       if (!reduced || start || Math.abs(offset.current - x) > 0.001)
         id = requestAnimationFrame(draw);
+      // Reduce el trabajo de la ondulación en reposo sin limitar el arrastre.
+      if (
+        !reduced &&
+        !start &&
+        Math.abs(offset.current - x) < 0.001 &&
+        time - lastDraw < 31
+      )
+        return;
+      lastDraw = time;
       const W = canvas.width,
         H = canvas.height;
       ctx.clearRect(0, 0, W, H);
@@ -109,8 +125,9 @@ export function Tape() {
     });
     observer.observe(canvas);
     const ro = new ResizeObserver(() => {
-      canvas.width = canvas.clientWidth * 1.35;
-      canvas.height = canvas.clientHeight * 1.35;
+      const scale = Math.min(1.35, 2000 / canvas.clientWidth);
+      canvas.width = canvas.clientWidth * scale;
+      canvas.height = canvas.clientHeight * scale;
       sync();
     });
     ro.observe(canvas);
@@ -135,11 +152,18 @@ export function Tape() {
     canvas.redraw = sync;
     return () => {
       visible = false;
+      disposed = true;
+      canvas.redraw =
+        canvas.onpointerdown =
+        canvas.onpointerup =
+        canvas.onpointercancel =
+        canvas.onpointermove =
+          null;
       ro.disconnect();
       observer.disconnect();
       cancelAnimationFrame(id);
     };
-  }, []);
+  }, [near]);
   return (
     <section className="scene dark tape" id="proceso">
       <small>03 &nbsp; / &nbsp; De la tiza a la entrega</small>
@@ -161,7 +185,7 @@ export function Tape() {
           move={(d) => {
             offset.current = Math.round(offset.current) + d;
             set(wrap(offset.current, 6));
-            ref.current.redraw();
+            ref.current.redraw?.();
           }}
           label="Paso"
         />
@@ -254,6 +278,8 @@ export function Gallery({ standalone, initial = 'Todas' }) {
     [filter, choose] = useState(initial),
     [page, set] = useState(0),
     [piece, open] = useState(null);
+  const gallery = useRef(),
+    near = useApproach(gallery);
   const list = garments.filter(
     (g) =>
       filter === 'Todas' ||
@@ -264,7 +290,7 @@ export function Gallery({ standalone, initial = 'Todas' }) {
   const move = (d) => set((p) => p + d),
     swipe = useSwipe(move);
   return (
-    <section className="scene arc" id="galeria">
+    <section ref={gallery} className="scene arc" id="galeria">
       <small>
         {standalone
           ? 'Colección · El Costurero'
@@ -293,7 +319,14 @@ export function Gallery({ standalone, initial = 'Todas' }) {
             <article key={g.id}>
               <button aria-label={'Abrir ' + g.name} onClick={() => open(g.i)}>
                 <i style={{ filter: g.filter }} />
-                <img src={g.image} loading="lazy" alt="" />
+                <img
+                  decoding="async"
+                  sizes="(max-width:760px) 42vw, 29vw"
+                  srcSet={variants(g.image)}
+                  src={g.image}
+                  loading="lazy"
+                  alt=""
+                />
                 <span>{g.name}</span>
               </button>
               <Like i={g.i} />
@@ -305,6 +338,7 @@ export function Gallery({ standalone, initial = 'Todas' }) {
           <div className="carousel" {...swipe}>
             {list.map((g, i) => {
               const d = position(i, at, n);
+              if (Math.abs(d) > 3) return null;
               return (
                 <button
                   aria-label={'Abrir ' + g.name}
@@ -320,7 +354,16 @@ export function Gallery({ standalone, initial = 'Todas' }) {
                   onClick={() => (d ? move(d) : open(g.i))}
                 >
                   <i style={{ filter: g.filter }} />
-                  <img src={g.image} loading="lazy" alt="" draggable="false" />
+                  {near && (
+                    <img
+                      decoding="async"
+                      sizes="(max-width:760px) 55vw, 24vw"
+                      srcSet={variants(g.image)}
+                      src={g.image}
+                      alt=""
+                      draggable="false"
+                    />
+                  )}
                   <span>
                     {g.name} <strong>+</strong>
                   </span>
@@ -348,19 +391,23 @@ export function Gallery({ standalone, initial = 'Todas' }) {
 }
 export function Rack() {
   const [collection, pick] = useState(0);
-  const row = garments.slice(collection * 6, collection * 6 + 6);
+
   const ref = useRef(),
     [piece, open] = useState(null);
+  const near = useApproach(ref, 850),
+    row = garments.slice(collection * 6, collection * 6 + 6);
   useEffect(() => {
+    if (!near) return;
     const root = ref.current,
       canvas = root.querySelector('canvas'),
       ctx = canvas.getContext('2d'),
       image = new Image();
     let frame,
+      moving = false,
       visible = false,
       prev = 0;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const chain = row.map(() =>
+    const chain = Array.from({ length: 6 }, () =>
       Array.from({ length: 10 }, () => ({ x: 0, v: 0 })),
     );
     const step = () => {
@@ -387,10 +434,18 @@ export function Rack() {
     };
     function render(t) {
       if (!visible || !image.naturalWidth) return;
-      if (!still) frame = requestAnimationFrame(render);
-      if (!still && t - prev < 15) return;
+      if (moving && t - prev < 15) {
+        frame = requestAnimationFrame(render);
+        return;
+      }
       prev = t;
-      step();
+      if (moving) {
+        step();
+        moving = chain.some((row) =>
+          row.some((p) => Math.abs(p.v) > 0.0001 || Math.abs(p.x) > 0.0003),
+        );
+        if (moving) frame = requestAnimationFrame(render);
+      }
       const w = canvas.width,
         h = canvas.height,
         s = w / 7.6;
@@ -440,6 +495,10 @@ export function Rack() {
         x = ((e.clientX - r.left) / r.width) * 7.6 - 1.3;
       const i = Math.round(x);
       if (!chain[i]) return;
+      if (!moving) {
+        moving = true;
+        sync();
+      }
       chain[i].forEach((p, j) => {
         if (j)
           p.v +=
@@ -459,7 +518,7 @@ export function Rack() {
       ro.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [collection]);
+  }, [collection, near]);
   return (
     <section className="scene rack" id="perchero">
       <small>05 &nbsp; / &nbsp; El perchero</small>

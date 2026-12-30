@@ -1,9 +1,10 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useRef } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Phone, ArrowUpRight, Copy } from 'lucide-react';
 import { ATELIER_INFO as info } from '../data/atelierData';
 import { Button, Arrows, Saved, Social } from './Common';
 import { asset, wrap, services, garments, contact } from './catalog';
+import { useApproach, variants } from './media';
 const phone = info.phoneMobile.replaceAll(' ', '');
 const smsSeparator = /iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?';
 const address = encodeURIComponent(
@@ -37,7 +38,9 @@ function Details() {
   );
 }
 export function Visit({ home = false }) {
-  const [map, load] = useState(false);
+  const [map, load] = useState(false),
+    panel = useRef(),
+    ready = useApproach(panel);
   const Title = home ? 'h2' : 'h1';
   return (
     <section className={'scene visit ' + (home ? '' : 'inner')} id="visita">
@@ -61,7 +64,11 @@ export function Visit({ home = false }) {
           </Link>
         </div>
       </div>
-      <div className="map">
+      <div
+        ref={panel}
+        data-deferred={(home && !ready) || undefined}
+        className="map"
+      >
         {map ? (
           <iframe
             title="Mapa del taller en Basauri"
@@ -298,6 +305,15 @@ function ServiceDetail({ s, at }) {
       <div className="service-art">
         <img
           key={view}
+          decoding="async"
+          sizes="(max-width:760px) 80vw, 40vw"
+          srcSet={
+            model
+              ? variants(model.image)
+              : value === 'hogar'
+                ? variants(asset('hogar'))
+                : undefined
+          }
           className={model ? 'full-length' : ''}
           src={model?.image || (value.startsWith('/') ? value : asset(value))}
           alt={model?.name || s.title}
@@ -360,6 +376,8 @@ function ServiceDetail({ s, at }) {
   );
 }
 export function Bridal() {
+  const salon = useRef(),
+    ready = useApproach(salon, 800);
   const [i, set] = useState(0),
     [look, switchLook] = useState(0),
     g = garments[[2, 0, 4][i] + 6 * look];
@@ -367,6 +385,8 @@ export function Bridal() {
     <section
       className="scene dark salon"
       id="ceremonia"
+      ref={salon}
+      data-deferred={!ready || undefined}
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty(
@@ -383,7 +403,16 @@ export function Bridal() {
           <em>de la prueba.</em>
         </h2>
       </div>
-      <img key={g.id} loading="lazy" src={g.image} alt={g.name} />
+      {ready && (
+        <img
+          key={g.id}
+          decoding="async"
+          sizes="(max-width:760px) 78vw, 40vw"
+          srcSet={variants(g.image)}
+          src={g.image}
+          alt={g.name}
+        />
+      )}
       <div className="lights">
         <Arrows
           label="Estilo"

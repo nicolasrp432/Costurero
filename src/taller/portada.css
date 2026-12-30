@@ -7,18 +7,23 @@
   justify-content: center;
   align-items: center;
   background: linear-gradient(#fffdf9a6, #fffdf9a6), var(--silk) center bottom / cover;
-  animation: openSilk 0.65s 1s both cubic-bezier(0.68, 0.05, 0.22, 0.93);
+  animation: openSilk 0.39s .42s both cubic-bezier(0.68, 0.05, 0.22, 0.93);
 }
 .intro-logo {
   width: min(75vw, 430px, 65svh);
   height: auto;
-  animation: appear 0.72s both;
+}
+#root > .intro-logo {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  animation: appear 0.24s both;
 }
 .intro-thread {
   width: min(46vw, 230px);
   height: 1px;
   background: #78683b;
-  animation: unwind 1s both;
+  animation: unwind .49s both;
   transform-origin: left;
 }
 @keyframes unwind {
